@@ -1,0 +1,197 @@
+"""Automated QA checks. Run:  python tests.py
+Each test runs in a throw-away copy of the project, so it never touches the real agent's files.
+Exit code 0 = all passed. The cloud workflow runs this before every trading cycle."""
+import copy
+import json
+import os
+import random
+import shutil
+import subprocess
+import sys
+import tempfile
+import textwrap
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+FILES = [f for f in os.listdir(ROOT) if f.endswith(".py") or f in ("config.json", "dashboard_template.html")]
+
+
+def run_isolated(code):
+    d = tempfile.mkdtemp(prefix="agent_test_")
+    try:
+        for f in FILES:
+            shutil.copy(os.path.join(ROOT, f), d)
+        env = {k: v for k, v in os.environ.items() if not k.startswith("TELEGRAM")}
+        r = subprocess.run([sys.executable, "-c", textwrap.dedent(code)], cwd=d, env=env,
+                           capture_output=True, text=True, timeout=600)
+        return r.returncode, (r.stdout + r.stderr).strip()
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
+PRELUDE = """
+import json, random, copy, sys, os
+sys.path.insert(0, os.getcwd())
+import numpy as np, pandas as pd
+from data import Dataset
+from synthetic import synthetic_dataset, truncated
+from strategy import backtest, random_genome, normalize
+cfg = json.load(open('config.json'))
+"""
+
+TESTS = {
+"no look-ahead: changing future prices never changes past results": PRELUDE + """
+ds = synthetic_dataset(cfg); ds2 = copy.deepcopy(ds); ds2._cache = {}
+end = ds.n - 1500; r = np.random.default_rng(0)
+for s in ds2.symbols:
+    for a in (ds2.o, ds2.h, ds2.l, ds2.c, ds2.v): a[s][end + 1:] *= r.uniform(0.5, 1.5, len(a[s][end + 1:]))
+if hasattr(ds2, 'ext'):
+    for k in ds2.ext: ds2.ext[k][end + 1:] = r.uniform(0, 100, len(ds2.ext[k][end + 1:]))
+rng = random.Random(1); bad = 0
+for i in range(40):
+    g = random_genome(rng)
+    for k in ('vol_filter', 'htf_filter', 'breadth_filter', 'fng_filter'):
+        if k in g: g[k] = (i + len(k)) % 2 == 0
+    bad += abs(backtest(g, ds, 400, end)['final_equity'] - backtest(g, ds2, 400, end)['final_equity']) > 1e-6
+assert bad == 0, f"{bad}/40 strategies changed"
+""",
+
+"no free money: random strategies lose about the fees on a fair-coin market": PRELUDE + """
+r = np.random.default_rng(5); fr = {}
+for s in cfg['symbols']:
+    c = 100 * np.exp(np.cumsum(r.normal(-0.015 ** 2 / 2, 0.015, 6000))); o = np.r_[c[0], c[:-1]]
+    fr[s] = pd.DataFrame({'ts': np.arange(6000) * 14400000, 'open': o, 'high': np.maximum(o, c) * 1.005,
+                          'low': np.minimum(o, c) * 0.995, 'close': c, 'volume': 1.0})
+d0 = Dataset(fr, '4h'); rng = random.Random(2)
+ms = [backtest(random_genome(rng), d0, 400, 6000) for _ in range(80)]
+rets = [m['total_return'] for m in ms if m['trades'] >= 10]
+assert len(rets) >= 15, f"only {len(rets)} strategies traded"
+assert np.median(rets) < 0, f"median {np.median(rets):.3f} of {len(rets)} trading strategies should be negative"
+""",
+
+"fees and slippage are charged on every buy and sell": PRELUDE + """
+n = 400; c = np.full(n, 100.0); c[300:] = 200.0
+fr = {'BTC/USDT': pd.DataFrame({'ts': np.arange(n) * 14400000, 'open': c, 'high': c, 'low': c, 'close': c, 'volume': 1.0})}
+d = Dataset(fr, '4h')
+g = normalize(random_genome(random.Random(0))); g.update(mode='breakout', don_len=10, mom_len=6, mom_thresh=-0.05, rsi_max=101,
+    regime_filter=False, use_tp=False, trail=False, max_hold=5, max_positions=1, sl_atr=1.0, vol_filter=False, htf_filter=False,
+    breadth_filter=False, max_atr_pct=1.0)
+m = backtest(g, d, 250, n, 10000, 0.001, 0.0005, record=True)
+t = m['trade_list'][0]
+gross = 200.0 / 200.0 - 1  # flat after the jump; entry and exit both at 200
+expected = (1 - 0.001) ** 2 * (1 - 0.0005) / (1 + 0.0005) - 1
+assert abs(t[6] - expected) < 1e-6, f"round trip {t[6]:.6f} vs expected {expected:.6f}"
+""",
+
+"paper trader makes the same trades as the backtest": PRELUDE + """
+import paper, ledger, learner
+ds = synthetic_dataset(cfg)
+g = normalize(random_genome(random.Random(11))); g.update(mode='breakout', don_len=30, mom_thresh=0.0, regime_filter=False, max_positions=3,
+    trail=True, use_tp=True, tp_atr=4.0, sl_atr=2.0, max_hold=40, vol_filter=False, htf_filter=False, breadth_filter=False, max_atr_pct=1.0, rsi_max=95)
+learner.save_json(learner.CHAMPION, {'genome': g, 'rules': 'test', 'promoted_at': 'T'})
+start = ds.n - 700
+st = paper.load_state(cfg)
+st['last_bar_ts'] = int(ds.ts[start - 1]); learner.save_json(paper.STATE, st)
+for k in range(start, ds.n):
+    paper.step(truncated(ds, k + 1), cfg)
+bt = backtest(g, ds, start, ds.n, cfg['starting_capital'], cfg['fee_rate'], cfg['slippage'], record=True)
+pt = [r for r in ledger._read() if r['status'] == 'CLOSED']
+st = paper.load_state(cfg)
+peq = st['cash'] + sum(p['qty'] * float(ds.c[s][-1]) for s, p in st['positions'].items())
+btn = len([t for t in bt['trade_list'] if t[7] != 'end'])
+diff = abs(peq / bt['final_equity'] - 1)
+assert abs(len(pt) - btn) <= max(2, 0.1 * btn), f"paper {len(pt)} trades vs backtest {btn}"
+assert diff < 0.03, f"paper equity {peq:.0f} vs backtest {bt['final_equity']:.0f} ({diff:.1%} apart)"
+print(f"paper {len(pt)} trades / equity {peq:.0f}; backtest {btn} trades / equity {bt['final_equity']:.0f}")
+""",
+
+"a missed 4-hour run does not skip a stop-loss": PRELUDE + """
+import paper, ledger, learner
+ds = synthetic_dataset(cfg)
+g = normalize(random_genome(random.Random(11))); g.update(mode='breakout', don_len=30, mom_thresh=0.0, regime_filter=False, max_positions=3,
+    trail=True, use_tp=False, sl_atr=1.5, max_hold=60, vol_filter=False, htf_filter=False, breadth_filter=False, max_atr_pct=1.0, rsi_max=95)
+learner.save_json(learner.CHAMPION, {'genome': g, 'rules': 'test', 'promoted_at': 'T'})
+start = ds.n - 700
+st = paper.load_state(cfg); st['last_bar_ts'] = int(ds.ts[start - 1]); learner.save_json(paper.STATE, st)
+k = start; missed = 0
+while k < ds.n:                     # run only every 3rd candle, like a scheduler that skipped two runs
+    before = {s: dict(p) for s, p in paper.load_state(cfg)['positions'].items()}
+    prev_t = int(np.searchsorted(ds.ts, paper.load_state(cfg)['last_bar_ts']))
+    paper.step(truncated(ds, k + 1), cfg)
+    after = paper.load_state(cfg)['positions']
+    for s, p in before.items():
+        if s in after and after[s].get('opened_ts') == p.get('opened_ts'):
+            lows = ds.l[s][prev_t + 1:k + 1]
+            missed += int(len(lows) and np.nanmin(lows) <= p['stop'] * 0.9999)
+    k += 3
+assert missed == 0, f"{missed} positions should already have been stopped out"
+""",
+
+"old saved strategies still load and behave the same": PRELUDE + """
+ds = synthetic_dataset(cfg)
+old = {k: v for k, v in random_genome(random.Random(3)).items() if k in ('mode','ema_fast','ema_slow','mom_len','mom_thresh','don_len','rsi_len','rsi_max','rsi_entry','rsi_exit','regime_filter','regime_len','atr_len','sl_atr','tp_atr','use_tp','trail','max_hold','max_positions')}
+if old['mode'] == 'pullback': old['mode'] = 'trend'
+a = backtest(old, ds, 400, ds.n)['final_equity']; b = backtest(normalize(old), ds, 400, ds.n)['final_equity']
+assert abs(a - b) < 1e-6
+""",
+
+"win rate and P&L statistics are computed correctly": PRELUDE + """
+import ledger
+ledger.open_signal('AAA/USDT', 10, 9, None, 100, 's'); ledger.close_signal('AAA/USDT', 11, 'target', 10.0, 0.1, 4)
+ledger.open_signal('AAA/USDT', 10, 9, None, 100, 's'); ledger.close_signal('AAA/USDT', 9, 'stop', -10.0, -0.1, 4)
+ledger.open_signal('BBB/USDT', 10, 9, None, 100, 's'); ledger.close_signal('BBB/USDT', 12, 'signal', 20.0, 0.2, 8)
+o, per = ledger.stats()
+assert o['trades'] == 3 and o['wins'] == 2 and abs(o['win_rate'] - 2/3) < 1e-9 and abs(o['pnl'] - 20) < 1e-9
+assert o['tp_hits'] == 1 and o['sl_hits'] == 1 and o['other_exits'] == 1
+assert per['AAA/USDT']['win_rate'] == 0.5 and per['BBB/USDT']['pnl'] == 20
+""",
+
+"news safety rule: no buying a coin with a fresh hack/exploit headline": PRELUDE + """
+import paper, ledger, learner, market, time
+ds = synthetic_dataset(cfg)
+os.makedirs('logs', exist_ok=True)
+items = [{"time": "", "ts": int(time.time()), "title": f"{c} exploit drains funds", "link": "", "source": "test",
+          "coins": [c], "risk": ["exploit"], "good": []} for c in cfg['symbols']]
+json.dump({"items": items}, open(market.NEWS_FILE, 'w'))
+g = normalize(random_genome(random.Random(11))); g.update(mode='breakout', don_len=30, mom_thresh=0.0, regime_filter=False, max_positions=3,
+    vol_filter=False, htf_filter=False, breadth_filter=False, fng_filter=False, max_atr_pct=1.0, rsi_max=95)
+learner.save_json(learner.CHAMPION, {'genome': g, 'rules': 'test', 'promoted_at': 'T'})
+start = ds.n - 300
+st = paper.load_state(cfg); st['last_bar_ts'] = int(ds.ts[start - 1]); learner.save_json(paper.STATE, st)
+for k in range(start, ds.n):
+    paper.step(truncated(ds, k + 1), cfg)
+assert not ledger._read(), f"{len(ledger._read())} buys despite risk headlines"
+assert backtest(g, ds, start, ds.n)['trades'] > 0, "test needs a strategy that would otherwise trade"
+""",
+
+"Fear & Greed: each candle sees only the previous day's value": PRELUDE + """
+import market
+day = 86_400_000; base = 1796515200000   # 2026-12-06 00:00 UTC
+ts = [base + h * 3_600_000 for h in (0, 4, 8, 20, 24)]
+v = market.align_fng(ts, {'2026-12-05': 9, '2026-12-06': 8, '2026-12-07': 50})
+assert list(v) == [9, 9, 9, 9, 8], list(v)
+""",
+
+"dashboard builds without errors": PRELUDE + """
+import dashboard
+out = dashboard.build(cfg, synthetic_dataset(cfg))
+html = open(out, encoding='utf-8').read()
+assert '/*__DATA__*/' not in html and len(html) > 5000
+""",
+}
+
+
+def main():
+    failed = 0
+    for name, code in TESTS.items():
+        rc, out = run_isolated(code)
+        ok = rc == 0
+        failed += not ok
+        print(("PASS  " if ok else "FAIL  ") + name)
+        if out and (not ok or "paper" in out[:6]):
+            print("      " + out.splitlines()[-1][:300])
+    print(f"\n{len(TESTS) - failed}/{len(TESTS)} passed")
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == "__main__":
+    main()

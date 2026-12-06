@@ -43,11 +43,16 @@ GENE_SPACE = {
     "breadth_filter": [True, False],     # only buy when enough of the basket is in an uptrend
     "breadth_min":    (0.2, 0.8, float),
     "max_atr_pct":    (0.02, 0.15, float),  # skip coins whose 4h ATR is above this % of price
+    # --- market sentiment (v3): Crypto Fear & Greed Index, 0 = extreme fear, 100 = extreme greed ---
+    "fng_filter":     [True, False],     # only buy while the index is inside [fng_min, fng_max]
+    "fng_min":        (0, 60, int),
+    "fng_max":        (40, 100, int),
 }
 
 # Values that reproduce the original (v1) behaviour, used to upgrade older saved strategies.
 DEFAULTS = {"vol_filter": False, "vol_len": 20, "vol_mult": 1.0, "htf_filter": False, "htf_days": 50,
-            "breadth_filter": False, "breadth_min": 0.5, "max_atr_pct": 1.0}
+            "breadth_filter": False, "breadth_min": 0.5, "max_atr_pct": 1.0,
+            "fng_filter": False, "fng_min": 0, "fng_max": 100}
 
 
 def normalize(g):
@@ -75,6 +80,8 @@ def repair(g):
             g["ema_slow"] = g["ema_fast"] + 10
     if g["rsi_exit"] <= g["rsi_entry"] + 5:
         g["rsi_exit"] = min(85.0, g["rsi_entry"] + 20)
+    if g.get("fng_min", 0) > g.get("fng_max", 100):
+        g["fng_min"], g["fng_max"] = g["fng_max"], g["fng_min"]
     return g
 
 
@@ -122,6 +129,8 @@ def describe(g):
         parts.append(f"only while BTC > EMA{g['regime_len']}")
     if g["breadth_filter"]:
         parts.append(f"only while >= {g['breadth_min']:.0%} of coins are above EMA{g['ema_slow']}")
+    if g["fng_filter"]:
+        parts.append(f"only while Fear & Greed is {g['fng_min']}-{g['fng_max']}")
     parts.append(f"stop {g['sl_atr']:.1f} ATR{' trailing' if g['trail'] else ''}")
     if g["use_tp"]:
         parts.append(f"target {g['tp_atr']:.1f} ATR")
@@ -160,10 +169,15 @@ class Signals:
         self.reg_c = ds.c[rs]
         self.reg_e = ds.ind(rs, "ema", g["regime_len"])
         self.breadth = ds.breadth(g["ema_slow"]) if g["breadth_filter"] else None
+        self.fng = getattr(ds, "ext", {}).get("fng") if g["fng_filter"] else None
 
     def regime_ok(self, t):
         if self.breadth is not None and not (self.breadth[t] >= self.g["breadth_min"]):
             return False
+        if self.fng is not None:
+            v = self.fng[t]
+            if v == v and not (self.g["fng_min"] <= v <= self.g["fng_max"]):   # missing data = no filter
+                return False
         if not self.g["regime_filter"]:
             return True
         c, e = self.reg_c[t], self.reg_e[t]

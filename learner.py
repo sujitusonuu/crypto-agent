@@ -186,14 +186,16 @@ def learn(ds, cfg, reason="scheduled", verbose=True):
         promote = hm["total_return"] > -0.05 and hm["profit_factor"] >= 0.9 and hm["trades"] >= L.get("min_holdout_trades", 12)
         why = "first strategy" if promote else "no candidate was acceptable on unseen data"
     else:
-        beats = hm["score"] > champ_hold["score"] + margin
+        champ_train = scored.get(json.dumps(champ["genome"], sort_keys=True), (float("-inf"),))[0]
+        beats = hm["score"] > champ_hold["score"] + margin and train_fit >= champ_train
         profitable = hm["total_return"] > 0 and hm["profit_factor"] > 1.0
         enough = hm["trades"] >= L.get("min_holdout_trades", 12)
         promote = beats and profitable and enough
         if promote:
             why = f"challenger beat champion on unseen data (score {hm['score']:.2f} vs {champ_hold['score']:.2f})"
         elif not beats:
-            why = f"champion still better/equal on unseen data ({champ_hold['score']:.2f} vs {hm['score']:.2f})"
+            why = (f"champion still better/equal (unseen data {champ_hold['score']:.2f} vs {hm['score']:.2f}, "
+                   f"training {champ_train:.2f} vs {train_fit:.2f})")
         elif not enough:
             why = f"challenger made only {hm['trades']} trades on unseen data - too few to trust"
         else:

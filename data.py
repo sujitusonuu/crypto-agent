@@ -147,6 +147,8 @@ def update_all(cfg, verbose=True):
                 print(f"  {s:12s} {len(out[s]):6d} candles")
         except Exception as e:  # keep going if one symbol fails
             print(f"  {s:12s} FAILED: {e}")
+    import market
+    market.update_fng()
     return out
 
 
@@ -170,6 +172,7 @@ class Dataset:
             self.c[s] = f["close"].to_numpy(float)
             self.v[s] = f["volume"].to_numpy(float) if "volume" in f else np.ones(self.n)
         self.regime_symbol = "BTC/USDT" if "BTC/USDT" in self.symbols else self.symbols[0]
+        self.ext = {}      # outside data aligned to candles, e.g. "fng" (Fear & Greed)
         self._cache = {}
 
     # ---- indicators (all causal: value at t uses data up to and including t) ----
@@ -243,4 +246,7 @@ def load_dataset(cfg, refresh=False):
                 frames[s] = f
         if not frames:
             raise SystemExit("No cached data. Run:  python agent.py fetch")
-    return Dataset(frames, cfg["timeframe"])
+    import market
+    ds = Dataset(frames, cfg["timeframe"])
+    ds.ext["fng"] = market.align_fng(ds.ts, market.load_fng())
+    return ds

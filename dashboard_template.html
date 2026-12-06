@@ -184,6 +184,27 @@ function render() {
     ${k('Profit factor', o.trades ? (o.profit_factor == null ? '∞' : o.profit_factor.toFixed(2)) : '-', 'gross profit ÷ gross loss')}
   </div>`));
 
+  // market mood & news
+  const fl = D.fng && D.fng.length ? D.fng[D.fng.length - 1] : null;
+  const fLabel = v => v < 25 ? 'Extreme Fear' : v < 45 ? 'Fear' : v <= 55 ? 'Neutral' : v <= 75 ? 'Greed' : 'Extreme Greed';
+  const mk = $(`<section class="card"><h2>Market mood &amp; news</h2><div class="grid two">
+    <div><div class="muted small">Crypto Fear &amp; Greed Index (0 = extreme fear, 100 = extreme greed)</div>
+      <div style="display:flex;align-items:baseline;gap:10px;margin:4px 0 6px"><span style="font-size:30px;font-weight:650">${fl ? fl.v : '-'}</span>
+      <span class="badge">${fl ? fLabel(fl.v) : 'no data yet'}</span><span class="muted small">${fl ? esc(fl.d) : ''}</span></div>
+      <div class="chart" id="fg"></div></div>
+    <div><div class="muted small" style="margin-bottom:6px">Latest headlines${D.news_veto ? ' · coins with a ⚠ risk headline in the last 24h are not bought' : ''}</div>
+      <div class="scroll" style="max-height:300px" id="nw"></div></div></div></section>`);
+  app.appendChild(mk);
+  if (D.fng && D.fng.length > 1) lineChart(mk.querySelector('#fg'), [{name: 'Fear & Greed', color: 'var(--series-1)', pts: D.fng.map(r => ({x: Date.parse(r.d + 'T00:00:00Z'), y: r.v}))}],
+    {label: 'Fear and Greed index', h: 200, fmtX: v => new Date(v).toLocaleDateString('en-GB', {day: 'numeric', month: 'short'}), fmtY: v => Math.round(v), fmtVal: v => v + ' (' + fLabel(v) + ')'});
+  else mk.querySelector('#fg').innerHTML = '<div class="empty">History appears after the next run.</div>';
+  mk.querySelector('#nw').innerHTML = D.news && D.news.length ? '<table><tbody>' + D.news.map(n => `<tr><td class="muted small" style="vertical-align:top">${esc(new Date(n.ts * 1000).toLocaleString('en-GB', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata'}))}</td>
+      <td style="white-space:normal"><a href="${esc(n.link)}" target="_blank" rel="noopener" style="color:var(--text-primary)">${esc(n.title)}</a>
+      <div class="small muted">${esc(n.source)}${n.coins.length ? ' · ' + n.coins.map(c => esc(c.replace('/USDT', ''))).join(', ') : ''}
+      ${n.risk.length ? ' · <span style="color:var(--critical);font-weight:600">⚠ risk: ' + esc(n.risk.join(', ')) + '</span>' : ''}
+      ${n.good.length ? ' · <span style="color:var(--good-text);font-weight:600">▲ ' + esc(n.good.join(', ')) + '</span>' : ''}</div></td></tr>`).join('') + '</tbody></table>'
+    : '<div class="empty">Headlines appear after the next run.</div>';
+
   // open positions
   const op = D.positions.length ? `<div class="scroll"><table><thead><tr><th>Coin</th><th>Opened (UTC)</th><th class="num">Entry</th><th class="num">Now</th><th class="num">Stop-loss</th><th class="num">Take-profit</th><th class="num">Size</th><th class="num">Unrealised P&L</th></tr></thead><tbody>` +
     D.positions.map(p => `<tr><td><b>${esc(p.coin)}</b></td><td>${esc(String(p.opened).replace(' UTC', ''))}</td><td class="num">${px(p.entry)}</td><td class="num">${px(p.price)}</td>

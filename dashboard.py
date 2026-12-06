@@ -8,6 +8,7 @@ from datetime import datetime, timedelta, timezone
 import numpy as np
 
 import ledger
+import market
 from data import load_dataset, tf_to_ms
 from learner import CHAMPION, JOURNAL, ROOT, load_json
 from paper import EQUITY, STATE
@@ -84,6 +85,8 @@ def collect(cfg, ds=None):
                      "train": champ.get("train"), "history": champ.get("history", [])} if champ else None,
         "journal": journal[-30:], "backtest": bt, "prices": price,
         "universe": ds.symbols, "timeframe": cfg["timeframe"], "fee": cfg["fee_rate"],
+        "fng": [{"d": d, "v": v} for d, v in sorted(market.load_fng().items())[-120:]],
+        "news": market.load_news()[:25], "news_veto": cfg.get("news_veto", True),
     }
 
 

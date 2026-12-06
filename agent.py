@@ -68,6 +68,10 @@ def agent_cycle(cfg, ex=None, offline_ds=None):
     if offline_ds is None:
         print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M')}] updating market data")
         update_all(cfg, verbose=False)
+        import market
+        news = market.update_news()
+        flagged = [n for n in news if n["risk"] and n["coins"]]
+        print(f"  news: {len(news)} recent headlines, {len(flagged)} flagged as risk for a coin")
         ds = load_dataset(cfg)
     else:
         ds = offline_ds

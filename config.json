@@ -38,5 +38,6 @@
     "poll_buffer_seconds": 90,
     "degrade_min_trades": 15,
     "degrade_profit_factor": 0.9
-  }
+  },
+  "news_veto": true
 }

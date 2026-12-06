@@ -10,7 +10,10 @@ Uses the SAME Signals class as the backtester, so live and backtest logic cannot
 import csv
 import os
 
+import numpy as np
+
 import ledger
+import market
 import notify
 from data import bars_per_day
 from learner import CHAMPION, LOG_DIR, MODEL_DIR, journal, load_json, now_iso, save_json
@@ -76,18 +79,35 @@ def step(ds, cfg, live_prices=None):
                     f"P&amp;L: <b>{pnl:+,.2f} USD ({pnl / p['cost']:+.2%})</b>, held {p['held'] * hours_per_bar:.0f}h\n\n"
                     f"{coin_rec}\n{all_rec}\n\n<i>Paper trading - not financial advice.</i>")
 
-    # 1) stops / targets touched during the candle that just closed
-    for s in list(st["positions"]):
-        p = st["positions"][s]
-        if bar_ts <= p["opened_ts"]:
-            continue
-        h, l = ds.h[s][t], ds.l[s][t]
-        if l != l:  # NaN
-            continue
-        if l <= p["stop"]:
-            close(s, p["stop"] * (1 - slip), "stop")
-        elif g["use_tp"] and h >= p["tp"]:
-            close(s, p["tp"] * (1 - slip), "target")
+    # 1) stops / targets touched during every candle since the last run (catches up if runs were skipped)
+    if st["last_bar_ts"]:
+        first = int(np.searchsorted(ds.ts, st["last_bar_ts"], side="right"))
+        bars = list(range(max(first, t - 60), t + 1))
+    else:
+        bars = [t]
+    for i in bars:
+        bts = int(ds.ts[i])
+        for s in list(st["positions"]):
+            p = st["positions"][s]
+            if bts <= p["opened_ts"]:
+                continue
+            o, h, l = ds.o[s][i], ds.h[s][i], ds.l[s][i]
+            if l != l:  # NaN
+                continue
+            o = o if o == o else p["stop"]
+            if l <= p["stop"]:
+                close(s, min(o, p["stop"]) * (1 - slip), "stop")   # a gap below the stop fills at the open
+            elif g["use_tp"] and h >= p["tp"]:
+                close(s, max(o, p["tp"]) * (1 - slip), "target")
+        if i < t:  # a skipped candle: trail the stop and count the bar, as if the agent had run then
+            for s, p in st["positions"].items():
+                c = float(ds.c[s][i])
+                if g["trail"] and c == c:
+                    p["stop"] = max(p["stop"], c - g["sl_atr"] * float(sig.I[s]["atr"][i]))
+                if int(ds.ts[i]) > p["opened_ts"]:
+                    p["held"] += 1
+    if len(bars) > 1:
+        events.append(f"caught up on {len(bars) - 1} missed candle(s)")
 
     # 2) trail, age, signal exits
     for s in list(st["positions"]):
@@ -105,9 +125,15 @@ def step(ds, cfg, live_prices=None):
     if slots > 0 and sig.regime_ok(t):
         cands = sorted(((sig.entry_score(s, t), s) for s in ds.symbols if s not in st["positions"]),
                        key=lambda x: (x[0] is not None, x[0] or 0), reverse=True)
-        for sc, s in cands[:slots]:
-            if sc is None:
+        bought = 0
+        for sc, s in cands:
+            if sc is None or bought >= slots:
                 break
+            bad = market.risk_headlines(s) if cfg.get("news_veto", True) else []
+            if bad:
+                events.append(f"skipped BUY {s}: risk headline - {bad[0]['title'][:80]}")
+                continue
+            bought += 1
             alloc = min(equity / g["max_positions"], st["cash"])
             if alloc < 10:
                 break
@@ -123,11 +149,17 @@ def step(ds, cfg, live_prices=None):
             max_h = g["max_hold"] * hours_per_bar
             tp_line = (f"Take-profit: <b>{ledger._fmt_px(tp)}</b> ({tp / px - 1:+.1%})" if tp else
                        f"Take-profit: none - sells on trend reversal or after {max_h:.0f}h at most")
+            fa = getattr(ds, "ext", {}).get("fng")
+            fv = float(fa[t]) if fa is not None else float("nan")
+            mood = (f"Market mood: Fear &amp; Greed {fv:.0f} ({market.fng_label(fv)})\n" if fv == fv else "")
+            heads = [n for n in market.load_news() if s in n["coins"]][:2]
+            news_lines = "".join(f"• {ledger.esc(n['title'][:110])}\n" for n in heads)
             notify.send(f"🟢 <b>BUY {s}</b>\n"
                         f"Entry: <b>{ledger._fmt_px(px)}</b>\n"
                         f"Stop-loss: <b>{ledger._fmt_px(sl)}</b> ({sl / px - 1:+.1%})"
                         f"{' - trailing' if g['trail'] else ''}\n{tp_line}\n"
-                        f"Paper size: ${alloc:,.0f} ({alloc / equity:.0%} of portfolio)\n\n"
+                        f"Paper size: ${alloc:,.0f} ({alloc / equity:.0%} of portfolio)\n{mood}"
+                        f"{'Recent news:' + chr(10) + news_lines if news_lines else ''}\n"
                         f"Strategy: {ledger.esc(champ['rules'])}\n\n<i>Paper trading - not financial advice.</i>")
 
     equity = st["cash"] + sum(p["qty"] * px_now(s) for s, p in st["positions"].items())

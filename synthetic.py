@@ -29,7 +29,11 @@ def synthetic_dataset(cfg, years=4, seed=1):
         frames[s] = pd.DataFrame({"ts": ts[start:], "open": openp[start:], "high": high[start:],
                                   "low": low[start:], "close": close[start:],
                                   "volume": np.exp(rng.normal(0, 0.5, n))[start:] * (1 + np.abs(r)[start:] * 50)})
-    return Dataset(frames, cfg["timeframe"])
+    ds = Dataset(frames, cfg["timeframe"])
+    # synthetic sentiment that loosely follows the market regime (0-100)
+    ds.ext["fng"] = np.clip(50 + 30 * np.tanh(np.cumsum(mkt) * 8 - np.convolve(np.cumsum(mkt) * 8, np.ones(180) / 180, "same"))
+                            + rng.normal(0, 6, n), 0, 100).round()
+    return ds
 
 
 def truncated(ds, upto):
@@ -42,5 +46,6 @@ def truncated(ds, upto):
     d.l = {s: v[:upto] for s, v in ds.l.items()}
     d.c = {s: v[:upto] for s, v in ds.c.items()}
     d.v = {s: v[:upto] for s, v in ds.v.items()}
+    d.ext = {k: v[:upto] for k, v in ds.ext.items()}
     d._cache = {}
     return d
