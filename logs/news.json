@@ -1,0 +1,277 @@
+{
+ "updated": 1796586634,
+ "items": [
+  {
+   "time": "2026-12-06 16:01",
+   "ts": 1796572863,
+   "title": "This a16z-Backed Project Says It Can Shield Bitcoin From Quantum Attacks Today\u2014With a Laptop",
+   "link": "https://decrypt.co/384650/a16z-espresso-shield-bitcoin-quantum-attacks",
+   "source": "decrypt.co",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-06 15:18",
+   "ts": 1796570300,
+   "title": "Tornado Cash Users Told to 'Calmly' Withdraw Funds as Ethereum Foundation Flags BN254 Flaw",
+   "link": "https://decrypt.co/384656/tornado-cash-users-told-to-calmly-withdraw-as-ethereum-foundation-flags-bn254-flaw",
+   "source": "decrypt.co",
+   "coins": [
+    "ETH/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-06 14:20",
+   "ts": 1796566800,
+   "title": "Here\u2019s what happened in crypto today",
+   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-06 14:08",
+   "ts": 1796566080,
+   "title": "Payward wins conditional OCC approval for US national trust bank",
+   "link": "https://cointelegraph.com/news/payward-wins-conditional-occ-approval-for-us-national-trust-bank?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-06 14:01",
+   "ts": 1796565662,
+   "title": "What Is Amazon Ergo? The Open-Weights AI Model Built for Coding",
+   "link": "https://decrypt.co/resources/what-is-amazon-ergo-the-open-weights-ai-model-built-for-coding",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-06 14:00",
+   "ts": 1796565600,
+   "title": "France\u2019s DeFi liability proposal could leave platforms paying",
+   "link": "https://cointelegraph.com/opinion/frances-defi-liability-proposal-could-leave-platforms-paying?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-06 11:37",
+   "ts": 1796557078,
+   "title": "AI-Found Cryptography Weaknesses Not an 'Immediate Threat,' Say Anthropic and OpenAI",
+   "link": "https://decrypt.co/384652/ai-found-cryptography-weaknesses-not-an-immediate-threat-say-anthropic-and-openai",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-06 10:40",
+   "ts": 1796553600,
+   "title": "Meta has cut 1.5M teen accounts following Australia social media ban: Reuters",
+   "link": "https://cointelegraph.com/news/meta-has-cut-15m-teen-accounts-following-australia-social-media-ban-reuters?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [
+    "ban"
+   ],
+   "good": []
+  },
+  {
+   "time": "2026-12-06 07:40",
+   "ts": 1796542800,
+   "title": "OpenAI, Anthropic say cryptography has weaknesses but faces no immediate threat",
+   "link": "https://cointelegraph.com/news/openai-anthropic-say-cryptography-has-weaknesses-but-faces-no-immediate-threat?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-05 17:01",
+   "ts": 1796490062,
+   "title": "Ripple CEO Says 2028 'No Longer Soon Enough' for Quantum-Safe XRP",
+   "link": "https://decrypt.co/384641/ripple-ceo-2028-no-longer-soon-enough-quantum-safe-xrp",
+   "source": "decrypt.co",
+   "coins": [
+    "XRP/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-05 16:01",
+   "ts": 1796486462,
+   "title": "If an AI Helps Hack Your Company, Who Pays? Big Companies Don\u2019t Really Know",
+   "link": "https://decrypt.co/384639/if-ai-helps-hack-your-company-who-pays-big-companies",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [
+    "hack"
+   ],
+   "good": []
+  },
+  {
+   "time": "2026-12-05 14:23",
+   "ts": 1796480580,
+   "title": "Binance announces post-quantum upgrade for blockchain security",
+   "link": "https://cointelegraph.com/news/binance-announces-post-quantum-upgrade-for-blockchain-security?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": [
+    "upgrade"
+   ]
+  },
+  {
+   "time": "2026-12-05 14:01",
+   "ts": 1796479264,
+   "title": "From Bitcoin to Zcash: How Crypto Projects Are Moving to Go Quantum-Safe",
+   "link": "https://decrypt.co/384554/from-bitcoin-to-zcash-how-crypto-projects-are-moving-to-go-quantum-safe",
+   "source": "decrypt.co",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-05 10:23",
+   "ts": 1796466180,
+   "title": "Bronx man charged with $6M crypto theft in Coinbase impersonation fraud",
+   "link": "https://cointelegraph.com/news/bronx-man-charged-with-6m-crypto-theft-in-coinbase-impersonation-fraud?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [
+    "charged"
+   ],
+   "good": []
+  },
+  {
+   "time": "2026-12-05 07:46",
+   "ts": 1796456760,
+   "title": "Trump Media transfers $25M to cover margin call on Bitcoin-backed loan: Report",
+   "link": "https://cointelegraph.com/news/trump-media-transfers-25m-to-cover-margin-call-on-bitcoin-backed-loan-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-04 22:46",
+   "ts": 1796424366,
+   "title": "Why Metaplanet might sell Bitcoin to buy back its stock",
+   "link": "https://cointelegraph.com/news/why-metaplanet-might-sell-bitcoin-to-buy-back-its-stock?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-04 22:06",
+   "ts": 1796421962,
+   "title": "Trump Media Could Get Rekt as Bitcoin Breaches Estimated Loan Liquidation Levels",
+   "link": "https://decrypt.co/384617/trump-media-could-get-rekt-bitcoin-breaches-estimated-loan-liquidation",
+   "source": "decrypt.co",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-04 21:48",
+   "ts": 1796420913,
+   "title": "FinCEN delays MEXC transfer ban by 30 days as exchange seeks resolution",
+   "link": "https://cointelegraph.com/news/fincen-delays-mexc-transfer-ban-30-days-exchange-seeks-resolution?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [
+    "ban"
+   ],
+   "good": []
+  },
+  {
+   "time": "2026-12-04 21:18",
+   "ts": 1796419132,
+   "title": "Binance warns Chrome flaw could expose Android users\u2019 saved passwords",
+   "link": "https://cointelegraph.com/news/binance-warns-chrome-flaw-could-expose-android-users-saved-passwords?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-04 21:05",
+   "ts": 1796418303,
+   "title": "CFTC Draws the Line on Sports Betting Contracts in New Prediction-Market Rule",
+   "link": "https://decrypt.co/384615/cftc-draws-line-sports-betting-contracts-prediction-market-rule",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-04 20:39",
+   "ts": 1796416785,
+   "title": "\u2018Memecoins had to walk\u2019 so tokenized RWAs could run: Solana exec",
+   "link": "https://cointelegraph.com/interview/memecoins-had-to-walk-so-tokenized-rwas-could-run-solana-exec?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "SOL/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-04 20:15",
+   "ts": 1796415303,
+   "title": "Bitcoin exchange inflows reach highest level since FTX collapse",
+   "link": "https://cointelegraph.com/news/bitcoin-exchange-inflows-hit-four-year-high-investor-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": [
+    "inflows"
+   ]
+  },
+  {
+   "time": "2026-12-04 20:06",
+   "ts": 1796414766,
+   "title": "Cathie Wood\u2019s ARK Buys $37 Million in Crypto Stocks, Bitcoin ETF as Market Crashes",
+   "link": "https://decrypt.co/384602/cathie-woods-ark-buys-37-million-crypto-stocks-bitcoin-etf",
+   "source": "decrypt.co",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-04 19:52",
+   "ts": 1796413930,
+   "title": "Token Terminal to acquire Artemis\u2019 crypto data business",
+   "link": "https://cointelegraph.com/news/token-terminal-acquire-artemis-crypto-data-business?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  }
+ ]
+}

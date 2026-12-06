@@ -8,6 +8,9 @@
     "breadth_filter": false,
     "breadth_min": 0.8,
     "max_atr_pct": 1,
+    "fng_filter": false,
+    "fng_min": 0,
+    "fng_max": 100,
     "mode": "breakout",
     "ema_fast": 35,
     "ema_slow": 250,
@@ -61,5 +64,15 @@
         "score": 0.05248953821166158
       }
     }
-  ]
+  ],
+  "last_reviewed": "2026-12-06 19:51 UTC",
+  "holdout_latest": {
+    "total_return": 0.15453286432100355,
+    "sharpe": 1.1548449663917564,
+    "max_drawdown": 0.12576367319930593,
+    "trades": 21,
+    "win_rate": 0.38095238095238093,
+    "profit_factor": 1.53933166666138,
+    "score": 0.9167497282965182
+  }
 }

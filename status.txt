@@ -6,3 +6,4 @@ Champion strategy (promoted 2026-12-06 18:26 UTC):
 Paper portfolio: cash 10000.00, positions: none
 
 Recent learning decisions:
+  2026-12-06 19:51 UTC  kept      champion still better/equal (unseen data 0.92 vs 0.92, training 1.51 vs 1.65)
