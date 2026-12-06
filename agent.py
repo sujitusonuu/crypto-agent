@@ -7,6 +7,7 @@
   python agent.py paper --once     process just the latest candle and exit (for Task Scheduler / cron)
   python agent.py status           show champion, paper portfolio and last decisions
   python agent.py report           build report.html
+  python agent.py dashboard        build site/index.html (the web dashboard)
   python agent.py demo             offline test on synthetic data (no internet needed)
 """
 import argparse
@@ -171,7 +172,7 @@ def cmd_demo(cfg):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["fetch", "learn", "backtest", "paper", "status", "report", "demo"])
+    ap.add_argument("command", choices=["fetch", "learn", "backtest", "paper", "status", "report", "dashboard", "demo"])
     ap.add_argument("--once", action="store_true")
     a = ap.parse_args()
     cfg = load_cfg()
@@ -190,6 +191,9 @@ def main():
     elif a.command == "report":
         from report import build_report
         print("Report written to", build_report(cfg))
+    elif a.command == "dashboard":
+        from dashboard import build
+        print("Dashboard written to", build(cfg))
     elif a.command == "demo":
         cmd_demo(cfg)
 
