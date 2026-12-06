@@ -15,7 +15,7 @@ import numpy as np
 # Genome: every parameter the learner is allowed to change, with its range.
 # ---------------------------------------------------------------------------
 GENE_SPACE = {
-    "mode":          ["trend", "breakout", "mean_reversion"],
+    "mode":          ["trend", "breakout", "mean_reversion", "pullback"],
     "ema_fast":      (5, 60, int),
     "ema_slow":      (20, 250, int),
     "mom_len":       (6, 120, int),      # bars for rate-of-change
@@ -34,7 +34,27 @@ GENE_SPACE = {
     "trail":         [True, False],      # trailing stop
     "max_hold":      (6, 180, int),      # bars
     "max_positions": (1, 6, int),
+    # --- extra information the agent can choose to use (v2) ---
+    "vol_filter":     [True, False],     # only buy when volume is above its recent average
+    "vol_len":        (10, 60, int),
+    "vol_mult":       (0.8, 3.0, float),
+    "htf_filter":     [True, False],     # only buy coins above their own long-term (daily-scale) trend
+    "htf_days":       (10, 100, int),
+    "breadth_filter": [True, False],     # only buy when enough of the basket is in an uptrend
+    "breadth_min":    (0.2, 0.8, float),
+    "max_atr_pct":    (0.02, 0.15, float),  # skip coins whose 4h ATR is above this % of price
 }
+
+# Values that reproduce the original (v1) behaviour, used to upgrade older saved strategies.
+DEFAULTS = {"vol_filter": False, "vol_len": 20, "vol_mult": 1.0, "htf_filter": False, "htf_days": 50,
+            "breadth_filter": False, "breadth_min": 0.5, "max_atr_pct": 1.0}
+
+
+def normalize(g):
+    """Fill genes missing from strategies saved by an older version (keeps their behaviour)."""
+    out = dict(DEFAULTS)
+    out.update(g)
+    return out
 
 
 def random_genome(rng=random):
@@ -59,7 +79,7 @@ def repair(g):
 
 
 def mutate(g, rate=0.25, rng=random):
-    g = dict(g)
+    g = normalize(g)
     for k, spec in GENE_SPACE.items():
         if rng.random() > rate:
             continue
@@ -75,20 +95,33 @@ def mutate(g, rate=0.25, rng=random):
 
 
 def crossover(a, b, rng=random):
+    a, b = normalize(a), normalize(b)
     return repair({k: (a[k] if rng.random() < 0.5 else b[k]) for k in GENE_SPACE})
 
 
 def describe(g):
+    g = normalize(g)
     m = g["mode"]
     if m == "trend":
         entry = f"EMA{g['ema_fast']} > EMA{g['ema_slow']} and {g['mom_len']}-bar momentum > {g['mom_thresh']:.1%}"
     elif m == "breakout":
         entry = f"close breaks {g['don_len']}-bar high and momentum > {g['mom_thresh']:.1%}"
+    elif m == "pullback":
+        entry = (f"EMA{g['ema_fast']} > EMA{g['ema_slow']} and RSI{g['rsi_len']} dips below {g['rsi_entry']:.0f} "
+                 f"(exit when RSI > {g['rsi_exit']:.0f} or trend ends)")
     else:
         entry = f"RSI{g['rsi_len']} < {g['rsi_entry']:.0f} (exit when RSI > {g['rsi_exit']:.0f})"
     parts = [f"{m.upper()}: buy when {entry}"]
+    if g["vol_filter"]:
+        parts.append(f"volume > {g['vol_mult']:.1f}x its {g['vol_len']}-bar average")
+    if g["htf_filter"]:
+        parts.append(f"coin above its {g['htf_days']}-day trend")
+    if g["max_atr_pct"] < 1:
+        parts.append(f"skip if volatility > {g['max_atr_pct']:.1%}")
     if g["regime_filter"]:
         parts.append(f"only while BTC > EMA{g['regime_len']}")
+    if g["breadth_filter"]:
+        parts.append(f"only while >= {g['breadth_min']:.0%} of coins are above EMA{g['ema_slow']}")
     parts.append(f"stop {g['sl_atr']:.1f} ATR{' trailing' if g['trail'] else ''}")
     if g["use_tp"]:
         parts.append(f"target {g['tp_atr']:.1f} ATR")
@@ -103,8 +136,11 @@ class Signals:
     """Pre-fetches the indicator arrays a genome needs so lookups are cheap."""
 
     def __init__(self, g, ds):
+        from data import bars_per_day
+        g = normalize(g)
         self.g, self.ds = g, ds
         self.I = {}
+        htf_n = max(2, int(g["htf_days"] * bars_per_day(ds.timeframe)))
         for s in ds.symbols:
             d = {
                 "atr": ds.ind(s, "atr", g["atr_len"]),
@@ -115,12 +151,19 @@ class Signals:
             }
             if g["mode"] == "breakout":
                 d["donhi"] = ds.ind(s, "donhi", g["don_len"])
+            if g["vol_filter"]:
+                d["volr"] = ds.ind(s, "volratio", g["vol_len"])
+            if g["htf_filter"]:
+                d["htf"] = ds.ind(s, "ema", htf_n)
             self.I[s] = d
         rs = ds.regime_symbol
         self.reg_c = ds.c[rs]
         self.reg_e = ds.ind(rs, "ema", g["regime_len"])
+        self.breadth = ds.breadth(g["ema_slow"]) if g["breadth_filter"] else None
 
     def regime_ok(self, t):
+        if self.breadth is not None and not (self.breadth[t] >= self.g["breadth_min"]):
+            return False
         if not self.g["regime_filter"]:
             return True
         c, e = self.reg_c[t], self.reg_e[t]
@@ -132,6 +175,13 @@ class Signals:
         rsi, roc = d["rsi"][t], d["roc"][t]
         if math.isnan(c) or math.isnan(rsi) or math.isnan(roc) or math.isnan(d["atr"][t]):
             return None
+        # extra filters shared by every style
+        if d["atr"][t] / c > g["max_atr_pct"]:
+            return None
+        if g["vol_filter"] and not (d["volr"][t] >= g["vol_mult"]):
+            return None
+        if g["htf_filter"] and not (c > d["htf"][t]):
+            return None
         m = g["mode"]
         if m == "trend":
             ef, es = d["ema_f"][t], d["ema_s"][t]
@@ -141,6 +191,11 @@ class Signals:
         if m == "breakout":
             dh = d["donhi"][t]
             if math.isnan(dh) or not (c > dh and roc > g["mom_thresh"] and rsi < g["rsi_max"]):
+                return None
+            return roc
+        if m == "pullback":
+            ef, es = d["ema_f"][t], d["ema_s"][t]
+            if math.isnan(es) or not (ef > es and rsi < g["rsi_entry"]):
                 return None
             return roc
         # mean reversion
@@ -157,6 +212,8 @@ class Signals:
             return d["ema_f"][t] < d["ema_s"][t]
         if m == "breakout":
             return c < d["ema_s"][t]
+        if m == "pullback":
+            return d["rsi"][t] > g["rsi_exit"] or d["ema_f"][t] < d["ema_s"][t]
         return d["rsi"][t] > g["rsi_exit"]
 
 
@@ -164,6 +221,7 @@ class Signals:
 # Backtester
 # ---------------------------------------------------------------------------
 def backtest(g, ds, start, end, capital=10_000.0, fee=0.001, slip=0.0005, record=False, sig=None):
+    g = normalize(g)
     sig = sig or Signals(g, ds)
     syms = ds.symbols
     O, H, L, C = ds.o, ds.h, ds.l, ds.c

@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 
 import numpy as np
 
-from strategy import GENE_SPACE, backtest, crossover, describe, fitness, mutate, random_genome
+from strategy import GENE_SPACE, backtest, crossover, describe, fitness, mutate, normalize, random_genome
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 MODEL_DIR = os.path.join(ROOT, "models")
@@ -98,7 +98,7 @@ def splits(ds, L):
 def holdout_eval(g, ds, hold, cfg):
     L = cfg["learning"]
     m = backtest(g, ds, hold[0], hold[1], cfg["starting_capital"], cfg["fee_rate"], cfg["slippage"])
-    min_tr = max(3, int(L["min_trades"] * L["holdout_days"] / L["train_days"]))
+    min_tr = max(L.get("min_holdout_trades", 12), int(L["min_trades"] * L["holdout_days"] / L["train_days"]))
     m["score"] = fitness(m, min_tr, L["win_rate_weight"], L["max_drawdown_cap"])
     return m
 
@@ -109,6 +109,10 @@ def learn(ds, cfg, reason="scheduled", verbose=True):
     folds, hold = splits(ds, L)
     champ = load_json(CHAMPION, None)
     hof = load_json(HOF, [])
+    if champ:
+        champ["genome"] = normalize(champ["genome"])   # upgrade strategies saved by older versions
+    for h in hof:
+        h["genome"] = normalize(h["genome"])
 
     if verbose:
         print(f"Learning cycle ({reason})")
@@ -179,16 +183,19 @@ def learn(ds, cfg, reason="scheduled", verbose=True):
 
     margin = L["promotion_margin"]
     if champ is None:
-        promote = hm["total_return"] > -0.05 and hm["profit_factor"] >= 0.9
+        promote = hm["total_return"] > -0.05 and hm["profit_factor"] >= 0.9 and hm["trades"] >= L.get("min_holdout_trades", 12)
         why = "first strategy" if promote else "no candidate was acceptable on unseen data"
     else:
         beats = hm["score"] > champ_hold["score"] + margin
         profitable = hm["total_return"] > 0 and hm["profit_factor"] > 1.0
-        promote = beats and profitable
+        enough = hm["trades"] >= L.get("min_holdout_trades", 12)
+        promote = beats and profitable and enough
         if promote:
             why = f"challenger beat champion on unseen data (score {hm['score']:.2f} vs {champ_hold['score']:.2f})"
         elif not beats:
             why = f"champion still better/equal on unseen data ({champ_hold['score']:.2f} vs {hm['score']:.2f})"
+        elif not enough:
+            why = f"challenger made only {hm['trades']} trades on unseen data - too few to trust"
         else:
             why = "challenger scored higher but was not profitable on unseen data"
 

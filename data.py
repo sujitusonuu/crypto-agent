@@ -159,7 +159,7 @@ class Dataset:
         idx = sorted(set().union(*[set(frames[s]["ts"].astype(np.int64)) for s in self.symbols]))
         self.ts = np.array(idx, dtype=np.int64)
         self.n = len(self.ts)
-        self.o, self.h, self.l, self.c = {}, {}, {}, {}
+        self.o, self.h, self.l, self.c, self.v = {}, {}, {}, {}, {}
         for s in self.symbols:
             f = frames[s].copy()
             f["ts"] = f["ts"].astype(np.int64)
@@ -168,6 +168,7 @@ class Dataset:
             self.h[s] = f["high"].to_numpy(float)
             self.l[s] = f["low"].to_numpy(float)
             self.c[s] = f["close"].to_numpy(float)
+            self.v[s] = f["volume"].to_numpy(float) if "volume" in f else np.ones(self.n)
         self.regime_symbol = "BTC/USDT" if "BTC/USDT" in self.symbols else self.symbols[0]
         self._cache = {}
 
@@ -192,11 +193,30 @@ class Dataset:
             pc = c.shift(1)
             tr = pd.concat([h - l, (h - pc).abs(), (l - pc).abs()], axis=1).max(axis=1)
             v = tr.ewm(alpha=1 / n, adjust=False, min_periods=n).mean().to_numpy()
+        elif name == "volratio":  # this bar's volume / average volume of the last n bars
+            vol = pd.Series(self.v[sym])
+            v = (vol / vol.rolling(n, min_periods=n).mean().replace(0, np.nan)).to_numpy()
         elif name == "donhi":  # highest high of the PREVIOUS n bars
             v = pd.Series(self.h[sym]).rolling(n).max().shift(1).to_numpy()
         else:
             raise ValueError(name)
         self._cache[key] = v
+        return v
+
+    def breadth(self, n):
+        """Share of coins (with data) whose close is above their own EMA(n), per bar."""
+        key = ("*", "breadth", n)
+        v = self._cache.get(key)
+        if v is None:
+            above = np.zeros(self.n)
+            count = np.zeros(self.n)
+            for s in self.symbols:
+                c, e = self.c[s], self.ind(s, "ema", n)
+                ok = ~(np.isnan(c) | np.isnan(e))
+                count += ok
+                above += ok & (c > e)
+            v = np.where(count > 0, above / np.maximum(count, 1), np.nan)
+            self._cache[key] = v
         return v
 
     def date(self, i):
