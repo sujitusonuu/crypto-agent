@@ -1,0 +1,38 @@
+name: crypto-agent
+
+# Runs 5 minutes after every 4h Binance candle closes (00,04,08,12,16,20 UTC = 05:35, 09:35 ... IST)
+on:
+  schedule:
+    - cron: "5 0,4,8,12,16,20 * * *"
+  workflow_dispatch: {}          # "Run workflow" button for a manual run
+
+permissions:
+  contents: write                # lets the agent save its memory (models/, logs/, data/) back to the repo
+
+concurrency:
+  group: crypto-agent
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Agent cycle (update data, re-learn if due, paper trade)
+        run: python agent.py paper --once
+      - name: Report
+        run: python agent.py report && python agent.py status | tee status.txt
+      - name: Save agent memory
+        run: |
+          git config user.name  "crypto-agent-bot"
+          git config user.email "crypto-agent-bot@users.noreply.github.com"
+          git add data models logs report.html status.txt
+          git commit -m "agent cycle $(date -u +'%Y-%m-%d %H:%M UTC')" || echo "nothing to save"
+          git pull --rebase --autostash || true
+          git push
