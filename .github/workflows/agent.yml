@@ -31,6 +31,8 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       - name: Report
         run: python agent.py report && python agent.py status | tee status.txt
+      - name: Dashboard
+        run: python agent.py dashboard
       - name: Save agent memory
         run: |
           git config user.name  "crypto-agent-bot"
@@ -39,3 +41,21 @@ jobs:
           git commit -m "agent cycle $(date -u +'%Y-%m-%d %H:%M UTC')" || echo "nothing to save"
           git pull --rebase --autostash || true
           git push
+      - name: Package dashboard
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: run
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish dashboard to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
