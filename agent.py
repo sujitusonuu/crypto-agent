@@ -22,6 +22,8 @@ sys.path.insert(0, ROOT)
 from data import load_dataset, make_exchange, tf_to_ms, update_all  # noqa: E402
 from learner import CHAMPION, JOURNAL, MODEL_DIR, learn, load_json, save_json  # noqa: E402
 from strategy import backtest, describe  # noqa: E402
+import notify  # noqa: E402
+from html import escape as notify_esc  # noqa: E402
 
 AGENT_STATE = os.path.join(MODEL_DIR, "agent_state.json")
 
@@ -80,9 +82,21 @@ def agent_cycle(cfg, ex=None, offline_ds=None):
         if r and time.time() - ast["last_learn"] > 86400:
             reason = r
     if reason:
-        learn(ds, cfg, reason=reason)
+        entry = learn(ds, cfg, reason=reason)
         ast["last_learn"] = time.time()
         save_json(AGENT_STATE, ast)
+        if entry.get("promoted"):
+            h = entry["challenger"]["holdout"]
+            notify.send(f"🧠 <b>New strategy adopted</b> ({entry['reason']})\n{notify_esc(entry['challenger']['rules'])}\n\n"
+                        f"Test on unseen data: return {h['total_return']:+.1%}, win rate {h['win_rate']:.0%}, "
+                        f"{h['trades']} trades")
+
+    if notify.enabled() and not ast.get("telegram_hello"):
+        champ = load_json(CHAMPION, None)
+        if notify.send("✅ <b>Crypto agent connected</b>\nYou will get a message for every buy, sell and strategy change.\n\n"
+                       f"Current strategy: {notify_esc(champ['rules']) if champ else 'none yet'}"):
+            ast["telegram_hello"] = True
+            save_json(AGENT_STATE, ast)
 
     prices = live_prices(ex, ds.symbols) if ex else {}
     res = step(ds, cfg, prices)

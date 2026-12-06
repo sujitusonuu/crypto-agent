@@ -10,6 +10,9 @@ Uses the SAME Signals class as the backtester, so live and backtest logic cannot
 import csv
 import os
 
+import ledger
+import notify
+from data import bars_per_day
 from learner import CHAMPION, LOG_DIR, MODEL_DIR, journal, load_json, now_iso, save_json
 from strategy import Signals
 
@@ -38,8 +41,10 @@ def step(ds, cfg, live_prices=None):
     champ = load_json(CHAMPION, None)
     if not champ:
         return {"status": "no_strategy", "msg": "No champion strategy yet - run: python agent.py learn"}
-    g = champ["genome"]
+    from strategy import normalize
+    g = normalize(champ["genome"])
     st = load_state(cfg)
+    hours_per_bar = 24 / bars_per_day(cfg["timeframe"])
     t = ds.n - 1
     bar_ts = int(ds.ts[t])
     if bar_ts <= st["last_bar_ts"]:
@@ -63,6 +68,13 @@ def step(ds, cfg, live_prices=None):
                              round(pnl, 2), round(pnl / p["cost"], 4), reason, champ["promoted_at"]],
                     ["opened", "closed", "symbol", "entry", "exit", "qty", "pnl", "return", "reason", "champion"])
         events.append(f"SELL {s} @ {px:.6g} ({reason}) pnl {pnl:+.2f}")
+        row = ledger.close_signal(s, px, reason, pnl, pnl / p["cost"], p["held"] * hours_per_bar)
+        coin_rec, all_rec = ledger.coin_line(s)
+        icon = {"target": "✅", "stop": "🛑"}.get(reason, "🔴")
+        notify.send(f"{icon} <b>SELL {s}</b> - {row['result']}\n"
+                    f"Entry {ledger._fmt_px(p['entry'])} → Exit {ledger._fmt_px(px)}\n"
+                    f"P&amp;L: <b>{pnl:+,.2f} USD ({pnl / p['cost']:+.2%})</b>, held {p['held'] * hours_per_bar:.0f}h\n\n"
+                    f"{coin_rec}\n{all_rec}\n\n<i>Paper trading - not financial advice.</i>")
 
     # 1) stops / targets touched during the candle that just closed
     for s in list(st["positions"]):
@@ -106,6 +118,17 @@ def step(ds, cfg, live_prices=None):
                                   "stop": px - g["sl_atr"] * atr, "tp": px + g["tp_atr"] * atr,
                                   "opened": now_iso(), "opened_ts": bar_ts}
             events.append(f"BUY  {s} @ {px:.6g}  stop {px - g['sl_atr']*atr:.6g}")
+            sl, tp = px - g["sl_atr"] * atr, (px + g["tp_atr"] * atr) if g["use_tp"] else None
+            ledger.open_signal(s, px, sl, tp, alloc, champ["rules"])
+            max_h = g["max_hold"] * hours_per_bar
+            tp_line = (f"Take-profit: <b>{ledger._fmt_px(tp)}</b> ({tp / px - 1:+.1%})" if tp else
+                       f"Take-profit: none - sells on trend reversal or after {max_h:.0f}h at most")
+            notify.send(f"🟢 <b>BUY {s}</b>\n"
+                        f"Entry: <b>{ledger._fmt_px(px)}</b>\n"
+                        f"Stop-loss: <b>{ledger._fmt_px(sl)}</b> ({sl / px - 1:+.1%})"
+                        f"{' - trailing' if g['trail'] else ''}\n{tp_line}\n"
+                        f"Paper size: ${alloc:,.0f} ({alloc / equity:.0%} of portfolio)\n\n"
+                        f"Strategy: {ledger.esc(champ['rules'])}\n\n<i>Paper trading - not financial advice.</i>")
 
     equity = st["cash"] + sum(p["qty"] * px_now(s) for s, p in st["positions"].items())
     st["last_bar_ts"] = bar_ts
@@ -114,6 +137,11 @@ def step(ds, cfg, live_prices=None):
                 ["bar", "equity", "cash", "positions"])
     for e in events:
         journal({"event": "paper", "detail": e})
+    ledger.write_performance(st["cash"], equity, cfg["starting_capital"],
+                             [{"coin": s, "entry": p["entry"], "stop": p["stop"],
+                               "tp": p["tp"] if g["use_tp"] else None, "qty": p["qty"], "cost": p["cost"],
+                               "price": px_now(s)} for s, p in st["positions"].items()],
+                             champ["rules"], ds.date(t))
     return {"status": "ok", "bar": ds.date(t), "equity": equity, "positions": list(st["positions"]),
             "events": events}
 
