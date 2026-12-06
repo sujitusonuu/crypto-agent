@@ -1,0 +1,41 @@
+{
+  "exchange": "binance",
+  "symbols": [
+    "BTC/USDT",
+    "ETH/USDT",
+    "BNB/USDT",
+    "SOL/USDT",
+    "XRP/USDT",
+    "DOGE/USDT",
+    "ADA/USDT",
+    "TRX/USDT",
+    "AVAX/USDT",
+    "LINK/USDT"
+  ],
+  "auto_universe": false,
+  "auto_universe_size": 10,
+  "timeframe": "4h",
+  "history_start": "2021-01-01",
+  "starting_capital": 10000,
+  "fee_rate": 0.001,
+  "slippage": 0.0005,
+  "learning": {
+    "population": 80,
+    "generations": 40,
+    "folds": 3,
+    "train_days": 900,
+    "holdout_days": 150,
+    "min_trades": 30,
+    "win_rate_weight": 1.0,
+    "max_drawdown_cap": 0.3,
+    "promotion_margin": 0.1,
+    "relearn_every_days": 7,
+    "workers": 0,
+    "seed": null
+  },
+  "paper": {
+    "poll_buffer_seconds": 90,
+    "degrade_min_trades": 15,
+    "degrade_profit_factor": 0.9
+  }
+}
