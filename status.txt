@@ -1,7 +1,7 @@
-Champion strategy (promoted 2026-12-06 17:56 UTC):
-   BREAKOUT: buy when close breaks 41-bar high and momentum > 0.1%; only while BTC > EMA284; stop 5.0 ATR trailing; max hold 36 bars, up to 2 coins
-   unseen-data test: return +3.0%, sharpe 0.39, win 33%, PF 1.10, trades 24
-   strategies replaced so far: 0
+Champion strategy (promoted 2026-12-06 18:26 UTC):
+   BREAKOUT: buy when close breaks 52-bar high and momentum > 1.3%; volume > 1.0x its 23-bar average; coin above its 50-day trend; only while BTC > EMA234; stop 3.2 ATR; max hold 36 bars, up to 2 coins
+   unseen-data test: return +15.5%, sharpe 1.15, win 38%, PF 1.54, trades 21
+   strategies replaced so far: 1
 
 Paper portfolio: cash 10000.00, positions: none
 
