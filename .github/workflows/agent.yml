@@ -26,13 +26,16 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Agent cycle (update data, re-learn if due, paper trade)
         run: python agent.py paper --once
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       - name: Report
         run: python agent.py report && python agent.py status | tee status.txt
       - name: Save agent memory
         run: |
           git config user.name  "crypto-agent-bot"
           git config user.email "crypto-agent-bot@users.noreply.github.com"
-          git add data models logs report.html status.txt
+          git add data models logs report.html status.txt PERFORMANCE.md
           git commit -m "agent cycle $(date -u +'%Y-%m-%d %H:%M UTC')" || echo "nothing to save"
           git pull --rebase --autostash || true
           git push
