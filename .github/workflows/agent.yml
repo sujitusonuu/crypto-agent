@@ -24,6 +24,8 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Quality checks (the agent does not trade if any check fails)
+        run: python tests.py
       - name: Agent cycle (update data, re-learn if due, paper trade)
         run: python agent.py paper --once
         env:
