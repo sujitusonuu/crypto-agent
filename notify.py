@@ -3,6 +3,7 @@
 A failed alert never stops the agent."""
 import json
 import os
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -24,6 +25,14 @@ def send(text):
         if not ok:
             print("  telegram: message rejected")
         return ok
+    except urllib.error.HTTPError as e:
+        # Telegram explains the problem in the response body (never contains the token)
+        try:
+            why = json.loads(e.read().decode()).get("description", "")
+        except Exception:
+            why = ""
+        print(f"  telegram: send failed: HTTP {e.code} {why}")
+        return False
     except Exception as e:
         # never print the token; the URL contains it
         print("  telegram: send failed:", type(e).__name__)
