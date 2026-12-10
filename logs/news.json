@@ -1,6 +1,256 @@
 {
- "updated": 1796871190,
+ "updated": 1796931102,
  "items": [
+  {
+   "time": "2026-12-10 19:16",
+   "ts": 1796930163,
+   "title": "Anthropic Finds AI Models Can Learn Bad Behavior Before Safety Training Even Begins",
+   "link": "https://decrypt.co/384973/anthropic-ai-models-learn-bad-behavior-before-safety-training",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-10 19:01",
+   "ts": 1796929286,
+   "title": "AmericanFortress pitches free quantum shield for Bitcoin, with blind spots",
+   "link": "https://cointelegraph.com/interview/americanfortress-pitches-free-quantum-shield-bitcoin-blind-spots?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-10 18:36",
+   "ts": 1796927764,
+   "title": "The Bitcoin Senator's Final Crypto Bill Takes On the Quantum Fork Threat",
+   "link": "https://decrypt.co/384971/bitcoin-senator-final-crypto-bill-quantum-fork-threat",
+   "source": "decrypt.co",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-10 17:56",
+   "ts": 1796925401,
+   "title": "Nasdaq steps up tokenization push with plans for 2027 stock trading venue",
+   "link": "https://cointelegraph.com/news/nasdaq-tokenization-plans-q2-2027-stock-trading-venue?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-10 17:46",
+   "ts": 1796924790,
+   "title": "Bitcoin Falls Below $48,000 as Sticky US Inflation Rattles Global Markets",
+   "link": "https://decrypt.co/384952/bitcoin-price-below-48000-sticky-us-inflation",
+   "source": "decrypt.co",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-10 17:30",
+   "ts": 1796923839,
+   "title": "US inflation holds at 3.7%, offers little relief for battered crypto markets",
+   "link": "https://cointelegraph.com/news/us-inflation-cpi-november-little-relief-battered-crypto-markets?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-10 17:06",
+   "ts": 1796922375,
+   "title": "Anthropic CEO Admitted to Approving Book Piracy, Publishers Claim in $3 Billion Lawsuit",
+   "link": "https://decrypt.co/384949/anthropic-ceo-book-piracy-3-billion-lawsuit",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [
+    "lawsuit"
+   ],
+   "good": []
+  },
+  {
+   "time": "2026-12-10 16:45",
+   "ts": 1796921107,
+   "title": "Bitcoin sinks to $47K as US inflation data, Fed outlook weigh on markets",
+   "link": "https://cointelegraph.com/markets/bitcoin-sinks-47k-us-inflation-data-fed-outlook-markets?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-10 16:30",
+   "ts": 1796920200,
+   "title": "Aptos Labs names new CTO to lead post-quantum push",
+   "link": "https://cointelegraph.com/news/aptos-labs-taps-founding-engineer-as-cto-to-lead-post-quantum-push?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-10 14:11",
+   "ts": 1796911900,
+   "title": "Morning Minute: The Fed Hikes, Provides Forward Guidance",
+   "link": "https://decrypt.co/384934/morning-minute-the-fed-hikes-provides-forward-guidance",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-10 14:02",
+   "ts": 1796911340,
+   "title": "Another $24M of Irish Drug Dealer's 'Lost' Bitcoin Moves to Coinbase",
+   "link": "https://decrypt.co/384944/another-24m-of-irish-drug-dealers-lost-bitcoin-moves-to-coinbase",
+   "source": "decrypt.co",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-10 13:34",
+   "ts": 1796909660,
+   "title": "OG Bitcoin Miner Wakes After 15 Years to Move $27M in BTC",
+   "link": "https://decrypt.co/384935/og-bitcoin-miner-wakes-after-15-years-to-move-27m-in-btc",
+   "source": "decrypt.co",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-10 13:30",
+   "ts": 1796909436,
+   "title": "Here\u2019s what happened in crypto today",
+   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-10 13:20",
+   "ts": 1796908833,
+   "title": "Ethereum Foundation sets first Kernel funding review for Q2 2027",
+   "link": "https://cointelegraph.com/news/ethereum-foundation-framework-funding-critical-infrastructure?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "ETH/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-10 12:49",
+   "ts": 1796906990,
+   "title": "Dolomite\u2019s USD1 pool has less than a cent available for withdrawals",
+   "link": "https://cointelegraph.com/news/dolomite-no-bad-debt-usd1-withdrawal-crunch?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-10 12:06",
+   "ts": 1796904400,
+   "title": "US bill targets anonymous access to foreign AI hacking tools",
+   "link": "https://cointelegraph.com/news/us-bipartisan-trace-act-targets-anonymous-access-ai-hacking-tools?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-10 11:41",
+   "ts": 1796902917,
+   "title": "EU Strikes Deal to Create Digital Euro, Ban 'No Cash' Signs",
+   "link": "https://decrypt.co/384930/eu-strikes-deal-to-create-digital-euro-ban-no-cash-signs",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [
+    "ban"
+   ],
+   "good": []
+  },
+  {
+   "time": "2026-12-10 11:34",
+   "ts": 1796902456,
+   "title": "Bitcoin loses $50K as \u2018all hawkish\u2019 Fed meeting weighs on stock futures",
+   "link": "https://cointelegraph.com/markets/bitcoin-loses-50k-all-hawkish-fed-meeting-stock-futures?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-10 11:11",
+   "ts": 1796901075,
+   "title": "Wall Street\u2019s longer trading hours won\u2019t erase crypto\u2019s edge: Analysts",
+   "link": "https://cointelegraph.com/news/wall-street-overnight-trading-vs-crypto?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-10 10:39",
+   "ts": 1796899166,
+   "title": "Nvidia Cuts Jensen Huang's Pay to $1, Warns of Possible 'Material' Fines Over Taiwan Deliveries",
+   "link": "https://decrypt.co/384927/nvidia-cuts-jensen-huangs-pay-to-1-warns-of-material-fines-over-taiwan-deliveries",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-10 10:26",
+   "ts": 1796898396,
+   "title": "DeepSeek eyes $250B IPO valuation with February filing target: Report",
+   "link": "https://cointelegraph.com/news/deepseek-ipo-250-billion-february-filing?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-10 09:54",
+   "ts": 1796896493,
+   "title": "EU Council and Parliament reach agreement on digital euro rules",
+   "link": "https://cointelegraph.com/news/eu-council-parliament-reach-deal-digital-euro-rules?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-10 03:03",
+   "ts": 1796871826,
+   "title": "Hong Kong passes crypto tax break, courting funds and family offices",
+   "link": "https://cointelegraph.com/news/hong-kong-passes-crypto-tax-break-courting-funds-and-family-offices?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2026-12-10 01:03",
    "ts": 1796864604,
@@ -16,16 +266,6 @@
    "ts": 1796857825,
    "title": "Broadridge pilots stock tokenization for employee shareholders",
    "link": "https://cointelegraph.com/news/broadridge-pilots-stock-tokenization-employee-shareholders?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-09 22:26",
-   "ts": 1796855212,
-   "title": "Here\u2019s what happened in crypto today",
-   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "source": "cointelegraph.com",
    "coins": [],
    "risk": [],
@@ -334,99 +574,11 @@
    "good": []
   },
   {
-   "time": "2026-12-09 10:51",
-   "ts": 1796813463,
-   "title": "Hyperliquid weekly fees hit record $39M as HYPE price falls",
-   "link": "https://cointelegraph.com/news/hyperliquid-fees-record-hype-price-decline?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-09 10:01",
-   "ts": 1796810489,
-   "title": "Cboe taps Ondo to explore US trading venue for tokenized stocks",
-   "link": "https://cointelegraph.com/news/cboe-ondo-mou-explore-us-tokenized-securities-venue?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-09 09:49",
    "ts": 1796809742,
    "title": "GameStop Sells $329M in Bitcoin, Exiting the Treasury It Built for $500M",
    "link": "https://decrypt.co/384856/gamestop-sells-329m-in-bitcoin-exiting-the-treasury-it-built-for-500m",
    "source": "decrypt.co",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-09 08:56",
-   "ts": 1796806599,
-   "title": "Ethereum Foundation declares \u2018war mode\u2019 to fast-track quantum security",
-   "link": "https://cointelegraph.com/news/ethereum-foundation-declares-post-quantum-war-mode?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "ETH/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-09 08:20",
-   "ts": 1796804400,
-   "title": "Bitcoin ETFs draw $632M after six weeks of $7.8B in outflows",
-   "link": "https://cointelegraph.com/markets/bitcoin-etfs-632-million-inflow-six-week-selling?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-09 05:44",
-   "ts": 1796795047,
-   "title": "Ethereum\u2019s post-quantum testnet hums along 18 hours after launch",
-   "link": "https://cointelegraph.com/news/ethereums-post-quantum-testnet-hums-along-for-18-hours-and-counting?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "ETH/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-09 03:20",
-   "ts": 1796786441,
-   "title": "Megaport confirms 5 Latitude.sh servers breached amid crypto theft claims",
-   "link": "https://cointelegraph.com/news/megaport-confirms-5-latitudesh-servers-compromised-amid-crypto-theft-reports?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-09 01:27",
-   "ts": 1796779651,
-   "title": "Anthropic restricts frontier AI models from code-breaking research",
-   "link": "https://cointelegraph.com/news/claudes-frontier-ai-models-now-restricted-from-code-breaking-research?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-08 23:35",
-   "ts": 1796772903,
-   "title": "GameStop empties Bitcoin holdings less than 18 months after first buy",
-   "link": "https://cointelegraph.com/news/gamestop-empties-bitcoin-holdings-less-than-18-months-after-first-buy?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
    "coins": [
     "BTC/USDT"
    ],
@@ -442,16 +594,6 @@
    "coins": [
     "BTC/USDT"
    ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-08 21:19",
-   "ts": 1796764753,
-   "title": "Nexo eyes 2 crypto exchange deals before year-end as funding tightens",
-   "link": "https://cointelegraph.com/news/nexo-two-crypto-exchange-deals-year-end-2026-funding-tightens?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
    "risk": [],
    "good": []
   },
@@ -472,151 +614,6 @@
    "ts": 1796759163,
    "title": "Google Launches Nano Banana 3, Taking on OpenAI and Photoshop With More Precise Image Editing",
    "link": "https://decrypt.co/384843/google-launches-nano-banana-3-openai-photoshop",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-08 19:36",
-   "ts": 1796758584,
-   "title": "Tether plans stake in Ethena Labs to widen its DeFi reach",
-   "link": "https://cointelegraph.com/news/tether-invest-ethena-labs-widen-defi-stablecoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-08 19:16",
-   "ts": 1796757363,
-   "title": "The Fed Will Decide on Interest Rates Tomorrow: Here\u2019s What to Expect",
-   "link": "https://decrypt.co/384837/fed-decide-interest-rates-heres-what-expect",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-08 18:36",
-   "ts": 1796754963,
-   "title": "Microsoft Wants Governments to Put Legal Limits on AI Development",
-   "link": "https://decrypt.co/384839/microsoft-wants-governments-legal-limits-ai-development",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-08 18:14",
-   "ts": 1796753665,
-   "title": "Crypto in 401(k)s gets new ground rules from US Labor Department",
-   "link": "https://cointelegraph.com/news/us-labor-department-finalizes-rule-crypto-401ks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-08 17:54",
-   "ts": 1796752483,
-   "title": "ETH, HYPE, BTC, SILVER, NVDA: Most Traded Perps On Decrypt",
-   "link": "https://decrypt.co/384815/eth-hype-btc-silver-nvda-most-traded-perps-on-decrypt",
-   "source": "decrypt.co",
-   "coins": [
-    "BTC/USDT",
-    "ETH/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-08 17:01",
-   "ts": 1796749319,
-   "title": "Bitcoin consolidates near $47K as traders await Fed\u2019s tone on rates",
-   "link": "https://cointelegraph.com/markets/bitcoin-consolidates-47k-traders-feds-tone-rates?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-08 16:18",
-   "ts": 1796746739,
-   "title": "SEC proposes broker-dealer overhaul to bring crypto, securities under one roof",
-   "link": "https://cointelegraph.com/news/sec-proposes-new-rules-broker-dealers-crypto-tokenized-securities?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-08 16:17",
-   "ts": 1796746639,
-   "title": "Bitcoin Holders Are $177 Billion Underwater, the Largest Paper Loss in History",
-   "link": "https://decrypt.co/384824/bitcoin-holders-underwater-btc-below-long-term-price-trend",
-   "source": "decrypt.co",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-08 14:01",
-   "ts": 1796738462,
-   "title": "MetaMask Wants to Be Where Your Paycheck Lands\u2014Starting in Brazil and the US",
-   "link": "https://decrypt.co/384792/metamask-paycheck-stablecoins-brazil-us",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-08 13:18",
-   "ts": 1796735880,
-   "title": "Morning Minute: The Institutions Back Bitcoin\u2019s Quantum Defense Plan",
-   "link": "https://decrypt.co/384812/morning-minute-the-institutions-back-bitcoins-quantum-defense-plan",
-   "source": "decrypt.co",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-08 11:59",
-   "ts": 1796731169,
-   "title": "EU Proposes Ban on KuCoin in New Russia Sanctions Package: Report",
-   "link": "https://decrypt.co/384809/eu-proposes-ban-on-kucoin-in-new-russia-sanctions-package-report",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [
-    "ban"
-   ],
-   "good": []
-  },
-  {
-   "time": "2026-12-08 10:52",
-   "ts": 1796727136,
-   "title": "Jack Dorsey-Backed Bitcoin Wallet Bitkey Hit by Shipping Partner Data Breach",
-   "link": "https://decrypt.co/384801/jack-dorsey-backed-bitcoin-wallet-bitkey-hit-by-shipping-partner-data-breach",
-   "source": "decrypt.co",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [
-    "breach"
-   ],
-   "good": []
-  },
-  {
-   "time": "2026-12-08 10:12",
-   "ts": 1796724777,
-   "title": "Anthropic, OpenAI Found Flaw in Weaker Version of Elliptic Curve Cryptography: Report",
-   "link": "https://decrypt.co/384794/anthropic-openai-found-flaw-in-weaker-version-of-elliptic-curve-cryptography-report",
    "source": "decrypt.co",
    "coins": [],
    "risk": [],
