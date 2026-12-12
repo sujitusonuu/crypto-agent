@@ -1,11 +1,53 @@
 {
- "updated": 1797054401,
+ "updated": 1797119954,
  "items": [
   {
-   "time": "2026-12-11 21:57",
-   "ts": 1797026241,
+   "time": "2026-12-12 15:01",
+   "ts": 1797087663,
+   "title": "How AI Is Hunting Bugs in Crypto Code and Cryptography",
+   "link": "https://decrypt.co/resources/how-ai-is-hunting-bugs-in-crypto-code-and-cryptography",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-12 13:19",
+   "ts": 1797081540,
    "title": "Here\u2019s what happened in crypto today",
    "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-12 12:02",
+   "ts": 1797076920,
+   "title": "Coinbase chief Armstrong says crypto will become preferred currency of AI",
+   "link": "https://cointelegraph.com/news/coinbase-chief-armstrong-says-crypto-will-be-preferred-currency-of-ai?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-12 09:13",
+   "ts": 1797066780,
+   "title": "Scaramucci says Bitcoin\u2019s price may drop into the low-$30,000 range: Report",
+   "link": "https://cointelegraph.com/news/scaramucci-says-bitcoin-price-may-drop-into-the-low-30000-range-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-12 06:44",
+   "ts": 1797057840,
+   "title": "ECB considering adaptable digital euro protected by \u2018cryptoagility,\u2019 report says",
+   "link": "https://cointelegraph.com/news/ecb-considering-adaptable-digital-euro-protected-by-cryptoagility-report-says?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "source": "cointelegraph.com",
    "coins": [],
    "risk": [],
@@ -252,284 +294,6 @@
    "coins": [
     "BTC/USDT"
    ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-10 23:16",
-   "ts": 1796944608,
-   "title": "Hong Kong\u2019s quantum warning, 7 blockchains already PQAI: Asia Express",
-   "link": "https://cointelegraph.com/magazine/hong-kongs-quantum-warning-wh-asia-express?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-10 22:16",
-   "ts": 1796940963,
-   "title": "A Free AI Tool Let Chinese Hackers Attack 290 Targets Worldwide, Says CrowdStrike",
-   "link": "https://decrypt.co/384992/free-ai-tool-china-hackers-artex-crowdstrike",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [
-    "hackers"
-   ],
-   "good": []
-  },
-  {
-   "time": "2026-12-10 21:29",
-   "ts": 1796938156,
-   "title": "Coinbase sets January deadline for Bitcoin quantum security upgrades",
-   "link": "https://cointelegraph.com/news/coinbase-targets-january-deadline-to-protect-bitcoin-holdings-against-quantum-threats?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-10 21:14",
-   "ts": 1796937294,
-   "title": "US regulators push ahead with crypto rules before Democrats take control",
-   "link": "https://cointelegraph.com/news/us-regulators-push-crypto-rules-democrats-take-control?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-10 21:07",
-   "ts": 1796936842,
-   "title": "Nvidia Shares Fall as Jensen Huang Faces Fresh Scrutiny Over AI Chip Smuggling to China",
-   "link": "https://decrypt.co/384983/nvidia-shares-fall-jensen-huang-scrutiny-ai-chip-china",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-10 20:52",
-   "ts": 1796935955,
-   "title": "Ethereum weighs greater power for large validators to counter quantum threats",
-   "link": "https://cointelegraph.com/news/ethereum-considers-consensus-overhaul-in-race-against-quantum-threats?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "ETH/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-10 19:46",
-   "ts": 1796931963,
-   "title": "Coinbase Aims to Make All Its Stored Bitcoin Quantum-Resistant by January",
-   "link": "https://decrypt.co/384980/coinbase-stored-bitcoin-quantum-resistant-january",
-   "source": "decrypt.co",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-10 19:16",
-   "ts": 1796930163,
-   "title": "Anthropic Finds AI Models Can Learn Bad Behavior Before Safety Training Even Begins",
-   "link": "https://decrypt.co/384973/anthropic-ai-models-learn-bad-behavior-before-safety-training",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-10 19:01",
-   "ts": 1796929286,
-   "title": "AmericanFortress pitches free quantum shield for Bitcoin, with blind spots",
-   "link": "https://cointelegraph.com/interview/americanfortress-pitches-free-quantum-shield-bitcoin-blind-spots?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-10 18:36",
-   "ts": 1796927764,
-   "title": "The Bitcoin Senator's Final Crypto Bill Takes On the Quantum Fork Threat",
-   "link": "https://decrypt.co/384971/bitcoin-senator-final-crypto-bill-quantum-fork-threat",
-   "source": "decrypt.co",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-10 17:56",
-   "ts": 1796925401,
-   "title": "Nasdaq steps up tokenization push with plans for 2027 stock trading venue",
-   "link": "https://cointelegraph.com/news/nasdaq-tokenization-plans-q2-2027-stock-trading-venue?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-10 17:46",
-   "ts": 1796924790,
-   "title": "Bitcoin Falls Below $48,000 as Sticky US Inflation Rattles Global Markets",
-   "link": "https://decrypt.co/384952/bitcoin-price-below-48000-sticky-us-inflation",
-   "source": "decrypt.co",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-10 17:30",
-   "ts": 1796923839,
-   "title": "US inflation holds at 3.7%, offers little relief for battered crypto markets",
-   "link": "https://cointelegraph.com/news/us-inflation-cpi-november-little-relief-battered-crypto-markets?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-10 17:06",
-   "ts": 1796922375,
-   "title": "Anthropic CEO Admitted to Approving Book Piracy, Publishers Claim in $3 Billion Lawsuit",
-   "link": "https://decrypt.co/384949/anthropic-ceo-book-piracy-3-billion-lawsuit",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [
-    "lawsuit"
-   ],
-   "good": []
-  },
-  {
-   "time": "2026-12-10 16:45",
-   "ts": 1796921107,
-   "title": "Bitcoin sinks to $47K as US inflation data, Fed outlook weigh on markets",
-   "link": "https://cointelegraph.com/markets/bitcoin-sinks-47k-us-inflation-data-fed-outlook-markets?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-10 16:30",
-   "ts": 1796920200,
-   "title": "Aptos Labs names new CTO to lead post-quantum push",
-   "link": "https://cointelegraph.com/news/aptos-labs-taps-founding-engineer-as-cto-to-lead-post-quantum-push?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-10 14:11",
-   "ts": 1796911900,
-   "title": "Morning Minute: The Fed Hikes, Provides Forward Guidance",
-   "link": "https://decrypt.co/384934/morning-minute-the-fed-hikes-provides-forward-guidance",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-10 14:02",
-   "ts": 1796911340,
-   "title": "Another $24M of Irish Drug Dealer's 'Lost' Bitcoin Moves to Coinbase",
-   "link": "https://decrypt.co/384944/another-24m-of-irish-drug-dealers-lost-bitcoin-moves-to-coinbase",
-   "source": "decrypt.co",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-10 13:34",
-   "ts": 1796909660,
-   "title": "OG Bitcoin Miner Wakes After 15 Years to Move $27M in BTC",
-   "link": "https://decrypt.co/384935/og-bitcoin-miner-wakes-after-15-years-to-move-27m-in-btc",
-   "source": "decrypt.co",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-10 13:20",
-   "ts": 1796908833,
-   "title": "Ethereum Foundation sets first Kernel funding review for Q2 2027",
-   "link": "https://cointelegraph.com/news/ethereum-foundation-framework-funding-critical-infrastructure?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "ETH/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-10 12:49",
-   "ts": 1796906990,
-   "title": "Dolomite\u2019s USD1 pool has less than a cent available for withdrawals",
-   "link": "https://cointelegraph.com/news/dolomite-no-bad-debt-usd1-withdrawal-crunch?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-10 12:06",
-   "ts": 1796904400,
-   "title": "US bill targets anonymous access to foreign AI hacking tools",
-   "link": "https://cointelegraph.com/news/us-bipartisan-trace-act-targets-anonymous-access-ai-hacking-tools?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-10 11:41",
-   "ts": 1796902917,
-   "title": "EU Strikes Deal to Create Digital Euro, Ban 'No Cash' Signs",
-   "link": "https://decrypt.co/384930/eu-strikes-deal-to-create-digital-euro-ban-no-cash-signs",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [
-    "ban"
-   ],
-   "good": []
-  },
-  {
-   "time": "2026-12-10 11:34",
-   "ts": 1796902456,
-   "title": "Bitcoin loses $50K as \u2018all hawkish\u2019 Fed meeting weighs on stock futures",
-   "link": "https://cointelegraph.com/markets/bitcoin-loses-50k-all-hawkish-fed-meeting-stock-futures?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-10 10:39",
-   "ts": 1796899166,
-   "title": "Nvidia Cuts Jensen Huang's Pay to $1, Warns of Possible 'Material' Fines Over Taiwan Deliveries",
-   "link": "https://decrypt.co/384927/nvidia-cuts-jensen-huangs-pay-to-1-warns-of-material-fines-over-taiwan-deliveries",
-   "source": "decrypt.co",
-   "coins": [],
    "risk": [],
    "good": []
   }
