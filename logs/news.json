@@ -1,10 +1,184 @@
 {
- "updated": 1796983736,
+ "updated": 1797054401,
  "items": [
+  {
+   "time": "2026-12-11 21:57",
+   "ts": 1797026241,
+   "title": "Here\u2019s what happened in crypto today",
+   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-11 21:52",
+   "ts": 1797025945,
+   "title": "US lawmaker moves to block CFTC\u2019s prediction market framework",
+   "link": "https://cointelegraph.com/news/us-lawmaker-seeks-overturn-cftcs-new-prediction-market-rule?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-11 21:32",
+   "ts": 1797024758,
+   "title": "Mesh expands into Brazil with Aurex acquisition, tapping Pix payment network",
+   "link": "https://cointelegraph.com/news/mesh-brazil-aurex-acquisition-pix-payment-network?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-11 19:59",
+   "ts": 1797019179,
+   "title": "Ledger finds 7 more apps affected by private key vulnerability",
+   "link": "https://cointelegraph.com/news/ledger-finds-seven-apps-affected-private-key-vulnerability-bitcoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-11 17:43",
+   "ts": 1797011024,
+   "title": "Bitcoin eyes $45K as oil tumbles, tech stocks rebound",
+   "link": "https://cointelegraph.com/markets/bitcoin-45k-oil-tumbles-tech-stocks-rebound?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-11 17:05",
+   "ts": 1797008744,
+   "title": "Goldman Sachs scraps Bitcoin income ETF as acquisitions change the playbook",
+   "link": "https://cointelegraph.com/news/goldman-sachs-withdraws-bitcoin-income-etf-after-acquisitions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-11 15:03",
+   "ts": 1797001417,
+   "title": "Bitcoin Slides Under $46K as Dollar Strength and Fed Rate Hikes Weigh on Crypto",
+   "link": "https://decrypt.co/385009/bitcoin-slides-under-46k-as-dollar-strength-and-fed-rate-hikes-weigh-on-crypto",
+   "source": "decrypt.co",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-11 14:02",
+   "ts": 1796997750,
+   "title": "'I Don't Think He Should Be CEO': Lawmakers Rebuke Jensen Huang After Classified Hearing",
+   "link": "https://decrypt.co/385006/i-dont-think-he-should-be-ceo-lawmakers-rebuke-jensen-huang-after-classified-hearing",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-11 13:33",
+   "ts": 1796996024,
+   "title": "Morning Minute: Crypto\u2019s Race to Post-Quantum Accelerates",
+   "link": "https://decrypt.co/385003/morning-minute-cryptos-race-to-post-quantum-accelerates",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-11 13:15",
+   "ts": 1796994900,
+   "title": "Robinhood event contracts increase 117% as crypto trading volume nearly halves",
+   "link": "https://cointelegraph.com/news/robinhood-event-contracts-rise-117-crypto-trading-halves?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-11 12:41",
+   "ts": 1796992891,
+   "title": "Zcash testnet adds post-quantum addresses, freezes Sapling deposits",
+   "link": "https://cointelegraph.com/news/zcash-post-quantum-addresses-testnet-freezes-sapling-deposits?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-11 12:37",
+   "ts": 1796992669,
+   "title": "Zcash Activates Quantum-Resistant Signatures on Testnet as Mainnet Upgrade Nears",
+   "link": "https://decrypt.co/385001/zcash-activates-quantum-resistant-signatures-on-testnet-as-mainnet-upgrade-nears",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": [
+    "upgrade"
+   ]
+  },
+  {
+   "time": "2026-12-11 11:52",
+   "ts": 1796989928,
+   "title": "Ledger says Bitcoin Taproot flaw was patched in November",
+   "link": "https://cointelegraph.com/news/ledger-bitcoin-taproot-flaw-patched-november?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-11 11:35",
+   "ts": 1796988915,
+   "title": "Baltimore Sues Two Bitcoin ATM Firms as Crypto Kiosk Crackdown Spreads",
+   "link": "https://decrypt.co/384997/baltimore-sues-two-bitcoin-atm-firms-as-crypto-kiosk-crackdown-spreads",
+   "source": "decrypt.co",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [
+    "sues"
+   ],
+   "good": []
+  },
+  {
+   "time": "2026-12-11 11:08",
+   "ts": 1796987280,
+   "title": "THORChain proposal offers nodes a way to turn away illicit funds",
+   "link": "https://cointelegraph.com/news/thorchain-proposal-nodes-turn-away-illicit-funds?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-11 10:02",
+   "ts": 1796983355,
+   "title": "Blockchain.com among first crypto exchanges registered by Nigerian SEC",
+   "link": "https://cointelegraph.com/news/blockchaincom-secures-nigerian-sec-registration?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2026-12-11 10:01",
    "ts": 1796983316,
-   "title": "Ledger Users Urged to Move Taproot Bitcoin After Researcher Flags Key Exposure Flaw",
+   "title": "Ledger Confirms Taproot Flaw in Older Bitcoin App, Urges Users to Move Funds Today",
    "link": "https://decrypt.co/384994/ledger-users-urged-to-move-taproot-bitcoin-after-researcher-flags-key-exposure-flaw",
    "source": "decrypt.co",
    "coins": [
@@ -32,16 +206,6 @@
    "coins": [
     "BTC/USDT"
    ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-11 06:00",
-   "ts": 1796968800,
-   "title": "Here\u2019s what happened in crypto today",
-   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
    "risk": [],
    "good": []
   },
@@ -360,16 +524,6 @@
    "good": []
   },
   {
-   "time": "2026-12-10 11:11",
-   "ts": 1796901075,
-   "title": "Wall Street\u2019s longer trading hours won\u2019t erase crypto\u2019s edge: Analysts",
-   "link": "https://cointelegraph.com/news/wall-street-overnight-trading-vs-crypto?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-10 10:39",
    "ts": 1796899166,
    "title": "Nvidia Cuts Jensen Huang's Pay to $1, Warns of Possible 'Material' Fines Over Taiwan Deliveries",
@@ -377,244 +531,6 @@
    "source": "decrypt.co",
    "coins": [],
    "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-10 10:26",
-   "ts": 1796898396,
-   "title": "DeepSeek eyes $250B IPO valuation with February filing target: Report",
-   "link": "https://cointelegraph.com/news/deepseek-ipo-250-billion-february-filing?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-10 09:54",
-   "ts": 1796896493,
-   "title": "EU Council and Parliament reach agreement on digital euro rules",
-   "link": "https://cointelegraph.com/news/eu-council-parliament-reach-deal-digital-euro-rules?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-10 03:03",
-   "ts": 1796871826,
-   "title": "Hong Kong passes crypto tax break, courting funds and family offices",
-   "link": "https://cointelegraph.com/news/hong-kong-passes-crypto-tax-break-courting-funds-and-family-offices?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-10 01:03",
-   "ts": 1796864604,
-   "title": "Anthropic\u2019s elliptic curve attack could cost \u2018hundreds of millions to billions\u2019",
-   "link": "https://cointelegraph.com/news/anthropics-elliptic-curve-attack-could-cost-hundreds-of-millions-to-billions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-09 23:10",
-   "ts": 1796857825,
-   "title": "Broadridge pilots stock tokenization for employee shareholders",
-   "link": "https://cointelegraph.com/news/broadridge-pilots-stock-tokenization-employee-shareholders?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-09 22:23",
-   "ts": 1796855017,
-   "title": "Fed\u2019s Warsh holds hawkish line as inflation outlook shows signs of relief",
-   "link": "https://cointelegraph.com/news/feds-warsh-signals-changes-to-interest-rate-forecasts-in-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-09 21:36",
-   "ts": 1796852162,
-   "title": "AI Productivity Gains Won\u2019t Prevent More Rate Hikes, Fed Chair Says",
-   "link": "https://decrypt.co/384925/ai-productivity-gains-rate-hikes-fed",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-09 21:19",
-   "ts": 1796851174,
-   "title": "Cypherpunk moves to shore up share price with reverse stock split",
-   "link": "https://cointelegraph.com/news/cypherpunk-shore-up-share-price-reverse-stock-split-nasdaq?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-09 20:54",
-   "ts": 1796849693,
-   "title": "Lummis says US regulators could use stalled CLARITY Act as regulatory blueprint",
-   "link": "https://cointelegraph.com/news/lummis-us-sec-cftc-stalled-clarity-act-regulatory-blueprint?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-09 20:46",
-   "ts": 1796849164,
-   "title": "Ethereum Foundation Enters 'War Mode' Against Quantum Threat, Eyes Early 2027 Upgrade",
-   "link": "https://decrypt.co/384923/ethereum-foundation-war-mode-quantum-threat-2027-upgrade",
-   "source": "decrypt.co",
-   "coins": [
-    "ETH/USDT"
-   ],
-   "risk": [],
-   "good": [
-    "upgrade"
-   ]
-  },
-  {
-   "time": "2026-12-09 19:46",
-   "ts": 1796845563,
-   "title": "Solana Recruits Coinbase, Mastercard and Stripe for a 60-Member Quantum Defense Squad",
-   "link": "https://decrypt.co/384921/solana-coinbase-mastercard-stripe-quantum-defense-squad",
-   "source": "decrypt.co",
-   "coins": [
-    "SOL/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-09 19:28",
-   "ts": 1796844483,
-   "title": "Coinbase, Ripple and a16z Among 83 Crypto Firms Pledging Post-Quantum Roadmaps",
-   "link": "https://decrypt.co/384906/coinbase-ripple-and-a16z-among-83-crypto-firms-pledging-post-quantum-roadmaps",
-   "source": "decrypt.co",
-   "coins": [
-    "XRP/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-09 19:10",
-   "ts": 1796843407,
-   "title": "Fed Raises Interest Rates by 25 Basis Points as Bitcoin Again Trades Above $50K",
-   "link": "https://decrypt.co/384918/fed-raises-interest-rates-25-basis-points-bitcoin-price",
-   "source": "decrypt.co",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-09 19:05",
-   "ts": 1796843145,
-   "title": "Fed raises rates by 25 basis points, projects further hikes in 2027",
-   "link": "https://cointelegraph.com/news/fed-raises-interest-rates-25-basis-points-crypto-investors-eye-2027-outlook?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-09 18:15",
-   "ts": 1796840103,
-   "title": "AI Agents Now Drive Nearly 80% of Token Usage on OpenRouter",
-   "link": "https://decrypt.co/384910/ai-agents-now-drive-nearly-80-token-usage-openrouter",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-09 17:19",
-   "ts": 1796836744,
-   "title": "Cloudflare Stock Slides as Bitcoin Backers Fight FUD With FUD",
-   "link": "https://decrypt.co/384900/cloudflare-stock-slides-bitcoin-quantum-fud",
-   "source": "decrypt.co",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-09 16:16",
-   "ts": 1796832963,
-   "title": "Google Says 13 Quantum Computers Could Crack a Bitcoin Key in 21 Seconds\u2014But There's a Big If",
-   "link": "https://decrypt.co/384889/google-13-quantum-computers-crack-bitcoin-21-seconds",
-   "source": "decrypt.co",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-09 15:56",
-   "ts": 1796831812,
-   "title": "French Lawmakers Propose Five-Year Jail Terms for Using Privacy Coins and Crypto Mixers",
-   "link": "https://decrypt.co/384887/french-lawmakers-propose-five-year-jail-terms-for-using-privacy-coins-and-crypto-mixers",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-09 13:40",
-   "ts": 1796823605,
-   "title": "Bitcoin ETF Buyers Return With $632M in Two Days as BTC Tests $50K",
-   "link": "https://decrypt.co/384862/bitcoin-etf-buyers-return-with-632m-as-bitcoin-tests-50k",
-   "source": "decrypt.co",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-09 13:23",
-   "ts": 1796822621,
-   "title": "$62M Crypto Fraudster Who Disguised Himself With Wigs on Investor Calls Pleads Guilty",
-   "link": "https://decrypt.co/384867/62m-crypto-fraudster-who-disguised-himself-with-wigs-on-investor-calls-pleads-guilty",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-09 13:02",
-   "ts": 1796821378,
-   "title": "Morning Minute: Labor Department Opens the 401(k) Door to Crypto",
-   "link": "https://decrypt.co/384863/morning-minute-labor-department-opens-the-401k-door-to-crypto",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-09 12:06",
-   "ts": 1796817960,
-   "title": "Binance Hack Pushed Crypto 'Up the Agenda,' Says Global Watchdog FATF",
-   "link": "https://decrypt.co/384859/binance-hack-pushed-crypto-up-the-agenda-says-global-watchdog-fatf",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [
-    "hack"
-   ],
    "good": []
   }
  ]

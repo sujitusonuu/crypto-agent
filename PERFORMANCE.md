@@ -1,6 +1,6 @@
 # Crypto agent - performance
 
-_Updated 2026-12-11 10:08 UTC (last candle 2026-12-11 04:00 UTC). Paper trading with virtual money - not financial advice._
+_Updated 2026-12-12 05:46 UTC (last candle 2026-12-12 00:00 UTC). Paper trading with virtual money - not financial advice._
 
 ## Overall
 
