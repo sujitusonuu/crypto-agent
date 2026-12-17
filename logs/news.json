@@ -1,6 +1,124 @@
 {
- "updated": 1797519692,
+ "updated": 1797539420,
  "items": [
+  {
+   "time": "2026-12-17 20:05",
+   "ts": 1797537941,
+   "title": "Brazil\u2019s Mercado Bitcoin Reopens Crypto Withdrawals Six Weeks After Hack",
+   "link": "https://decrypt.co/385319/brazil-mercado-bitcoin-reopens-crypto-withdrawals-six-weeks-after-hack",
+   "source": "decrypt.co",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [
+    "hack"
+   ],
+   "good": []
+  },
+  {
+   "time": "2026-12-17 20:05",
+   "ts": 1797537906,
+   "title": "S&P ranks Ethereum lowest risk for DeFi lending, ahead of Solana and Base",
+   "link": "https://cointelegraph.com/news/sp-ranks-ethereum-lowest-risk-defi-lending-solana-base?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "ETH/USDT",
+    "SOL/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-17 18:46",
+   "ts": 1797533163,
+   "title": "The SEC Just Blessed DeFi Lending\u2014Without Writing a Rule",
+   "link": "https://decrypt.co/385310/sec-just-blessed-defi-lending-without-writing-rule",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-17 18:45",
+   "ts": 1797533133,
+   "title": "Russia, Brazil move to close gaps in crypto regulation",
+   "link": "https://cointelegraph.com/news/russia-brazil-move-close-gaps-crypto-regulation?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-17 18:01",
+   "ts": 1797530518,
+   "title": "Bitcoin Bounces But Fear Index Stays Low: Is a Double Bottom Forming?",
+   "link": "https://decrypt.co/385303/bitcoin-bounces-fear-index-double-bottom-forming",
+   "source": "decrypt.co",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-17 17:35",
+   "ts": 1797528938,
+   "title": "Bitcoin holds above $45K as tech stocks rally, ECB raises rates",
+   "link": "https://cointelegraph.com/news/bitcoin-reclaims-45k-tech-stocks-rally-ecb-raises-rates?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": [
+    "rally"
+   ]
+  },
+  {
+   "time": "2026-12-17 17:12",
+   "ts": 1797527526,
+   "title": "Crypto lobby resets Washington strategy as Democrats take Congress",
+   "link": "https://cointelegraph.com/news/crypto-advocacy-groups-seek-to-depoliticize-industry-after-us-midterms?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-17 17:06",
+   "ts": 1797527165,
+   "title": "Kraken's Parent Unveils New Way to Buy Into Private Companies Before They IPO",
+   "link": "https://decrypt.co/385301/kraken-parent-xpo-buy-into-private-companies-before-ipo",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-17 16:26",
+   "ts": 1797524818,
+   "title": "Ethereum Foundation Found a 'Much More Devastating Attack' on Bitcoin's Cryptography",
+   "link": "https://decrypt.co/385298/ethereum-foundation-much-more-devastating-attack-cryptography-bitcoin",
+   "source": "decrypt.co",
+   "coins": [
+    "BTC/USDT",
+    "ETH/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-17 15:27",
+   "ts": 1797521254,
+   "title": "Morning Minute: AI Takes Aim at Bitcoin\u2019s Cryptography",
+   "link": "https://decrypt.co/385273/morning-minute-ai-bitcoin-cryptography",
+   "source": "decrypt.co",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2026-12-17 14:00",
    "ts": 1797516000,
@@ -370,55 +488,11 @@
    "good": []
   },
   {
-   "time": "2026-12-16 01:55",
-   "ts": 1797386133,
-   "title": "Rushing to quantum-safe wallets isn\u2019t worth the risk, Ethereum dev says",
-   "link": "https://cointelegraph.com/news/rushing-to-quantum-safe-wallets-isnt-worth-the-risk-ethereum-dev-says?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "ETH/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-15 22:32",
    "ts": 1797373920,
    "title": "xQc\u2019s Rage Coding Session Shows Why AI Prompt Engineering Is Officially Dead",
    "link": "https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead",
    "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-15 22:02",
-   "ts": 1797372140,
-   "title": "Bitcoin dormant for 15 years moves at record pace: Galaxy",
-   "link": "https://cointelegraph.com/news/record-23100-btc-dormant-15-years-moves-galaxy?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-15 21:47",
-   "ts": 1797371260,
-   "title": "WisdomTree secures SEC relief for tokenized ETF shares",
-   "link": "https://cointelegraph.com/news/wisdomtree-gets-sec-no-action-letter-for-tokenized-etf-shares?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-15 21:10",
-   "ts": 1797369026,
-   "title": "Aave proposal seeks to scale back token borrowing as risks outweigh revenue",
-   "link": "https://cointelegraph.com/news/aave-proposal-scale-back-token-borrowing-risks-revenue?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
    "coins": [],
    "risk": [],
    "good": []
@@ -430,87 +504,6 @@
    "link": "https://decrypt.co/385211/zcash-quantum-resistant-upgrade-mainnet",
    "source": "decrypt.co",
    "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-15 20:26",
-   "ts": 1797366388,
-   "title": "Nvidia Halts Shipments to China of AI Chips It Is Legally Allowed to Sell",
-   "link": "https://decrypt.co/385210/nvidia-halts-shipments-china-ai-chips",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [
-    "halts"
-   ],
-   "good": []
-  },
-  {
-   "time": "2026-12-15 19:16",
-   "ts": 1797362163,
-   "title": "Anthropic Stock Jumps as Claude Maker Secures $1.9 Billion Australian Data Center Deal",
-   "link": "https://decrypt.co/385193/anthropic-stock-jumps-claude-maker-australian-data-center-deal",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-15 18:46",
-   "ts": 1797360363,
-   "title": "The SEC Just Cleared the Way for WisdomTree to Put ETF Shares Directly Onchain",
-   "link": "https://decrypt.co/385204/sec-clears-wisdomtree-etf-shares-onchain",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-15 18:16",
-   "ts": 1797358563,
-   "title": "Saylor's Strategy Admits It Overissued STRC to Fuel Its Bitcoin Buying",
-   "link": "https://decrypt.co/385190/saylos-strategy-admits-overissued-strc-fuel-bitcoin-buying",
-   "source": "decrypt.co",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-15 17:29",
-   "ts": 1797355767,
-   "title": "ANT, NVDA, BTC, ETH, NEAR: Most Traded Perps on Decrypt",
-   "link": "https://decrypt.co/385175/ant-nvda-btc-eth-near-most-traded-perps-on-decrypt",
-   "source": "decrypt.co",
-   "coins": [
-    "BTC/USDT",
-    "ETH/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-15 17:15",
-   "ts": 1797354936,
-   "title": "Bitcoin Is Now Down 64% From Its Peak: What Happens Next?",
-   "link": "https://decrypt.co/385159/bitcoin-price-down-64-percent-from-peak-what-happens-next",
-   "source": "decrypt.co",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-15 15:54",
-   "ts": 1797350049,
-   "title": "Ledger Traces Bitcoin Taproot Key Flaw to Randomness Bug, Affecting Eight Apps",
-   "link": "https://decrypt.co/385155/ledger-traces-bitcoin-taproot-key-flaw-to-randomness-bug-affecting-eight-apps",
-   "source": "decrypt.co",
-   "coins": [
-    "BTC/USDT"
-   ],
    "risk": [],
    "good": []
   }
