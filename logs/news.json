@@ -1,6 +1,143 @@
 {
- "updated": 1797570246,
+ "updated": 1797605688,
  "items": [
+  {
+   "time": "2026-12-18 14:43",
+   "ts": 1797605036,
+   "title": "Here\u2019s what happened in crypto today",
+   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-18 14:35",
+   "ts": 1797604531,
+   "title": "Bitget secures Dubai license for spot and margin crypto trading",
+   "link": "https://cointelegraph.com/news/bitget-receives-full-vasp-license-dubais-vara?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-18 13:51",
+   "ts": 1797601907,
+   "title": "World Liberty Financial agrees to pay $36.5K in Justin Sun legal costs",
+   "link": "https://cointelegraph.com/news/world-liberty-pay-365k-justin-sun-legal-fees?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-18 13:18",
+   "ts": 1797599916,
+   "title": "North Korean Hackers Posed as Crypto Firm 'CITA Lab' to Target DevOps Staff: FBI",
+   "link": "https://decrypt.co/385371/north-korean-hackers-posed-as-crypto-firm-cita-lab-to-target-devops-staff-fbi",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [
+    "hackers"
+   ],
+   "good": []
+  },
+  {
+   "time": "2026-12-18 13:07",
+   "ts": 1797599263,
+   "title": "Morning Minute: Anthropic Offers $100M to Test Claude\u2019s Biology Ideas",
+   "link": "https://decrypt.co/385368/morning-minute-anthropic-offers-100m-to-test-claudes-biology-ideas",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-18 12:55",
+   "ts": 1797598558,
+   "title": "Why Bitcoin's $40K Zone Is 'A Level to Watch Rather Than a Line to Defend'",
+   "link": "https://decrypt.co/385365/why-bitcoins-40k-zone-is-a-level-to-watch-rather-than-a-line-to-defend",
+   "source": "decrypt.co",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-18 12:00",
+   "ts": 1797595207,
+   "title": "Aave weighs $53M treasury contribution to clear Kelp debt on Ethereum",
+   "link": "https://cointelegraph.com/news/aave-weighs-treasury-contribution-clear-kelp-exploit-debt?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "ETH/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-18 11:40",
+   "ts": 1797594030,
+   "title": "Bitcoin Developers Drop 'Tripwire' in Revised Quantum-Era Upgrade Plan Dubbed 'Waystone'",
+   "link": "https://decrypt.co/385362/bitcoin-developers-drop-tripwire-in-revised-quantum-era-upgrade-plan-dubbed-waystone",
+   "source": "decrypt.co",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": [
+    "upgrade"
+   ]
+  },
+  {
+   "time": "2026-12-18 11:03",
+   "ts": 1797591797,
+   "title": "OKX credits regulated derivatives for its European volume surge",
+   "link": "https://cointelegraph.com/news/perps-okx-22x-surge-europe-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": [
+    "surge"
+   ]
+  },
+  {
+   "time": "2026-12-18 10:31",
+   "ts": 1797589862,
+   "title": "Lutnick Expects Indictment 'Very Soon' for Alice Huang, Woman at Center of Nvidia Scandal",
+   "link": "https://decrypt.co/385359/lutnick-expects-indictment-very-soon-for-alice-huang-woman-at-center-of-nvidia-scandal",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-18 09:54",
+   "ts": 1797587659,
+   "title": "Bitcoin developers unveil \u2018Waystone\u2019 to protect BTC from quantum theft",
+   "link": "https://cointelegraph.com/news/bitcoin-developers-controversial-quantum-security-plan-waystone?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-18 07:24",
+   "ts": 1797578655,
+   "title": "Ether reclaims No. 2 spot from USDT as Bitcoin slips below $45K",
+   "link": "https://cointelegraph.com/markets/ether-reclaims-usdt-largest-bitcoin-below?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT",
+    "ETH/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2026-12-18 04:43",
    "ts": 1797569026,
@@ -380,16 +517,6 @@
    "good": []
   },
   {
-   "time": "2026-12-16 20:20",
-   "ts": 1797452456,
-   "title": "Drift Foundation says recovery efforts will continue despite Velocity closure",
-   "link": "https://cointelegraph.com/news/drift-frozen-crypto-assets-recovery-efforts-velocity?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-16 19:46",
    "ts": 1797450363,
    "title": "Anthropic Refuses to Share Full AI Safety Report With UK Lawmakers, Even in Confidence",
@@ -410,18 +537,6 @@
    "good": []
   },
   {
-   "time": "2026-12-16 18:54",
-   "ts": 1797447251,
-   "title": "Gemini seeks $50M debt raise, flags potential Bitcoin sales",
-   "link": "https://cointelegraph.com/news/gemini-50m-debt-raise-flags-potential-bitcoin-sales?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-16 18:19",
    "ts": 1797445169,
    "title": "US Justice Department Hit by AI-Powered Hackers Exploiting Microsoft Flaw",
@@ -431,16 +546,6 @@
    "risk": [
     "hackers"
    ],
-   "good": []
-  },
-  {
-   "time": "2026-12-16 18:17",
-   "ts": 1797445045,
-   "title": "Dutch Senate passes tax reform, keeps crypto subject to unrealized gains tax",
-   "link": "https://cointelegraph.com/news/dutch-senate-passes-tax-reform-keeps-crypto-subject-unrealized-gains-tax?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
    "good": []
   },
   {
@@ -454,18 +559,6 @@
    "good": []
   },
   {
-   "time": "2026-12-16 16:24",
-   "ts": 1797438255,
-   "title": "Bitcoin sinks below $43K as investors pull $780M from ETFs",
-   "link": "https://cointelegraph.com/markets/bitcoin-sinks-43k-investors-pull-780m-etfs?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-16 16:18",
    "ts": 1797437889,
    "title": "Bitcoin Keeps Sliding as Extreme Fear Grips Crypto Market",
@@ -474,50 +567,6 @@
    "coins": [
     "BTC/USDT"
    ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-16 13:15",
-   "ts": 1797426900,
-   "title": "Ethereum staking holds up despite 1.5M ETH exit queue: Figment",
-   "link": "https://cointelegraph.com/news/ethereum-staking-holds-up-exit-queue-figment?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "ETH/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-16 13:05",
-   "ts": 1797426334,
-   "title": "AI paper claims cryptographic advance, poses no immediate Bitcoin threat",
-   "link": "https://cointelegraph.com/news/ai-paper-cryptographic-advance-no-bitcoin-threat?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-16 13:01",
-   "ts": 1797426062,
-   "title": "From Apple Shares to Treasuries: Coinbase Adds BlackRock ETFs to Its Base Lineup",
-   "link": "https://decrypt.co/385223/coinbase-blackrock-etfs-base-lineup",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-16 10:26",
-   "ts": 1797416767,
-   "title": "ZKsync votes to end mandatory tokenholder approval for protocol upgrades",
-   "link": "https://cointelegraph.com/news/zksync-protocol-upgrades-pass-without-tokenholder-approval?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
    "risk": [],
    "good": []
   }
