@@ -1,6 +1,104 @@
 {
- "updated": 1797539420,
+ "updated": 1797570246,
  "items": [
+  {
+   "time": "2026-12-18 04:43",
+   "ts": 1797569026,
+   "title": "Crypto firms make case for flexibility in Ethereum\u2019s quantum upgrade",
+   "link": "https://cointelegraph.com/news/crypto-firms-make-case-for-flexibility-in-ethereums-quantum-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "ETH/USDT"
+   ],
+   "risk": [],
+   "good": [
+    "upgrade"
+   ]
+  },
+  {
+   "time": "2026-12-18 01:45",
+   "ts": 1797558314,
+   "title": "Coinbase joins OKX in offering retail perpetual futures in Australia",
+   "link": "https://cointelegraph.com/news/coinbase-joins-okx-in-offering-retail-perpetual-futures-in-australia?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-18 00:18",
+   "ts": 1797553082,
+   "title": "Block agrees to $964M penalty over Cash App anti-money laundering failures",
+   "link": "https://cointelegraph.com/news/block-agrees-to-964m-penalty-over-cash-app-anti-money-laundering-failures?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-17 22:59",
+   "ts": 1797548381,
+   "title": "Ledger Customer Data Exposed Again, This Time Through Bitcoin Wallet Maker\u2019s Reviews Vendor",
+   "link": "https://decrypt.co/385337/ledger-customer-data-exposed-bitcoin-wallet-yotpo-breach",
+   "source": "decrypt.co",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-17 22:41",
+   "ts": 1797547273,
+   "title": "Jack Dorsey's Block to Pay Nearly $1 Billion Over Cash App's Money-Laundering Failures",
+   "link": "https://decrypt.co/385348/jack-dorsey-block-pay-nearly-1-billion-cash-app-money-laundering-failures",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-17 22:02",
+   "ts": 1797544948,
+   "title": "North Korean hackers\u2019 record $8B haul, AI IPOs could hit crypto: Asia Express",
+   "link": "https://cointelegraph.com/magazine/north-korean-hackers-record-8b-haul-ai-ipos-could-hit-crypto-hodlers-digest?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [
+    "hackers"
+   ],
+   "good": []
+  },
+  {
+   "time": "2026-12-17 21:44",
+   "ts": 1797543848,
+   "title": "Base forms quantum security group with Coinbase, Ledger and Uniswap",
+   "link": "https://cointelegraph.com/news/base-forms-quantum-security-group-with-coinbase-ledger-and-uniswap?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-17 21:35",
+   "ts": 1797543352,
+   "title": "Senate Panel Threatens to Compel Nvidia\u2019s Board Chair to Testify Over AI Chip Exports to China",
+   "link": "https://decrypt.co/385333/senate-panel-threatens-nvidia-board-testify-ai-chip-exports-china",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-17 20:55",
+   "ts": 1797540943,
+   "title": "Japan\u2019s megabanks near stablecoin trading approval: Report",
+   "link": "https://cointelegraph.com/news/japans-megabanks-stablecoin-trading-approval-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2026-12-17 20:05",
    "ts": 1797537941,
@@ -124,16 +222,6 @@
    "ts": 1797516000,
    "title": "Crypto theft hits record $10B in 2026 as AI reshapes security threats: Chainalysis",
    "link": "https://cointelegraph.com/news/crypto-theft-hits-record-10b-2026-ai-security-threats-chainalysis?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-17 13:20",
-   "ts": 1797513638,
-   "title": "Here\u2019s what happened in crypto today",
-   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "source": "cointelegraph.com",
    "coins": [],
    "risk": [],
@@ -429,80 +517,6 @@
    "title": "ZKsync votes to end mandatory tokenholder approval for protocol upgrades",
    "link": "https://cointelegraph.com/news/zksync-protocol-upgrades-pass-without-tokenholder-approval?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-16 10:05",
-   "ts": 1797415534,
-   "title": "Strategy admits STRC overissuance, eyes cash for Bitcoin downturns",
-   "link": "https://cointelegraph.com/news/strategy-strc-overissued-cash-bitcoin-downturns?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-16 08:43",
-   "ts": 1797410589,
-   "title": "Bitcoin could bottom at $40K or sink to $30K, CryptoQuant CEO says",
-   "link": "https://cointelegraph.com/markets/bitcoin-could-bottom-40k-sink-30k-cryptoquant-ceo?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-16 08:07",
-   "ts": 1797408449,
-   "title": "Zcash updates Zebra, clears key hurdle for quantum-resistant payments",
-   "link": "https://cointelegraph.com/news/zcash-zebra-hurdle-quantum-resistant-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-16 04:32",
-   "ts": 1797395520,
-   "title": "Crypto insurers could scrutinize post-quantum plans at next renewals",
-   "link": "https://cointelegraph.com/news/crypto-insurers-could-scrutinize-post-quantum-plans-at-next-renewals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-16 03:29",
-   "ts": 1797391785,
-   "title": "Ava Labs CEO denies promoting prediction markets amid Turkey probe",
-   "link": "https://cointelegraph.com/news/ava-labs-ceo-denies-promoting-prediction-markets-amid-turkey-probe?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-15 22:32",
-   "ts": 1797373920,
-   "title": "xQc\u2019s Rage Coding Session Shows Why AI Prompt Engineering Is Officially Dead",
-   "link": "https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-15 20:46",
-   "ts": 1797367563,
-   "title": "Zcash Is Preparing to Go Quantum-Resistant: Here's How",
-   "link": "https://decrypt.co/385211/zcash-quantum-resistant-upgrade-mainnet",
-   "source": "decrypt.co",
    "coins": [],
    "risk": [],
    "good": []
