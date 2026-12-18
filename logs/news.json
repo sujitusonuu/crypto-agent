@@ -1,6 +1,54 @@
 {
- "updated": 1797605688,
+ "updated": 1797625711,
  "items": [
+  {
+   "time": "2026-12-18 19:36",
+   "ts": 1797622562,
+   "title": "13 Years Ago, a Bitcoin Meme Was Born: Who Is Still HODLing?",
+   "link": "https://decrypt.co/385392/13-years-ago-bitcoin-meme-born-who-still-hodling",
+   "source": "decrypt.co",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-18 17:52",
+   "ts": 1797616323,
+   "title": "Coinbase Drops Identity Verification Provider After Customer Data Breach",
+   "link": "https://decrypt.co/385389/coinbase-drops-identity-verification-provider-customer-data-breach",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [
+    "breach"
+   ],
+   "good": []
+  },
+  {
+   "time": "2026-12-18 17:40",
+   "ts": 1797615644,
+   "title": "Bitcoin reclaims $45K as Japan raises interest rates to 31-year high",
+   "link": "https://cointelegraph.com/markets/bitcoin-reclaims-45k-japan-raises-interest-rates-31-year-high?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-18 17:08",
+   "ts": 1797613724,
+   "title": "Bitcoin Whale Moves $23 Million in BTC After 15 Years of Dormancy",
+   "link": "https://decrypt.co/385375/bitcoin-whale-moves-23-million-btc-15-years-dormancy",
+   "source": "decrypt.co",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2026-12-18 14:43",
    "ts": 1797605036,
@@ -495,74 +543,10 @@
    "good": []
   },
   {
-   "time": "2026-12-16 21:19",
-   "ts": 1797455993,
-   "title": "Commodity markets split on 24/7 trading as crypto platforms gain ground",
-   "link": "https://cointelegraph.com/news/commodity-markets-split-24-trading-crypto-platforms-gain-ground?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-16 20:36",
    "ts": 1797453363,
    "title": "Chinese Researcher Uses OpenAI to Attack Bitcoin's Cryptography\u2014Should Holders Be Worried?",
    "link": "https://decrypt.co/385258/chinese-researcher-uses-openai-attack-bitcoin-cryptography",
-   "source": "decrypt.co",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-16 19:46",
-   "ts": 1797450363,
-   "title": "Anthropic Refuses to Share Full AI Safety Report With UK Lawmakers, Even in Confidence",
-   "link": "https://decrypt.co/385254/anthropic-refuses-share-full-ai-safety-report-uk-lawmakers",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-16 19:17",
-   "ts": 1797448632,
-   "title": "Cathie Wood Buys the Dip Again: ARK Adds $16M of Coinbase and Circle at One-Year Lows",
-   "link": "https://decrypt.co/385253/cathie-wood-buys-dip-again-ark-16m-coinbase-circle",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-16 18:19",
-   "ts": 1797445169,
-   "title": "US Justice Department Hit by AI-Powered Hackers Exploiting Microsoft Flaw",
-   "link": "https://decrypt.co/385250/justice-department-ai-powered-hack-microsoft-flaw",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [
-    "hackers"
-   ],
-   "good": []
-  },
-  {
-   "time": "2026-12-16 17:15",
-   "ts": 1797441302,
-   "title": "Nvidia\u2019s Jensen Huang Admits to More Affairs as Legal Troubles Mount",
-   "link": "https://decrypt.co/385247/nvidias-jensen-huang-admits-more-affairs-legal-troubles-mount",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-16 16:18",
-   "ts": 1797437889,
-   "title": "Bitcoin Keeps Sliding as Extreme Fear Grips Crypto Market",
-   "link": "https://decrypt.co/385229/bitcoin-price-sliding-extreme-fear-crypto-market",
    "source": "decrypt.co",
    "coins": [
     "BTC/USDT"
