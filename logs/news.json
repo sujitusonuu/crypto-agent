@@ -1,5 +1,5 @@
 {
- "updated": 1797709475,
+ "updated": 1797721027,
  "items": [
   {
    "time": "2026-12-19 15:01",
@@ -300,85 +300,6 @@
    "source": "decrypt.co",
    "coins": [
     "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-17 22:41",
-   "ts": 1797547273,
-   "title": "Jack Dorsey's Block to Pay Nearly $1 Billion Over Cash App's Money-Laundering Failures",
-   "link": "https://decrypt.co/385348/jack-dorsey-block-pay-nearly-1-billion-cash-app-money-laundering-failures",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-17 22:02",
-   "ts": 1797544948,
-   "title": "North Korean hackers\u2019 record $8B haul, AI IPOs could hit crypto: Asia Express",
-   "link": "https://cointelegraph.com/magazine/north-korean-hackers-record-8b-haul-ai-ipos-could-hit-crypto-hodlers-digest?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [
-    "hackers"
-   ],
-   "good": []
-  },
-  {
-   "time": "2026-12-17 21:44",
-   "ts": 1797543848,
-   "title": "Base forms quantum security group with Coinbase, Ledger and Uniswap",
-   "link": "https://cointelegraph.com/news/base-forms-quantum-security-group-with-coinbase-ledger-and-uniswap?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-17 21:35",
-   "ts": 1797543352,
-   "title": "Senate Panel Threatens to Compel Nvidia\u2019s Board Chair to Testify Over AI Chip Exports to China",
-   "link": "https://decrypt.co/385333/senate-panel-threatens-nvidia-board-testify-ai-chip-exports-china",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-17 20:55",
-   "ts": 1797540943,
-   "title": "Japan\u2019s megabanks near stablecoin trading approval: Report",
-   "link": "https://cointelegraph.com/news/japans-megabanks-stablecoin-trading-approval-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-17 20:05",
-   "ts": 1797537941,
-   "title": "Brazil\u2019s Mercado Bitcoin Reopens Crypto Withdrawals Six Weeks After Hack",
-   "link": "https://decrypt.co/385319/brazil-mercado-bitcoin-reopens-crypto-withdrawals-six-weeks-after-hack",
-   "source": "decrypt.co",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [
-    "hack"
-   ],
-   "good": []
-  },
-  {
-   "time": "2026-12-17 20:05",
-   "ts": 1797537906,
-   "title": "S&P ranks Ethereum lowest risk for DeFi lending, ahead of Solana and Base",
-   "link": "https://cointelegraph.com/news/sp-ranks-ethereum-lowest-risk-defi-lending-solana-base?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "ETH/USDT",
-    "SOL/USDT"
    ],
    "risk": [],
    "good": []
