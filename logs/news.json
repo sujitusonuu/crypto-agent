@@ -1,6 +1,16 @@
 {
- "updated": 1797688900,
+ "updated": 1797709475,
  "items": [
+  {
+   "time": "2026-12-19 15:01",
+   "ts": 1797692463,
+   "title": "Base and Arbitrum Race to Quantum-Proof Your Crypto Wallet by 2027",
+   "link": "https://decrypt.co/385513/base-arbitrum-quantum-proof-crypto-wallets-2027",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2026-12-18 22:05",
    "ts": 1797631548,
@@ -369,97 +379,6 @@
    "coins": [
     "ETH/USDT",
     "SOL/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-17 18:46",
-   "ts": 1797533163,
-   "title": "The SEC Just Blessed DeFi Lending\u2014Without Writing a Rule",
-   "link": "https://decrypt.co/385310/sec-just-blessed-defi-lending-without-writing-rule",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-17 18:45",
-   "ts": 1797533133,
-   "title": "Russia, Brazil move to close gaps in crypto regulation",
-   "link": "https://cointelegraph.com/news/russia-brazil-move-close-gaps-crypto-regulation?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-17 18:01",
-   "ts": 1797530518,
-   "title": "Bitcoin Bounces But Fear Index Stays Low: Is a Double Bottom Forming?",
-   "link": "https://decrypt.co/385303/bitcoin-bounces-fear-index-double-bottom-forming",
-   "source": "decrypt.co",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-17 17:35",
-   "ts": 1797528938,
-   "title": "Bitcoin holds above $45K as tech stocks rally, ECB raises rates",
-   "link": "https://cointelegraph.com/news/bitcoin-reclaims-45k-tech-stocks-rally-ecb-raises-rates?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": [
-    "rally"
-   ]
-  },
-  {
-   "time": "2026-12-17 17:12",
-   "ts": 1797527526,
-   "title": "Crypto lobby resets Washington strategy as Democrats take Congress",
-   "link": "https://cointelegraph.com/news/crypto-advocacy-groups-seek-to-depoliticize-industry-after-us-midterms?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-17 17:06",
-   "ts": 1797527165,
-   "title": "Kraken's Parent Unveils New Way to Buy Into Private Companies Before They IPO",
-   "link": "https://decrypt.co/385301/kraken-parent-xpo-buy-into-private-companies-before-ipo",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-17 16:26",
-   "ts": 1797524818,
-   "title": "Ethereum Foundation Found a 'Much More Devastating Attack' on Bitcoin's Cryptography",
-   "link": "https://decrypt.co/385298/ethereum-foundation-much-more-devastating-attack-cryptography-bitcoin",
-   "source": "decrypt.co",
-   "coins": [
-    "BTC/USDT",
-    "ETH/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-17 15:27",
-   "ts": 1797521254,
-   "title": "Morning Minute: AI Takes Aim at Bitcoin\u2019s Cryptography",
-   "link": "https://decrypt.co/385273/morning-minute-ai-bitcoin-cryptography",
-   "source": "decrypt.co",
-   "coins": [
-    "BTC/USDT"
    ],
    "risk": [],
    "good": []
