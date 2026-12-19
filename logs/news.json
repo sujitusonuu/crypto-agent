@@ -1,5 +1,5 @@
 {
- "updated": 1797656163,
+ "updated": 1797688900,
  "items": [
   {
    "time": "2026-12-18 22:05",
@@ -463,80 +463,6 @@
    ],
    "risk": [],
    "good": []
-  },
-  {
-   "time": "2026-12-17 14:00",
-   "ts": 1797516000,
-   "title": "Crypto theft hits record $10B in 2026 as AI reshapes security threats: Chainalysis",
-   "link": "https://cointelegraph.com/news/crypto-theft-hits-record-10b-2026-ai-security-threats-chainalysis?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-17 13:13",
-   "ts": 1797513197,
-   "title": "Crypto ETFs face uncertain 2027 recovery after billions in US outflows",
-   "link": "https://cointelegraph.com/news/crypto-etfs-recovery-uncertain-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-17 13:00",
-   "ts": 1797512400,
-   "title": "Tokenized stocks find an unlikely growth engine in memecoins",
-   "link": "https://cointelegraph.com/news/tokenized-stocks-find-unlikely-growth-engine-memecoins?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-17 12:30",
-   "ts": 1797510646,
-   "title": "Fireblocks claims its security tool prevented $500M in potential crypto theft",
-   "link": "https://cointelegraph.com/news/fireblocks-api-system-prevented-500m-crypto-theft?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-17 11:39",
-   "ts": 1797507551,
-   "title": "Solana co-founder eyes quantum-resistant block finality in Q1 2027",
-   "link": "https://cointelegraph.com/news/solana-founder-q1-2027-quantum-resistant-consensus-finality?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "SOL/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-17 10:51",
-   "ts": 1797504714,
-   "title": "EU adopts 22nd Russia sanctions package targeting crypto firms",
-   "link": "https://cointelegraph.com/news/eu-22-russia-sanctions-package-crypto-firms?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-17 09:26",
-   "ts": 1797499562,
-   "title": "Zcash activates quantum-resistant payments in latest network upgrade",
-   "link": "https://cointelegraph.com/news/zcash-introduces-quantum-resistant-payments-nu8-mainnet-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": [
-    "upgrade"
-   ]
   }
  ]
 }
