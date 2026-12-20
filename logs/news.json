@@ -1,5 +1,5 @@
 {
- "updated": 1797721027,
+ "updated": 1797741975,
  "items": [
   {
    "time": "2026-12-19 15:01",
@@ -254,52 +254,6 @@
    "coins": [
     "BTC/USDT",
     "ETH/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-18 04:43",
-   "ts": 1797569026,
-   "title": "Crypto firms make case for flexibility in Ethereum\u2019s quantum upgrade",
-   "link": "https://cointelegraph.com/news/crypto-firms-make-case-for-flexibility-in-ethereums-quantum-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "ETH/USDT"
-   ],
-   "risk": [],
-   "good": [
-    "upgrade"
-   ]
-  },
-  {
-   "time": "2026-12-18 01:45",
-   "ts": 1797558314,
-   "title": "Coinbase joins OKX in offering retail perpetual futures in Australia",
-   "link": "https://cointelegraph.com/news/coinbase-joins-okx-in-offering-retail-perpetual-futures-in-australia?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-18 00:18",
-   "ts": 1797553082,
-   "title": "Block agrees to $964M penalty over Cash App anti-money laundering failures",
-   "link": "https://cointelegraph.com/news/block-agrees-to-964m-penalty-over-cash-app-anti-money-laundering-failures?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-17 22:59",
-   "ts": 1797548381,
-   "title": "Ledger Customer Data Exposed Again, This Time Through Bitcoin Wallet Maker\u2019s Reviews Vendor",
-   "link": "https://decrypt.co/385337/ledger-customer-data-exposed-bitcoin-wallet-yotpo-breach",
-   "source": "decrypt.co",
-   "coins": [
-    "BTC/USDT"
    ],
    "risk": [],
    "good": []
