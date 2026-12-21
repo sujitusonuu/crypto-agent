@@ -1,6 +1,30 @@
 {
- "updated": 1797808980,
+ "updated": 1797830283,
  "items": [
+  {
+   "time": "2026-12-21 03:52",
+   "ts": 1797825123,
+   "title": "Michael Saylor sees \u2018no case\u2019 for forcing Bitcoin holders to migrate",
+   "link": "https://cointelegraph.com/news/michael-saylor-sees-no-case-for-forcing-bitcoin-holders-to-migrate?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-21 01:32",
+   "ts": 1797816723,
+   "title": "Microsoft CEO warns AI risks tipping the scales in favor of hackers",
+   "link": "https://cointelegraph.com/news/microsoft-ceo-warns-ai-risks-tipping-the-scales-in-favor-of-hackers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [
+    "hackers"
+   ],
+   "good": []
+  },
   {
    "time": "2026-12-20 19:00",
    "ts": 1797793200,
