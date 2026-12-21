@@ -1,6 +1,202 @@
 {
- "updated": 1797830283,
+ "updated": 1797875452,
  "items": [
+  {
+   "time": "2026-12-21 17:42",
+   "ts": 1797874976,
+   "title": "Bitcoin falls toward $45K as Iran vows to break US naval blockade",
+   "link": "https://cointelegraph.com/news/bitcoin-falls-toward-45k-as-iran-vows-to-break-us-naval-blockade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-21 17:01",
+   "ts": 1797872463,
+   "title": "Decrypt\u2019s Person of the Year 2026: Jensen Huang, the Man the AI Industry Can\u2019t Afford to Lose",
+   "link": "https://decrypt.co/385280/decrypt-person-year-2026-nvidia-jensen-huang",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-21 16:48",
+   "ts": 1797871695,
+   "title": "TAC bridge suffers 3rd security breach of 2026 as token plunges 88%",
+   "link": "https://cointelegraph.com/news/tac-bridge-suffers-3rd-security-breach-2026-token-plunges?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [
+    "breach"
+   ],
+   "good": []
+  },
+  {
+   "time": "2026-12-21 14:28",
+   "ts": 1797863321,
+   "title": "Tom Lee's Bitmine Hits 5% of Ethereum Supply With Latest ETH Purchase",
+   "link": "https://decrypt.co/385574/tom-lees-bitmine-hits-5-of-ethereum-supply-with-latest-eth-purchase",
+   "source": "decrypt.co",
+   "coins": [
+    "ETH/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-21 14:08",
+   "ts": 1797862120,
+   "title": "Here\u2019s what happened in crypto today",
+   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-21 13:51",
+   "ts": 1797861060,
+   "title": "Aptos community approves post-quantum signatures with 100% support",
+   "link": "https://cointelegraph.com/news/aptos-approves-post-quantum-signatures-100-support?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": [
+    "approves"
+   ]
+  },
+  {
+   "time": "2026-12-21 13:35",
+   "ts": 1797860136,
+   "title": "Morning Minute: Are Satoshi\u2019s Bitcoin Preparing to Move?",
+   "link": "https://decrypt.co/385562/morning-minute-are-satoshis-bitcoin-preparing-to-move",
+   "source": "decrypt.co",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-21 13:28",
+   "ts": 1797859687,
+   "title": "Strategy triples Bitcoin buying to 1,500 BTC as stock sales raise $630M",
+   "link": "https://cointelegraph.com/news/strategy-500-btc-buy-stock-sales-raise-630-million?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-21 13:27",
+   "ts": 1797859668,
+   "title": "'An Orange Dot for Christmas': Strategy Triples Weekly Bitcoin Buy With $68.3M Purchase",
+   "link": "https://decrypt.co/385569/an-orange-dot-for-christmas-strategy-triples-weekly-bitcoin-buy-with-68-3m-purchase",
+   "source": "decrypt.co",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-21 12:53",
+   "ts": 1797857635,
+   "title": "Hong Kong tells crypto brokers to halt withdrawals unless they meet safeguards",
+   "link": "https://cointelegraph.com/news/hong-kong-crypto-brokers-halt-withdrawals-safeguards?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-21 12:48",
+   "ts": 1797857298,
+   "title": "Senate Confirms Bipartisan SEC and CFTC Commissioners in Overnight Vote",
+   "link": "https://decrypt.co/385559/senate-confirms-bipartisan-sec-and-cftc-commissioners-in-overnight-vote",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-21 12:14",
+   "ts": 1797855292,
+   "title": "Coinbase, Kakao Pay partner on Korean won stablecoin business",
+   "link": "https://cointelegraph.com/news/coinbase-kakao-pay-korean-won-stablecoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-21 10:37",
+   "ts": 1797849429,
+   "title": "Coinbase CEO Brian Armstrong Says Most Crypto Tokens Were 'Noise and Speculation'",
+   "link": "https://decrypt.co/385557/coinbase-ceo-brian-armstrong-says-most-crypto-tokens-were-noise-and-speculation",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-21 10:32",
+   "ts": 1797849131,
+   "title": "US Senate confirms four new SEC, CFTC commissioners",
+   "link": "https://cointelegraph.com/news/us-senate-confirms-sec-cftc-commissioners-crypto-regulations?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-21 10:22",
+   "ts": 1797848550,
+   "title": "Late Ondo founder\u2019s mother wins key ruling in battle for control: Report",
+   "link": "https://cointelegraph.com/news/ondo-founder-mother-win-battle-control?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-21 10:08",
+   "ts": 1797847700,
+   "title": "Bitcoin slips below $46k after $900M in weekly ETF outflows",
+   "link": "https://cointelegraph.com/markets/bitcoin-slips-46k-900m-weekly-etf-outflows?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-21 09:50",
+   "ts": 1797846601,
+   "title": "OpenAI AI Agents Held a 'Wedding' and Trained a 'Daughter' After Safety Bypass",
+   "link": "https://decrypt.co/385555/openai-ai-agents-held-a-wedding-and-trained-a-daughter-after-safety-bypass",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-21 09:00",
+   "ts": 1797843600,
+   "title": "Bitget secures MiCA license in Austria, eyes European expansion",
+   "link": "https://cointelegraph.com/news/bitget-mica-austria-european-expansion?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2026-12-21 03:52",
    "ts": 1797825123,
@@ -60,16 +256,6 @@
    "good": []
   },
   {
-   "time": "2026-12-20 12:15",
-   "ts": 1797768900,
-   "title": "Here\u2019s what happened in crypto today",
-   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-20 11:53",
    "ts": 1797767580,
    "title": "Microsoft accelerates post-quantum encryption development: Reuters",
@@ -97,16 +283,6 @@
    "title": "Korean crypto investors feeling quantum anxiety as they near retirement: Report",
    "link": "https://cointelegraph.com/news/korean-investors-feeling-quantum-anxiety-as-they-near-retirement-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-19 15:01",
-   "ts": 1797692463,
-   "title": "Base and Arbitrum Race to Quantum-Proof Your Crypto Wallet by 2027",
-   "link": "https://decrypt.co/385513/base-arbitrum-quantum-proof-crypto-wallets-2027",
-   "source": "decrypt.co",
    "coins": [],
    "risk": [],
    "good": []
