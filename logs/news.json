@@ -1,11 +1,121 @@
 {
- "updated": 1797875452,
+ "updated": 1797905073,
  "items": [
+  {
+   "time": "2026-12-22 00:25",
+   "ts": 1797899154,
+   "title": "Bitcoin wallet provider Casa warns of phishing after customer data breach",
+   "link": "https://cointelegraph.com/news/bitcoin-wallet-provider-casa-warns-of-phishing-after-customer-data-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [
+    "breach"
+   ],
+   "good": []
+  },
+  {
+   "time": "2026-12-21 23:56",
+   "ts": 1797897396,
+   "title": "Bangladesh banks begin restoring online services after cyberattack fears",
+   "link": "https://cointelegraph.com/news/bangladesh-banks-begin-restoring-online-services-after-cyberattack-fears?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-21 23:08",
+   "ts": 1797894495,
+   "title": "Bank cyber incidents double in Europe as ECB flags AI, crypto risks",
+   "link": "https://cointelegraph.com/news/bank-cyber-incidents-double-europe-ecb-flags-ai-crypto-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-21 22:20",
+   "ts": 1797891625,
+   "title": "Here\u2019s what happened in crypto today",
+   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-21 21:40",
+   "ts": 1797889233,
+   "title": "US Congress passes bill to ban prediction market bets on war, death",
+   "link": "https://cointelegraph.com/news/us-congress-passes-bill-to-ban-prediction-market-bets-war-death?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [
+    "ban"
+   ],
+   "good": []
+  },
+  {
+   "time": "2026-12-21 21:00",
+   "ts": 1797886829,
+   "title": "AI models cast doubt on agentic payments gaining traction in 2027",
+   "link": "https://cointelegraph.com/news/ai-models-cast-doubt-agentic-payments-traction-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-21 20:38",
+   "ts": 1797885515,
+   "title": "JPMorgan extends blockchain deposit services to Japanese lenders: Report",
+   "link": "https://cointelegraph.com/news/jpmorgan-extends-blockchain-deposit-services-japanese-lenders?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-21 19:25",
+   "ts": 1797881126,
+   "title": "BlackRock, VanEck funds rank highest in Solana token risk assessment",
+   "link": "https://cointelegraph.com/news/blackrock-vaneck-funds-rank-highest-solana-token-risk-assessment?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "SOL/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-21 19:01",
+   "ts": 1797879663,
+   "title": "Top 10 Best-Performing Crypto Assets of 2026",
+   "link": "https://decrypt.co/385515/top-10-best-performing-crypto-assets-2026",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-21 18:26",
+   "ts": 1797877601,
+   "title": "Bitmine reaches 5% of Ether supply despite $11B in paper losses",
+   "link": "https://cointelegraph.com/news/bitmine-reaches-5-ether-supply-despite-11b-paper-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "ETH/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2026-12-21 17:42",
    "ts": 1797874976,
    "title": "Bitcoin falls toward $45K as Iran vows to break US naval blockade",
-   "link": "https://cointelegraph.com/news/bitcoin-falls-toward-45k-as-iran-vows-to-break-us-naval-blockade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "link": "https://cointelegraph.com/markets/bitcoin-falls-toward-45k-as-iran-vows-to-break-us-naval-blockade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "source": "cointelegraph.com",
    "coins": [
     "BTC/USDT"
@@ -44,16 +154,6 @@
    "coins": [
     "ETH/USDT"
    ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-21 14:08",
-   "ts": 1797862120,
-   "title": "Here\u2019s what happened in crypto today",
-   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
    "risk": [],
    "good": []
   },
