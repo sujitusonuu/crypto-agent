@@ -1,6 +1,158 @@
 {
- "updated": 1797938541,
+ "updated": 1797966617,
  "items": [
+  {
+   "time": "2026-12-22 19:01",
+   "ts": 1797966062,
+   "title": "Five of the Best-Performing Crypto Stocks of 2026",
+   "link": "https://decrypt.co/385506/five-best-performing-crypto-stocks-2026",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-22 17:15",
+   "ts": 1797959735,
+   "title": "Bitcoin holds near $45K as chip stocks fall, investors await US inflation data",
+   "link": "https://cointelegraph.com/news/bitcoin-holds-45k-chip-stocks-fall-investors-us-inflation-data?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-22 17:01",
+   "ts": 1797958863,
+   "title": "Decrypt\u2019s Emerging Tech Trend of the Year 2026: Agentic AI",
+   "link": "https://decrypt.co/385281/decrypt-emerging-tech-trend-2026-agentic-ai",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-22 16:01",
+   "ts": 1797955262,
+   "title": "Swedish Prosecutors Target 'VPN-Friendly' Crypto Casino Rainbet",
+   "link": "https://decrypt.co/385607/swedish-prosecutors-target-vpn-friendly-crypto-casino-rainbet",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-22 15:18",
+   "ts": 1797952693,
+   "title": "'Leverage Has Not Left the Market' as Bitcoin Holds Near $45K",
+   "link": "https://decrypt.co/385608/leverage-has-not-left-the-market-as-bitcoin-holds-near-45k",
+   "source": "decrypt.co",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-22 14:04",
+   "ts": 1797948298,
+   "title": "USDC issuer Circle commits $300M to Arc derivatives deal with Variational",
+   "link": "https://cointelegraph.com/news/circle-300-million-variational-arc-derivatives-deal?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-22 13:37",
+   "ts": 1797946629,
+   "title": "Here\u2019s what happened in crypto today",
+   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-22 13:32",
+   "ts": 1797946339,
+   "title": "Stacks moves up post-quantum upgrade target to Q1 2027",
+   "link": "https://cointelegraph.com/news/stacks-quantum-resistant-bitcoin-transactions-q1-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": [
+    "upgrade"
+   ]
+  },
+  {
+   "time": "2026-12-22 13:06",
+   "ts": 1797944809,
+   "title": "Morning Minute: Tom Lee\u2019s Bitmine Hits 5% of Ethereum\u2014Now What?",
+   "link": "https://decrypt.co/385603/morning-minute-tom-lees-bitmine-hits-5-of-ethereum-now-what",
+   "source": "decrypt.co",
+   "coins": [
+    "ETH/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-22 13:00",
+   "ts": 1797944400,
+   "title": "Bitcoin\u2019s quantum dilemma could split the network in two, Shaulov says",
+   "link": "https://cointelegraph.com/magazine/bitcoin-split-freezing-coins-risk-quantum-theft-shaulov?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-22 12:56",
+   "ts": 1797944217,
+   "title": "Galaxy Digital Must Pay BitGo $100M for Scrapping $1.2B Crypto Merger, Judge Rules",
+   "link": "https://decrypt.co/385602/galaxy-must-pay-bitgo-100m-for-scrapping-1-2b-crypto-merger-judge-rules",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-22 12:21",
+   "ts": 1797942110,
+   "title": "Russia passes bill with up to 5 years in prison for illegal crypto mining",
+   "link": "https://cointelegraph.com/news/russia-pass-bill-prison-illegal-crypto-mining?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-22 12:01",
+   "ts": 1797940917,
+   "title": "Banks vs crypto: Who is more resilient to AI and quantum threats?",
+   "link": "https://cointelegraph.com/news/banks-vs-crypto-ai-quantum-threats?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-22 11:40",
+   "ts": 1797939644,
+   "title": "South Korea\u2019s top Bitcoin treasury firm plans to sell all its Bitcoin",
+   "link": "https://cointelegraph.com/news/south-korea-bitmax-sell-551-5-btc?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2026-12-22 10:53",
    "ts": 1797936792,
@@ -51,16 +203,6 @@
    "ts": 1797926140,
    "title": "Ondo founder\u2019s mother plans to hire new CEO after court victory",
    "link": "https://cointelegraph.com/news/ondo-founders-mother-seek-new-ceo-court-win?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-22 06:00",
-   "ts": 1797919200,
-   "title": "Here\u2019s what happened in crypto today",
-   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "source": "cointelegraph.com",
    "coins": [],
    "risk": [],
@@ -348,84 +490,6 @@
    "title": "OpenAI AI Agents Held a 'Wedding' and Trained a 'Daughter' After Safety Bypass",
    "link": "https://decrypt.co/385555/openai-ai-agents-held-a-wedding-and-trained-a-daughter-after-safety-bypass",
    "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-21 09:00",
-   "ts": 1797843600,
-   "title": "Bitget secures MiCA license in Austria, eyes European expansion",
-   "link": "https://cointelegraph.com/news/bitget-mica-austria-european-expansion?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-21 03:52",
-   "ts": 1797825123,
-   "title": "Michael Saylor sees \u2018no case\u2019 for forcing Bitcoin holders to migrate",
-   "link": "https://cointelegraph.com/news/michael-saylor-sees-no-case-for-forcing-bitcoin-holders-to-migrate?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-21 01:32",
-   "ts": 1797816723,
-   "title": "Microsoft CEO warns AI risks tipping the scales in favor of hackers",
-   "link": "https://cointelegraph.com/news/microsoft-ceo-warns-ai-risks-tipping-the-scales-in-favor-of-hackers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [
-    "hackers"
-   ],
-   "good": []
-  },
-  {
-   "time": "2026-12-20 19:00",
-   "ts": 1797793200,
-   "title": "Hodler\u2019s Digest 2026: AI apocalypse, Bitcoin cycle vindicated, Trump trumps everything",
-   "link": "https://cointelegraph.com/magazine/hodlers-digest-2026-ai-apocalypse-bitcoin-cycle-vindicated-trump-trumps-everything?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-20 15:01",
-   "ts": 1797778864,
-   "title": "North Korea Can Drain a Crypto Exchange in Minutes. Cashing Out Still Takes Months",
-   "link": "https://decrypt.co/385402/north-korea-drain-crypto-exchange-minutes-cashing-takes-months",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [
-    "drain"
-   ],
-   "good": []
-  },
-  {
-   "time": "2026-12-20 14:00",
-   "ts": 1797775200,
-   "title": "How the fight against financial crime is helping criminals",
-   "link": "https://cointelegraph.com/opinion/how-the-fight-against-financial-crime-is-helping-criminals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-20 11:53",
-   "ts": 1797767580,
-   "title": "Microsoft accelerates post-quantum encryption development: Reuters",
-   "link": "https://cointelegraph.com/news/microsoft-speeds-up-post-quantum-encryption-overhaul-reuters?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
    "coins": [],
    "risk": [],
    "good": []
