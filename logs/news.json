@@ -1,6 +1,81 @@
 {
- "updated": 1797905073,
+ "updated": 1797938541,
  "items": [
+  {
+   "time": "2026-12-22 10:53",
+   "ts": 1797936792,
+   "title": "Eclipse announces wind-down 2 years after mainnet launch",
+   "link": "https://cointelegraph.com/news/eclipse-wind-down-two-years-mainnet-launch?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-22 10:14",
+   "ts": 1797934455,
+   "title": "Bitcoin rebounds above $45K as Asian stocks slide on US chip bill",
+   "link": "https://cointelegraph.com/markets/bitcoin-falls-45k-us-passes-ai-chip-export-curbs?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-22 10:05",
+   "ts": 1797933907,
+   "title": "DOJ Seizes 48 Domains Behind 'PO Wealth Sharing' Crypto Ponzi Scheme",
+   "link": "https://decrypt.co/385599/doj-seizes-48-domains-behind-po-wealth-sharing-crypto-ponzi-scheme",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-22 09:27",
+   "ts": 1797931676,
+   "title": "Ether ETFs notch 3-day inflow streak as Bitcoin outflows resume",
+   "link": "https://cointelegraph.com/markets/ether-etf-three-day-inflow-bitcoin-outflows?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT",
+    "ETH/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-22 07:55",
+   "ts": 1797926140,
+   "title": "Ondo founder\u2019s mother plans to hire new CEO after court victory",
+   "link": "https://cointelegraph.com/news/ondo-founders-mother-seek-new-ceo-court-win?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-22 06:00",
+   "ts": 1797919200,
+   "title": "Here\u2019s what happened in crypto today",
+   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-22 03:36",
+   "ts": 1797910581,
+   "title": "BitGo wins $100M ruling against Galaxy Digital over failed merger",
+   "link": "https://cointelegraph.com/news/bitgo-wins-100m-ruling-against-galaxy-digital-over-failed-merger?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2026-12-22 00:25",
    "ts": 1797899154,
@@ -30,16 +105,6 @@
    "ts": 1797894495,
    "title": "Bank cyber incidents double in Europe as ECB flags AI, crypto risks",
    "link": "https://cointelegraph.com/news/bank-cyber-incidents-double-europe-ecb-flags-ai-crypto-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-21 22:20",
-   "ts": 1797891625,
-   "title": "Here\u2019s what happened in crypto today",
-   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "source": "cointelegraph.com",
    "coins": [],
    "risk": [],
@@ -258,7 +323,7 @@
   {
    "time": "2026-12-21 10:22",
    "ts": 1797848550,
-   "title": "Late Ondo founder\u2019s mother wins key ruling in battle for control: Report",
+   "title": "Late Ondo founder\u2019s mother wins key ruling in battle for control",
    "link": "https://cointelegraph.com/news/ondo-founder-mother-win-battle-control?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "source": "cointelegraph.com",
    "coins": [],
@@ -360,28 +425,6 @@
    "ts": 1797767580,
    "title": "Microsoft accelerates post-quantum encryption development: Reuters",
    "link": "https://cointelegraph.com/news/microsoft-speeds-up-post-quantum-encryption-overhaul-reuters?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-20 09:05",
-   "ts": 1797757500,
-   "title": "Ethereum wallets should be quantum-safe without moving funds in 2027",
-   "link": "https://cointelegraph.com/news/ethereum-wallets-should-be-quantum-safe-without-moving-funds-in-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "ETH/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-20 07:43",
-   "ts": 1797752580,
-   "title": "Korean crypto investors feeling quantum anxiety as they near retirement: Report",
-   "link": "https://cointelegraph.com/news/korean-investors-feeling-quantum-anxiety-as-they-near-retirement-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "source": "cointelegraph.com",
    "coins": [],
    "risk": [],
