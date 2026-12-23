@@ -1,6 +1,68 @@
 {
- "updated": 1797966617,
+ "updated": 1797985308,
  "items": [
+  {
+   "time": "2026-12-22 23:02",
+   "ts": 1797980548,
+   "title": "Crypto exchange Paribu halts withdrawals after hot wallet incident",
+   "link": "https://cointelegraph.com/news/crypto-exchange-paribu-halts-withdrawals-after-hot-wallet-incident?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [
+    "halts"
+   ],
+   "good": []
+  },
+  {
+   "time": "2026-12-22 22:41",
+   "ts": 1797979282,
+   "title": "Here\u2019s what happened in crypto today",
+   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-22 20:29",
+   "ts": 1797971360,
+   "title": "Gemini expands prediction market business as crypto trading slows",
+   "link": "https://cointelegraph.com/news/gemini-expands-prediction-market-business-crypto-trading-slows?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-22 19:45",
+   "ts": 1797968713,
+   "title": "Nomura\u2019s crypto trading freeze sends staff to padel courts: Report",
+   "link": "https://cointelegraph.com/news/nomuras-crypto-trading-freeze-sends-staff-padel-courts-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-22 19:22",
+   "ts": 1797967344,
+   "title": "CoinDesk sale talk surfaces 3 years after Bullish takeover",
+   "link": "https://cointelegraph.com/news/coindesk-sale-talk-surfaces-3-years-after-bullish-takeover?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-22 19:09",
+   "ts": 1797966584,
+   "title": "VanEck joins race for stablecoin reserves ahead of GENIUS Act rollout",
+   "link": "https://cointelegraph.com/news/vaneck-tokenized-money-market-fund-stablecoin-genius-act?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2026-12-22 19:01",
    "ts": 1797966062,
@@ -15,7 +77,7 @@
    "time": "2026-12-22 17:15",
    "ts": 1797959735,
    "title": "Bitcoin holds near $45K as chip stocks fall, investors await US inflation data",
-   "link": "https://cointelegraph.com/news/bitcoin-holds-45k-chip-stocks-fall-investors-us-inflation-data?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "link": "https://cointelegraph.com/markets/bitcoin-holds-45k-chip-stocks-fall-investors-us-inflation-data?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "source": "cointelegraph.com",
    "coins": [
     "BTC/USDT"
@@ -60,16 +122,6 @@
    "ts": 1797948298,
    "title": "USDC issuer Circle commits $300M to Arc derivatives deal with Variational",
    "link": "https://cointelegraph.com/news/circle-300-million-variational-arc-derivatives-deal?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-22 13:37",
-   "ts": 1797946629,
-   "title": "Here\u2019s what happened in crypto today",
-   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "source": "cointelegraph.com",
    "coins": [],
    "risk": [],
@@ -413,31 +465,11 @@
    "good": []
   },
   {
-   "time": "2026-12-21 12:53",
-   "ts": 1797857635,
-   "title": "Hong Kong tells crypto brokers to halt withdrawals unless they meet safeguards",
-   "link": "https://cointelegraph.com/news/hong-kong-crypto-brokers-halt-withdrawals-safeguards?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-21 12:48",
    "ts": 1797857298,
    "title": "Senate Confirms Bipartisan SEC and CFTC Commissioners in Overnight Vote",
    "link": "https://decrypt.co/385559/senate-confirms-bipartisan-sec-and-cftc-commissioners-in-overnight-vote",
    "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-21 12:14",
-   "ts": 1797855292,
-   "title": "Coinbase, Kakao Pay partner on Korean won stablecoin business",
-   "link": "https://cointelegraph.com/news/coinbase-kakao-pay-korean-won-stablecoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
    "coins": [],
    "risk": [],
    "good": []
@@ -449,38 +481,6 @@
    "link": "https://decrypt.co/385557/coinbase-ceo-brian-armstrong-says-most-crypto-tokens-were-noise-and-speculation",
    "source": "decrypt.co",
    "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-21 10:32",
-   "ts": 1797849131,
-   "title": "US Senate confirms four new SEC, CFTC commissioners",
-   "link": "https://cointelegraph.com/news/us-senate-confirms-sec-cftc-commissioners-crypto-regulations?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-21 10:22",
-   "ts": 1797848550,
-   "title": "Late Ondo founder\u2019s mother wins key ruling in battle for control",
-   "link": "https://cointelegraph.com/news/ondo-founder-mother-win-battle-control?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-21 10:08",
-   "ts": 1797847700,
-   "title": "Bitcoin slips below $46k after $900M in weekly ETF outflows",
-   "link": "https://cointelegraph.com/markets/bitcoin-slips-46k-900m-weekly-etf-outflows?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
    "risk": [],
    "good": []
   },
