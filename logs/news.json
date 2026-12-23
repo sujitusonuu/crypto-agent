@@ -1,23 +1,101 @@
 {
- "updated": 1797985308,
+ "updated": 1798024980,
  "items": [
   {
-   "time": "2026-12-22 23:02",
-   "ts": 1797980548,
-   "title": "Crypto exchange Paribu halts withdrawals after hot wallet incident",
-   "link": "https://cointelegraph.com/news/crypto-exchange-paribu-halts-withdrawals-after-hot-wallet-incident?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "time": "2026-12-23 11:00",
+   "ts": 1798023600,
+   "title": "How to survive a merry little crypto interrogation this Christmas",
+   "link": "https://cointelegraph.com/magazine/how-to-survive-a-merry-little-crypto-interrogation-this-christmas?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-23 10:44",
+   "ts": 1798022696,
+   "title": "French working group wants Paris to become a tokenized stock hub by 2030",
+   "link": "https://cointelegraph.com/news/paris-tokenized-stock-hub-2030-working-group?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-23 10:43",
+   "ts": 1798022630,
+   "title": "Zcash, Bitcoin Surge As Anthropic Highlights Post-Quantum Cryptography Efforts",
+   "link": "https://decrypt.co/385624/zcash-bitcoin-surge-as-anthropic-highlights-post-quantum-cryptography-efforts",
+   "source": "decrypt.co",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": [
+    "surge"
+   ]
+  },
+  {
+   "time": "2026-12-23 09:38",
+   "ts": 1798018694,
+   "title": "Bitcoin pares gains after rallying to $49K on Anthropic quantum review",
+   "link": "https://cointelegraph.com/markets/bitcoin-pares-rallying-49k-anthropic-quantum-review?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-23 09:00",
+   "ts": 1798016417,
+   "title": "China takes another swing at Bitcoin mining, this time targets rig production",
+   "link": "https://cointelegraph.com/news/china-hardware-sales-crypto-mining-ban?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-23 05:57",
+   "ts": 1798005442,
+   "title": "Here\u2019s what happened in crypto today",
+   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-23 04:07",
+   "ts": 1797998843,
+   "title": "Governments take services offline as AI hackers threaten Christmas",
+   "link": "https://cointelegraph.com/news/governments-take-services-offline-as-ai-hackers-threaten-christmas?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "source": "cointelegraph.com",
    "coins": [],
    "risk": [
-    "halts"
+    "hackers"
    ],
    "good": []
   },
   {
-   "time": "2026-12-22 22:41",
-   "ts": 1797979282,
-   "title": "Here\u2019s what happened in crypto today",
-   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "time": "2026-12-23 00:55",
+   "ts": 1797987318,
+   "title": "US lawmakers urge crypto, banks to go post-quantum in \u2018no-fail mission\u2019",
+   "link": "https://cointelegraph.com/news/us-lawmakers-urge-crypto-banks-to-go-post-quantum-in-no-fail-mission?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-22 23:02",
+   "ts": 1797980548,
+   "title": "Crypto exchange Paribu to cover losses after hot wallet theft",
+   "link": "https://cointelegraph.com/news/crypto-exchange-paribu-halts-withdrawals-after-hot-wallet-incident?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "source": "cointelegraph.com",
    "coins": [],
    "risk": [],
@@ -337,48 +415,12 @@
    "good": []
   },
   {
-   "time": "2026-12-21 19:25",
-   "ts": 1797881126,
-   "title": "BlackRock, VanEck funds rank highest in Solana token risk assessment",
-   "link": "https://cointelegraph.com/news/blackrock-vaneck-funds-rank-highest-solana-token-risk-assessment?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "SOL/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-21 19:01",
    "ts": 1797879663,
    "title": "Top 10 Best-Performing Crypto Assets of 2026",
    "link": "https://decrypt.co/385515/top-10-best-performing-crypto-assets-2026",
    "source": "decrypt.co",
    "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-21 18:26",
-   "ts": 1797877601,
-   "title": "Bitmine reaches 5% of Ether supply despite $11B in paper losses",
-   "link": "https://cointelegraph.com/news/bitmine-reaches-5-ether-supply-despite-11b-paper-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "ETH/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-21 17:42",
-   "ts": 1797874976,
-   "title": "Bitcoin falls toward $45K as Iran vows to break US naval blockade",
-   "link": "https://cointelegraph.com/markets/bitcoin-falls-toward-45k-as-iran-vows-to-break-us-naval-blockade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
    "risk": [],
    "good": []
   },
@@ -390,18 +432,6 @@
    "source": "decrypt.co",
    "coins": [],
    "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-21 16:48",
-   "ts": 1797871695,
-   "title": "TAC bridge suffers 3rd security breach of 2026 as token plunges 88%",
-   "link": "https://cointelegraph.com/news/tac-bridge-suffers-3rd-security-breach-2026-token-plunges?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [
-    "breach"
-   ],
    "good": []
   },
   {
@@ -417,35 +447,11 @@
    "good": []
   },
   {
-   "time": "2026-12-21 13:51",
-   "ts": 1797861060,
-   "title": "Aptos community approves post-quantum signatures with 100% support",
-   "link": "https://cointelegraph.com/news/aptos-approves-post-quantum-signatures-100-support?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": [
-    "approves"
-   ]
-  },
-  {
    "time": "2026-12-21 13:35",
    "ts": 1797860136,
    "title": "Morning Minute: Are Satoshi\u2019s Bitcoin Preparing to Move?",
    "link": "https://decrypt.co/385562/morning-minute-are-satoshis-bitcoin-preparing-to-move",
    "source": "decrypt.co",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-21 13:28",
-   "ts": 1797859687,
-   "title": "Strategy triples Bitcoin buying to 1,500 BTC as stock sales raise $630M",
-   "link": "https://cointelegraph.com/news/strategy-500-btc-buy-stock-sales-raise-630-million?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
    "coins": [
     "BTC/USDT"
    ],
@@ -469,26 +475,6 @@
    "ts": 1797857298,
    "title": "Senate Confirms Bipartisan SEC and CFTC Commissioners in Overnight Vote",
    "link": "https://decrypt.co/385559/senate-confirms-bipartisan-sec-and-cftc-commissioners-in-overnight-vote",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-21 10:37",
-   "ts": 1797849429,
-   "title": "Coinbase CEO Brian Armstrong Says Most Crypto Tokens Were 'Noise and Speculation'",
-   "link": "https://decrypt.co/385557/coinbase-ceo-brian-armstrong-says-most-crypto-tokens-were-noise-and-speculation",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-21 09:50",
-   "ts": 1797846601,
-   "title": "OpenAI AI Agents Held a 'Wedding' and Trained a 'Daughter' After Safety Bypass",
-   "link": "https://decrypt.co/385555/openai-ai-agents-held-a-wedding-and-trained-a-daughter-after-safety-bypass",
    "source": "decrypt.co",
    "coins": [],
    "risk": [],
