@@ -1,6 +1,38 @@
 {
- "updated": 1798296698,
+ "updated": 1798315468,
  "items": [
+  {
+   "time": "2026-12-26 18:00",
+   "ts": 1798308000,
+   "title": "US crypto regulation: The year in review and what\u2019s at stake in 2027",
+   "link": "https://cointelegraph.com/magazine/us-crypto-regulation-2026-review-whats-stake-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-26 17:01",
+   "ts": 1798304463,
+   "title": "The Year in XRP 2026: Ripple Becomes a Bank as XRP Breaks Below $1",
+   "link": "https://decrypt.co/385553/year-xrp-2026-ripple-becomes-bank-xrp-breaks-below",
+   "source": "decrypt.co",
+   "coins": [
+    "XRP/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-26 15:01",
+   "ts": 1798297263,
+   "title": "Every AI Tool You Need in 2027",
+   "link": "https://decrypt.co/385526/every-ai-tool-you-need-2027",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2026-12-26 12:00",
    "ts": 1798286400,
@@ -135,62 +167,6 @@
    "title": "6 of the biggest crypto security questions this year",
    "link": "https://cointelegraph.com/magazine/6-of-the-biggest-crypto-security-questions-this-year?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-24 18:01",
-   "ts": 1798135263,
-   "title": "The Best AI Large Language Models of 2026",
-   "link": "https://decrypt.co/385403/best-ai-large-language-models-2026",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-24 18:00",
-   "ts": 1798135200,
-   "title": "AI advances put banks\u2019 quantum security plans on a 2027 fast track: Danny Ryan",
-   "link": "https://cointelegraph.com/magazine/ai-advances-banks-quantum-security-plans-2027-fast-track-danny-ryan?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-24 17:31",
-   "ts": 1798133514,
-   "title": "Butter Network urges users to revoke token approvals as exploit losses top $3 million",
-   "link": "https://cointelegraph.com/news/butter-network-urges-users-to-revoke-token-approvals-as-exploit-losses-top-3-million?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [
-    "exploit"
-   ],
-   "good": []
-  },
-  {
-   "time": "2026-12-24 16:26",
-   "ts": 1798129560,
-   "title": "Bitcoin nears $50K as global tensions ease, but Christmas rally faces risks",
-   "link": "https://cointelegraph.com/markets/bitcoin-nears-50k-as-global-tensions-ease-but-christmas-rally-faces-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": [
-    "rally"
-   ]
-  },
-  {
-   "time": "2026-12-24 16:01",
-   "ts": 1798128062,
-   "title": "Decrypt's Top 10 WTF Moments in Crypto and Tech 2026",
-   "link": "https://decrypt.co/385282/top-10-wtf-moments-crypto-tech-2026",
-   "source": "decrypt.co",
    "coins": [],
    "risk": [],
    "good": []
