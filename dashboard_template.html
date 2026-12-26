@@ -140,7 +140,7 @@ function lineChart(el, series, opts = {}) {
 
 function barChart(el, rows) { // rows: [{name, v, sub}]
   if (!rows.length) { el.innerHTML = '<div class="empty">No closed trades yet - the chart fills in as trades finish.</div>'; return; }
-  const W = Math.max(320, el.clientWidth || 760), rowH = 30, L = 64, R = 86, H = rows.length * rowH + 10;
+  const W = Math.max(320, el.clientWidth || 760), rowH = 30, L = rows.some(r => r.v < 0) ? 124 : 64, R = 86, H = rows.length * rowH + 10;
   const m = Math.max(...rows.map(r => Math.abs(r.v)), 1);
   const hasNeg = rows.some(r => r.v < 0), hasPos = rows.some(r => r.v > 0);
   const zero = hasNeg && hasPos ? L + (W - L - R) / 2 : hasNeg ? W - R : L;
@@ -150,11 +150,11 @@ function barChart(el, rows) { // rows: [{name, v, sub}]
     const y = 6 + i * rowH, w = Math.max(2, Math.abs(r.v) * scale), x = r.v >= 0 ? zero : zero - w;
     const c = r.v >= 0 ? 'var(--pos)' : 'var(--neg)';
     g += `<g class="bar" data-i="${i}"><rect x="0" y="${y - 3}" width="${W}" height="${rowH}" fill="transparent"/>`;
-    g += `<text x="${L - 10}" y="${y + 15}" text-anchor="end" font-size="12" fill="var(--text-primary)">${esc(r.name)}</text>`;
+    g += `<text x="54" y="${y + 15}" text-anchor="end" font-size="12" fill="var(--text-primary)">${esc(r.name)}</text>`;
     g += `<rect x="${x}" y="${y + 4}" width="${w}" height="16" rx="4" fill="${c}"/>`;
-    g += `<text x="${r.v >= 0 ? x + w + 6 : x - 6}" y="${y + 16}" text-anchor="${r.v >= 0 ? 'start' : 'end'}" font-size="12" fill="var(--text-primary)">${money(r.v)}</text></g>`;
+    g += `<text x="${r.v >= 0 ? x + w + 6 : x - 6}" y="${y + 16}" text-anchor="${r.v >= 0 ? 'start' : 'end'}" font-size="12" fill="var(--text-primary)">${(r.v >= 0 ? '+' : '') + r.v.toFixed(1)}%</text></g>`;
   });
-  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Realised P&L by coin">${g}</svg><div class="tip"></div>`;
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Profit by coin in percent">${g}</svg><div class="tip"></div>`;
   const tip = el.querySelector('.tip'), svg = el.querySelector('svg');
   svg.querySelectorAll('.bar').forEach(b => {
     b.addEventListener('mousemove', ev => { const r = rows[+b.dataset.i], bb = svg.getBoundingClientRect();
@@ -174,11 +174,12 @@ function render() {
     <div style="text-align:right"><span class="badge"><span class="dot" style="background:${D.positions.length ? 'var(--series-1)' : 'var(--good)'}"></span>${holding}</span>
     <div class="muted small" style="margin-top:6px">Updated ${esc(D.updated_ist)} IST · next candle closes ${esc(D.next_ist)} IST</div></div></header>`));
 
+  const p1 = x => (x >= 0 ? '+' : '') + x.toFixed(1) + '%';
   const k = (label, value, sub, style = '') => `<div class="card kpi"><div class="label">${label}</div><div class="value" style="${style}">${value}</div><div class="sub">${sub}</div></div>`;
   app.appendChild($(`<div class="grid kpis">
-    ${k('Portfolio value', usd(D.equity), 'started with ' + usd(D.start_capital))}
-    ${k('Total return', pct(ret, 2), 'incl. open positions', signCls(ret))}
-    ${k('Realised P&L', money(o.pnl), o.trades + ' closed trades', signCls(o.pnl))}
+    ${k('Total profit', pct(ret, 2), 'whole portfolio, incl. open trades', signCls(ret))}
+    ${k('Average per trade', o.trades ? p1(o.avg_pct) : '-', o.trades + ' closed trades', signCls(o.avg_pct))}
+    ${k('Average win / loss', o.trades ? `<span style="font-size:18px;white-space:nowrap"><span style="color:var(--good-text)">${p1(o.avg_win_pct)}</span> / <span style="color:var(--critical)">${p1(o.avg_loss_pct)}</span></span>` : '-', 'wins should be larger')}
     ${k('Win rate', o.trades ? Math.round(o.win_rate * 100) + '%' : '-', o.wins + ' wins · ' + o.losses + ' losses')}
     ${k('TP / SL hits', `<span style="color:var(--good-text)">${o.tp_hits}</span> / <span style="color:var(--critical)">${o.sl_hits}</span>`, o.other_exits + ' other exits (trend / time)')}
     ${k('Profit factor', o.trades ? (o.profit_factor == null ? '∞' : o.profit_factor.toFixed(2)) : '-', 'gross profit ÷ gross loss')}
@@ -230,7 +231,7 @@ function render() {
   // equity + per coin
   const two = $(`<div class="grid two">
     <section class="card"><h2>Paper-trading portfolio value</h2><div class="chart" id="eq"></div></section>
-    <section class="card"><h2>Realised P&L by coin</h2><div class="chart" id="pc"></div></section></div>`);
+    <section class="card"><h2>Profit by coin (sum of trade %)</h2><div class="chart" id="pc"></div></section></div>`);
   app.appendChild(two);
   const eqp = D.equity_curve.map(r => ({x: Date.parse(r.t.replace(' ', 'T') + ':00Z'), y: r.v}));
   if (eqp.length < 2) document.getElementById('eq').innerHTML = `<div class="empty">The curve starts once a few 4-hour checks have run (${eqp.length} so far).</div>`;
@@ -238,19 +239,19 @@ function render() {
     {label: 'Paper portfolio value', fmtX: v => new Date(v).toLocaleDateString('en-GB', {day: 'numeric', month: 'short'}),
      fmtTip: v => new Date(v).toLocaleString('en-GB', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata'}) + ' IST',
      fmtY: v => '$' + Math.round(v).toLocaleString(), fmtVal: usd});
-  const pcRows = Object.entries(D.per_coin).sort((a, b) => b[1].pnl - a[1].pnl).map(([c, s]) => ({name: c.replace('/USDT', ''), v: s.pnl,
-    sub: `${s.trades} trades · ${s.wins}W/${s.losses}L (${Math.round(s.win_rate * 100)}%)<br>TP hits ${s.tp_hits} · SL hits ${s.sl_hits}`}));
+  const pcRows = Object.entries(D.per_coin).sort((a, b) => b[1].sum_pct - a[1].sum_pct).map(([c, s]) => ({name: c.replace('/USDT', ''), v: s.sum_pct,
+    sub: `average ${p1(s.avg_pct)} per trade<br>${s.trades} trades · ${s.wins}W/${s.losses}L (${Math.round(s.win_rate * 100)}%)<br>TP hits ${s.tp_hits} · SL hits ${s.sl_hits}`}));
   barChart(document.getElementById('pc'), pcRows);
 
   // per-coin table
   const coins = Object.keys(D.per_coin);
   const pct0 = (x) => Math.round(x * 100) + '%';
-  const ctab = coins.length ? `<div class="scroll"><table><thead><tr><th>Coin</th><th class="num">Trades</th><th class="num">Wins</th><th class="num">Losses</th><th class="num">Win rate</th><th class="num">Realised P&L</th><th class="num">Best</th><th class="num">Worst</th><th class="num">TP hits</th><th class="num">SL hits</th><th class="num">Other exits</th></tr></thead><tbody>` +
-    Object.entries(D.per_coin).sort((a, b) => b[1].pnl - a[1].pnl).map(([c, s]) => `<tr><td><b>${esc(c)}</b></td><td class="num">${s.trades}</td><td class="num">${s.wins}</td><td class="num">${s.losses}</td><td class="num">${pct0(s.win_rate)}</td>
-      <td class="num" style="${signCls(s.pnl)}">${money(s.pnl)}</td><td class="num">${money(s.best)}</td><td class="num">${money(s.worst)}</td><td class="num">${s.tp_hits}</td><td class="num">${s.sl_hits}</td><td class="num">${s.other_exits}</td></tr>`).join('') +
-    `<tr><td><b>All coins</b></td><td class="num"><b>${o.trades}</b></td><td class="num"><b>${o.wins}</b></td><td class="num"><b>${o.losses}</b></td><td class="num"><b>${pct0(o.win_rate)}</b></td><td class="num" style="${signCls(o.pnl)}"><b>${money(o.pnl)}</b></td><td class="num">${money(o.best)}</td><td class="num">${money(o.worst)}</td><td class="num"><b>${o.tp_hits}</b></td><td class="num"><b>${o.sl_hits}</b></td><td class="num"><b>${o.other_exits}</b></td></tr></tbody></table></div>`
+  const ctab = coins.length ? `<div class="scroll"><table><thead><tr><th>Coin</th><th class="num">Trades</th><th class="num">Wins</th><th class="num">Losses</th><th class="num">Win rate</th><th class="num">Average per trade</th><th class="num">Sum of trades</th><th class="num">Best</th><th class="num">Worst</th><th class="num">TP hits</th><th class="num">SL hits</th><th class="num">Other exits</th></tr></thead><tbody>` +
+    Object.entries(D.per_coin).sort((a, b) => b[1].sum_pct - a[1].sum_pct).map(([c, s]) => `<tr><td><b>${esc(c)}</b></td><td class="num">${s.trades}</td><td class="num">${s.wins}</td><td class="num">${s.losses}</td><td class="num">${pct0(s.win_rate)}</td>
+      <td class="num" style="${signCls(s.avg_pct)}">${p1(s.avg_pct)}</td><td class="num" style="${signCls(s.sum_pct)}">${p1(s.sum_pct)}</td><td class="num">${p1(s.best_pct)}</td><td class="num">${p1(s.worst_pct)}</td><td class="num">${s.tp_hits}</td><td class="num">${s.sl_hits}</td><td class="num">${s.other_exits}</td></tr>`).join('') +
+    `<tr><td><b>All coins</b></td><td class="num"><b>${o.trades}</b></td><td class="num"><b>${o.wins}</b></td><td class="num"><b>${o.losses}</b></td><td class="num"><b>${pct0(o.win_rate)}</b></td><td class="num" style="${signCls(o.avg_pct)}"><b>${p1(o.avg_pct)}</b></td><td class="num" style="${signCls(o.sum_pct)}"><b>${p1(o.sum_pct)}</b></td><td class="num">${p1(o.best_pct)}</td><td class="num">${p1(o.worst_pct)}</td><td class="num"><b>${o.tp_hits}</b></td><td class="num"><b>${o.sl_hits}</b></td><td class="num"><b>${o.other_exits}</b></td></tr></tbody></table></div>`
     : '<div class="empty">No closed trades yet. Each coin gets a row after its first trade closes.</div>';
-  app.appendChild($(`<section class="card"><h2>Win rate and P&L by coin</h2>${ctab}</section>`));
+  app.appendChild($(`<section class="card"><h2>Win rate and profit by coin</h2>${ctab}</section>`));
 
   // all signals with filters
   const sec = $(`<section class="card"><h2>Every buy / sell recommendation and its result</h2>
@@ -266,7 +267,7 @@ function render() {
     sec.querySelector('#sigs').innerHTML = D.signals.length ? `<table><thead><tr><th>#</th><th>Coin</th><th>Bought (UTC)</th><th class="num">Entry</th><th class="num">Stop-loss</th><th class="num">Take-profit</th><th>Sold (UTC)</th><th class="num">Exit</th><th>Result</th><th class="num">P&L</th><th class="num">Held</th></tr></thead><tbody>` +
       rows.map(s => `<tr><td>${esc(s.id)}</td><td><b>${esc(s.coin)}</b></td><td>${esc(s.opened_utc)}</td><td class="num">${px(s.entry)}</td><td class="num">${px(s.stop_loss)}</td>
         <td class="num">${s.take_profit ? px(s.take_profit) : '<span class="muted">none</span>'}</td><td>${esc(s.closed_utc)}</td><td class="num">${s.exit ? px(s.exit) : ''}</td>
-        <td>${resultBadge(s.result)}</td><td class="num" style="${signCls(+s.pnl_usd)}">${s.pnl_usd ? money(+s.pnl_usd) + ' (' + (+s.pnl_pct >= 0 ? '+' : '') + (+s.pnl_pct).toFixed(1) + '%)' : ''}</td>
+        <td>${resultBadge(s.result)}</td><td class="num" style="${signCls(+s.pnl_usd)}">${s.pnl_usd ? '<b>' + (+s.pnl_pct >= 0 ? '+' : '') + (+s.pnl_pct).toFixed(1) + '%</b> (' + money(+s.pnl_usd) + ')' : ''}</td>
         <td class="num">${s.hours_held ? s.hours_held + 'h' : ''}</td></tr>`).join('') + '</tbody></table>'
       : '<div class="empty">No signals yet. The first BUY appears here, and on Telegram, as soon as the strategy fires.</div>';
   };

@@ -56,16 +56,21 @@ assert bad == 0, f"{bad}/40 strategies changed"
 """,
 
 "no free money: random strategies lose about the fees on a fair-coin market": PRELUDE + """
-r = np.random.default_rng(5); fr = {}
-for s in cfg['symbols']:
-    c = 100 * np.exp(np.cumsum(r.normal(-0.015 ** 2 / 2, 0.015, 6000))); o = np.r_[c[0], c[:-1]]
-    fr[s] = pd.DataFrame({'ts': np.arange(6000) * 14400000, 'open': o, 'high': np.maximum(o, c) * 1.005,
-                          'low': np.minimum(o, c) * 0.995, 'close': c, 'volume': 1.0})
-d0 = Dataset(fr, '4h'); rng = random.Random(2)
-ms = [backtest(random_genome(rng), d0, 400, 6000) for _ in range(80)]
-rets = [m['total_return'] for m in ms if m['trades'] >= 10]
-assert len(rets) >= 15, f"only {len(rets)} strategies traded"
-assert np.median(rets) < 0, f"median {np.median(rets):.3f} of {len(rets)} trading strategies should be negative"
+rets = []; rng = random.Random(2)
+for seed in range(6):                     # several independent markets, so one lucky price path cannot decide it
+    r = np.random.default_rng(seed); fr = {}
+    for s in cfg['symbols']:              # candles built from 48 small steps, so stops fill as in a real, continuous market
+        sd = 0.015 / 48 ** 0.5
+        w = 100 * np.exp(np.r_[0, np.cumsum(r.normal(-sd * sd / 2, sd, 6000 * 48))])
+        o = w[:-1:48]; c = w[48::48]; x = w[1:].reshape(6000, 48)
+        fr[s] = pd.DataFrame({'ts': np.arange(6000) * 14400000, 'open': o, 'high': np.maximum(o, x.max(1)),
+                              'low': np.minimum(o, x.min(1)), 'close': c, 'volume': 1.0})
+    d0 = Dataset(fr, '4h')
+    for _ in range(25):
+        rets += [t[6] for t in backtest(random_genome(rng), d0, 400, 6000, record=True)['trade_list']]
+m = np.mean(rets); se = np.std(rets) / len(rets) ** 0.5
+assert len(rets) > 5000 and m < -0.001, f"average trade {m:.3%} over {len(rets)} trades should lose about the 0.3% costs"
+print(f"paper market: average trade {m:+.2%} over {len(rets)} trades")
 """,
 
 "fees and slippage are charged on every buy and sell": PRELUDE + """
@@ -142,6 +147,7 @@ ledger.open_signal('BBB/USDT', 10, 9, None, 100, 's'); ledger.close_signal('BBB/
 o, per = ledger.stats()
 assert o['trades'] == 3 and o['wins'] == 2 and abs(o['win_rate'] - 2/3) < 1e-9 and abs(o['pnl'] - 20) < 1e-9
 assert o['tp_hits'] == 1 and o['sl_hits'] == 1 and o['other_exits'] == 1
+assert abs(o['avg_pct'] - 20/3) < 0.01 and abs(o['sum_pct'] - 20) < 1e-9 and o['avg_win_pct'] == 15 and o['avg_loss_pct'] == -10
 assert per['AAA/USDT']['win_rate'] == 0.5 and per['BBB/USDT']['pnl'] == 20
 """,
 
@@ -231,6 +237,22 @@ for k, d in ((3, 10), (1, 40), (0, 20)): explain.log_check(b - k * step, step, b
 ast = {}
 assert agent.weekly_summary(ds, cfg, ast) and not agent.weekly_summary(ds, cfg, ast) and len(sent) == 1
 assert '3 of 4 candles, typical delay 20 min' in sent[0], sent[0]
+""",
+
+"no coin limit: an old 2-coin strategy is upgraded and can hold every coin": PRELUDE + """
+import learner, paper
+ds = synthetic_dataset(cfg)
+g = dict(random_genome(random.Random(3))); g.update(mode='trend', ema_fast=5, ema_slow=20, mom_thresh=-0.05, rsi_max=101, max_positions=2, regime_filter=False,
+    vol_filter=False, htf_filter=False, breadth_filter=False, fng_filter=False, max_atr_pct=1.0, use_tp=False, trail=False, sl_atr=6.0, max_hold=180)
+learner.save_json(learner.CHAMPION, {'genome': g, 'rules': 'up to 2 coins', 'promoted_at': 'T', 'holdout': {}})
+assert learner.upgrade_champion(ds, cfg) and not learner.upgrade_champion(ds, cfg)
+c = learner.load_json(learner.CHAMPION, None)
+assert c['genome']['max_positions'] == 10 and 'no limit' in c['rules'] and c['holdout']['trades'] > 0
+most = 0
+for k in range(ds.n - 200, ds.n):
+    paper.step(truncated(ds, k + 1), cfg); st = paper.load_state(cfg); most = max(most, len(st['positions']))
+    assert st['cash'] > -1e-6
+assert most >= 6, f'never held more than {most}'
 """,
 
 "dashboard builds without errors": PRELUDE + """

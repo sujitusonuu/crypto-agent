@@ -103,6 +103,21 @@ def holdout_eval(g, ds, hold, cfg):
     return m
 
 
+def upgrade_champion(ds, cfg):
+    """Bring a saved strategy up to the current rules (e.g. no coin limit) and re-test it, so its figures stay true."""
+    champ = load_json(CHAMPION, None)
+    if not champ or champ["genome"] == normalize(champ["genome"]):
+        return False
+    champ["genome"] = normalize(champ["genome"])
+    champ["rules"] = describe(champ["genome"])
+    m = holdout_eval(champ["genome"], ds, splits(ds, cfg["learning"])[1], cfg)
+    champ["holdout"] = {k: m[k] for k in ("total_return", "sharpe", "max_drawdown", "trades", "win_rate", "profit_factor", "score")}
+    champ.pop("holdout_latest", None)
+    save_json(CHAMPION, champ)
+    journal({"event": "note", "detail": "saved strategy updated to the current rules: " + champ["rules"]})
+    return True
+
+
 def learn(ds, cfg, reason="scheduled", verbose=True):
     L = cfg["learning"]
     rng = random.Random(L.get("seed"))

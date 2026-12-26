@@ -76,7 +76,7 @@ def step(ds, cfg, live_prices=None):
         icon = {"target": "✅", "stop": "🛑"}.get(reason, "🔴")
         notify.send(f"{icon} <b>SELL {s}</b> - {row['result']}\n"
                     f"Entry {ledger._fmt_px(p['entry'])} → Exit {ledger._fmt_px(px)}\n"
-                    f"P&amp;L: <b>{pnl:+,.2f} USD ({pnl / p['cost']:+.2%})</b>, held {p['held'] * hours_per_bar:.0f}h\n\n"
+                    f"Profit: <b>{pnl / p['cost']:+.2%}</b>, held {p['held'] * hours_per_bar:.0f}h\n\n"
                     f"{coin_rec}\n{all_rec}\n\n<i>Paper trading - not financial advice.</i>")
 
     # 1) stops / targets touched during every candle since the last run (catches up if runs were skipped)
@@ -110,6 +110,7 @@ def step(ds, cfg, live_prices=None):
         events.append(f"caught up on {len(bars) - 1} missed candle(s)")
 
     # 2) trail, age, signal exits
+    just_sold = set()       # not bought back in the same step (same as the backtest)
     for s in list(st["positions"]):
         p = st["positions"][s]
         c = float(ds.c[s][t])
@@ -118,12 +119,13 @@ def step(ds, cfg, live_prices=None):
         p["held"] += 1
         if p["held"] >= g["max_hold"] or sig.exit_signal(s, t):
             close(s, px_now(s) * (1 - slip), "max_hold" if p["held"] >= g["max_hold"] else "signal")
+            just_sold.add(s)
 
     # 3) entries
     equity = st["cash"] + sum(p["qty"] * px_now(s) for s, p in st["positions"].items())
     slots = g["max_positions"] - len(st["positions"])
     if slots > 0 and sig.regime_ok(t):
-        cands = sorted(((sig.entry_score(s, t), s) for s in ds.symbols if s not in st["positions"]),
+        cands = sorted(((sig.entry_score(s, t), s) for s in ds.symbols if s not in st["positions"] and s not in just_sold),
                        key=lambda x: (x[0] is not None, x[0] or 0), reverse=True)
         bought = 0
         for sc, s in cands:
@@ -158,7 +160,7 @@ def step(ds, cfg, live_prices=None):
                         f"Entry: <b>{ledger._fmt_px(px)}</b>\n"
                         f"Stop-loss: <b>{ledger._fmt_px(sl)}</b> ({sl / px - 1:+.1%})"
                         f"{' - trailing' if g['trail'] else ''}\n{tp_line}\n"
-                        f"Paper size: ${alloc:,.0f} ({alloc / equity:.0%} of portfolio)\n{mood}"
+                        f"Paper size: {alloc / equity:.0%} of portfolio\n{mood}"
                         f"{'Recent news:' + chr(10) + news_lines if news_lines else ''}\n"
                         f"Strategy: {ledger.esc(champ['rules'])}\n\n<i>Paper trading - not financial advice.</i>")
 

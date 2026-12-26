@@ -21,7 +21,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 
 from data import load_dataset, make_exchange, tf_to_ms, update_all  # noqa: E402
-from learner import CHAMPION, JOURNAL, MODEL_DIR, learn, load_json, save_json  # noqa: E402
+from learner import CHAMPION, JOURNAL, MODEL_DIR, learn, load_json, save_json, upgrade_champion  # noqa: E402
 from strategy import backtest, describe  # noqa: E402
 import notify  # noqa: E402
 from html import escape as notify_esc  # noqa: E402
@@ -91,9 +91,9 @@ def weekly_summary(ds, cfg, ast):
     now_ms = int(time.time() * 1000)
     pu = explain.punctuality(now_ms, tf_to_ms(cfg["timeframe"]))
     health = f"\nChecks this week: {pu['checked']} of {pu['total']} candles, typical delay {pu['delay_min']} min" if pu and pu["checked"] else ""
-    ok = notify.send(f"📊 <b>Weekly summary</b>\nPaper portfolio: <b>${eq:,.2f}</b> ({eq / cfg['starting_capital'] - 1:+.2%} since start)\n"
+    ok = notify.send(f"📊 <b>Weekly summary</b>\nTotal profit: <b>{eq / cfg['starting_capital'] - 1:+.2%}</b> since start\n"
                      f"Holding: {', '.join(st['positions']) or 'cash'}\n"
-                     f"Closed trades: {o['trades']} ({o['wins']}W/{o['losses']}L), P&amp;L {o['pnl']:+,.2f} USD\n\n"
+                     f"Win rate: <b>{o['win_rate']:.0%}</b> ({o['wins']}W/{o['losses']}L), average per trade {o['avg_pct']:+.2f}%\n\n"
                      f"{notify_esc(explain.headline(explain.explain(champ['genome'], ds)))}{health}\n\n"
                      f"{cfg.get('dashboard_url', '')}\n<i>Paper trading - not financial advice.</i>")
     if ok:
@@ -117,6 +117,8 @@ def agent_cycle(cfg, ex=None, offline_ds=None):
         check_fresh(ds, cfg, load_state(cfg)["positions"])
     else:
         ds = offline_ds
+
+    upgrade_champion(ds, cfg)
 
     # decide whether to learn
     reason = None

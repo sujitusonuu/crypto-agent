@@ -1,7 +1,7 @@
 {
   "date": "27 Dec 2026",
   "period": "Dec 2023 - Dec 2026",
-  "method": "Replayed the whole learning process: learn on the past, trade the next quarter unseen, repeat for 12 quarters with 4 random seeds.",
-  "agent_return": 0.18, "agent_low": -0.09, "agent_high": 0.42, "agent_drawdown": 0.27,
+  "method": "Replayed the whole learning process: learn on the past, trade the next quarter unseen, repeat for 12 quarters with 4 random seeds. No limit on coins held.",
+  "agent_return": 0.14, "agent_low": -0.03, "agent_high": 0.39, "agent_drawdown": 0.15,
   "btc_return": 0.18, "btc_drawdown": 0.66
 }

@@ -83,10 +83,15 @@ def stats():
     def agg(rows):
         n = len(rows)
         pnl = [float(r["pnl_usd"]) for r in rows]
+        pc = [float(r["pnl_pct"]) for r in rows]
         wins = sum(p > 0 for p in pnl)
         gains = sum(p for p in pnl if p > 0)
         losses = -sum(p for p in pnl if p <= 0)
         return {"trades": n, "wins": wins, "losses": n - wins, "win_rate": wins / n if n else 0.0,
+                "avg_pct": sum(pc) / n if n else 0.0, "sum_pct": sum(pc),
+                "avg_win_pct": sum(p for p in pc if p > 0) / wins if wins else 0.0,
+                "avg_loss_pct": sum(p for p in pc if p <= 0) / (n - wins) if n > wins else 0.0,
+                "best_pct": max(pc) if pc else 0.0, "worst_pct": min(pc) if pc else 0.0,
                 "pnl": sum(pnl), "tp_hits": sum(r["result"] == "TP HIT" for r in rows),
                 "sl_hits": sum(r["result"] == "SL HIT" for r in rows),
                 "other_exits": sum(r["result"] not in ("TP HIT", "SL HIT") for r in rows),
@@ -102,9 +107,9 @@ def stats():
 def coin_line(coin):
     o, per = stats()
     c = per.get(coin)
-    cl = (f"{coin}: {c['wins']}W/{c['losses']}L ({c['win_rate']:.0%}), P&amp;L {c['pnl']:+,.2f} USD"
+    cl = (f"{coin}: {c['wins']}W/{c['losses']}L ({c['win_rate']:.0%}), average {c['avg_pct']:+.2f}% per trade"
           if c else f"{coin}: first closed trade")
-    ol = f"All coins: {o['wins']}W/{o['losses']}L ({o['win_rate']:.0%}), P&amp;L {o['pnl']:+,.2f} USD"
+    ol = f"All coins: {o['wins']}W/{o['losses']}L ({o['win_rate']:.0%}), average {o['avg_pct']:+.2f}% per trade"
     return cl, ol
 
 
@@ -116,17 +121,17 @@ def write_performance(cash, equity, start_capital, open_positions, champ_rules, 
     L = ["# Crypto agent - performance", "",
          f"_Updated {now_utc()} UTC (last candle {last_bar} UTC). Paper trading with virtual money - not financial advice._", "",
          "## Overall", "",
-         "| Portfolio value | Total return | Closed trades | Wins | Losses | Win rate | Realised P&L | Profit factor | TP hits | SL hits | Other exits |",
-         "|---|---|---|---|---|---|---|---|---|---|---|",
+         "| Portfolio value | Total return | Closed trades | Wins | Losses | Win rate | Average per trade | Average win | Average loss | Realised P&L | Profit factor | TP hits | SL hits | Other exits |",
+         "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
          f"| ${equity:,.2f} | {equity / start_capital - 1:+.2%} | {o['trades']} | {o['wins']} | {o['losses']} | "
-         f"{o['win_rate']:.0%} | {money(o['pnl'])} | {pf(o['profit_factor'])} | {o['tp_hits']} | {o['sl_hits']} | {o['other_exits']} |",
+         f"{o['win_rate']:.0%} | {o['avg_pct']:+.2f}% | {o['avg_win_pct']:+.2f}% | {o['avg_loss_pct']:+.2f}% | {money(o['pnl'])} | {pf(o['profit_factor'])} | {o['tp_hits']} | {o['sl_hits']} | {o['other_exits']} |",
          "", "## By coin", ""]
     if per:
-        L += ["| Coin | Trades | Wins | Losses | Win rate | Realised P&L | Best | Worst | TP hits | SL hits |",
-              "|---|---|---|---|---|---|---|---|---|---|"]
-        for c, s in sorted(per.items(), key=lambda kv: kv[1]["pnl"], reverse=True):
-            L.append(f"| {c} | {s['trades']} | {s['wins']} | {s['losses']} | {s['win_rate']:.0%} | {money(s['pnl'])} | "
-                     f"{money(s['best'])} | {money(s['worst'])} | {s['tp_hits']} | {s['sl_hits']} |")
+        L += ["| Coin | Trades | Wins | Losses | Win rate | Average per trade | Sum of trades | Best | Worst | TP hits | SL hits |",
+              "|---|---|---|---|---|---|---|---|---|---|---|"]
+        for c, s in sorted(per.items(), key=lambda kv: kv[1]["sum_pct"], reverse=True):
+            L.append(f"| {c} | {s['trades']} | {s['wins']} | {s['losses']} | {s['win_rate']:.0%} | {s['avg_pct']:+.2f}% | "
+                     f"{s['sum_pct']:+.1f}% | {s['best_pct']:+.1f}% | {s['worst_pct']:+.1f}% | {s['tp_hits']} | {s['sl_hits']} |")
     else:
         L.append("No closed trades yet.")
     L += ["", "## Open positions", ""]

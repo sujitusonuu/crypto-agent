@@ -33,7 +33,7 @@ GENE_SPACE = {
     "use_tp":        [True, False],
     "trail":         [True, False],      # trailing stop
     "max_hold":      (6, 180, int),      # bars
-    "max_positions": (1, 6, int),
+    "max_positions": (10, 10, int),    # no limit: every coin may be held at once, each with an equal share
     # --- extra information the agent can choose to use (v2) ---
     "vol_filter":     [True, False],     # only buy when volume is above its recent average
     "vol_len":        (10, 60, int),
@@ -55,10 +55,14 @@ DEFAULTS = {"vol_filter": False, "vol_len": 20, "vol_mult": 1.0, "htf_filter": F
             "fng_filter": False, "fng_min": 0, "fng_max": 100}
 
 
+MAX_COINS = GENE_SPACE["max_positions"][1]
+
+
 def normalize(g):
     """Fill genes missing from strategies saved by an older version (keeps their behaviour)."""
     out = dict(DEFAULTS)
     out.update(g)
+    out["max_positions"] = MAX_COINS
     return out
 
 
@@ -134,7 +138,7 @@ def describe(g):
     parts.append(f"stop {g['sl_atr']:.1f} ATR{' trailing' if g['trail'] else ''}")
     if g["use_tp"]:
         parts.append(f"target {g['tp_atr']:.1f} ATR")
-    parts.append(f"max hold {g['max_hold']} bars, up to {g['max_positions']} coins")
+    parts.append(f"max hold {g['max_hold']} bars; no limit on coins held ({1 / g['max_positions']:.0%} of the portfolio each)")
     return "; ".join(parts)
 
 
