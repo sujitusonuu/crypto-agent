@@ -1,6 +1,16 @@
 {
- "updated": 1798263619,
+ "updated": 1798296698,
  "items": [
+  {
+   "time": "2026-12-26 12:00",
+   "ts": 1798286400,
+   "title": "EU\u2019s MiCA crypto register shows cracks 2 years after rollout",
+   "link": "https://cointelegraph.com/magazine/eu-mica-register-cracks-two-years-rollout?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2026-12-25 21:50",
    "ts": 1798235446,
@@ -182,50 +192,6 @@
    "link": "https://decrypt.co/385282/top-10-wtf-moments-crypto-tech-2026",
    "source": "decrypt.co",
    "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-24 14:01",
-   "ts": 1798120863,
-   "title": "The Year in Solana 2026: Faster Than Ever, Despite a Brutal Market",
-   "link": "https://decrypt.co/385516/year-in-solana-2026-faster-than-ever-brutal-market",
-   "source": "decrypt.co",
-   "coins": [
-    "SOL/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-24 12:24",
-   "ts": 1798115056,
-   "title": "Russia\u2019s largest bank Sberbank rolls out crypto trading",
-   "link": "https://cointelegraph.com/news/russia-sberbank-bitcoin-trading-live?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-24 10:56",
-   "ts": 1798109782,
-   "title": "US Treasury finalizes rules for state oversight of stablecoins",
-   "link": "https://cointelegraph.com/news/treasurys-genius-act-rule-stablecoin-issuers-10b-state-oversight?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-24 09:08",
-   "ts": 1798103288,
-   "title": "Bitcoin, Asian stocks find Christmas cheer in US-China trade truce",
-   "link": "https://cointelegraph.com/markets/bitcoin-asian-stocks-christmas-cheer-us-china-trade-truce?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
    "risk": [],
    "good": []
   }
