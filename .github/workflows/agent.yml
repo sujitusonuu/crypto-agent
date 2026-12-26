@@ -1,9 +1,10 @@
 name: crypto-agent
 
-# Runs 5 minutes after every 4h Binance candle closes (00,04,08,12,16,20 UTC = 05:35, 09:35 ... IST)
+# GitHub starts scheduled jobs late and drops many of them, so the job is offered twice an hour.
+# The first step checks whether a new 4h candle has closed; if not, the run ends within seconds.
 on:
   schedule:
-    - cron: "5 0,4,8,12,16,20 * * *"
+    - cron: "7,37 * * * *"
   workflow_dispatch: {}          # "Run workflow" button for a manual run
 
 permissions:
@@ -17,25 +18,40 @@ jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      due: ${{ steps.due.outputs.due }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - name: Is there a new candle to check?
+        id: due
+        run: python3 due.py
+      - uses: actions/setup-python@v6
+        if: steps.due.outputs.due == 'true'
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt
+      - name: Install packages
+        if: steps.due.outputs.due == 'true'
+        run: pip install -r requirements.txt
       - name: Quality checks (the agent does not trade if any check fails)
+        if: steps.due.outputs.due == 'true'
         run: python tests.py
       - name: Agent cycle (update data, re-learn if due, paper trade)
+        id: cycle
+        if: steps.due.outputs.due == 'true'
         run: python agent.py paper --once
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       - name: Report
+        if: steps.due.outputs.due == 'true'
         run: python agent.py report && python agent.py status | tee status.txt
       - name: Dashboard
+        if: steps.due.outputs.due == 'true'
         run: python agent.py dashboard
       - name: Save agent memory
+        # also when a report step fails, so a trade is never forgotten and announced twice
+        if: ${{ !cancelled() && steps.cycle.outcome == 'success' }}
         run: |
           git config user.name  "crypto-agent-bot"
           git config user.email "crypto-agent-bot@users.noreply.github.com"
@@ -44,12 +60,14 @@ jobs:
           git pull --rebase --autostash || true
           git push
       - name: Package dashboard
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
+        if: steps.due.outputs.due == 'true'
         with:
           path: site
 
   deploy:
     needs: run
+    if: needs.run.outputs.due == 'true'
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -60,4 +78,4 @@ jobs:
     steps:
       - name: Publish dashboard to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
