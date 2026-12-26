@@ -34,7 +34,7 @@ class BinancePublic:
         import urllib.parse
         import urllib.request
         q = ("?" + urllib.parse.urlencode(params)) if params else ""
-        hosts = [self.host] if self.host else self.HOSTS
+        hosts = sorted(self.HOSTS, key=lambda h: h != self.host)   # last good host first, then the backup
         last = None
         for h in hosts:
             for attempt in range(3):

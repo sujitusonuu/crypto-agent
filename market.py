@@ -5,7 +5,7 @@
    history it is backtested like any other signal. To avoid look-ahead, a candle only sees the PREVIOUS
    day's value.
 
-2) News headlines (Cointelegraph, CoinDesk, Decrypt RSS). There is no free headline history, so news is
+2) News headlines (Cointelegraph, Decrypt, CryptoSlate, The Block RSS). There is no free headline history, so news is
    not backtested. It is used only as a cautious safety rule: no new BUY of a coin that has a fresh
    risk headline (hack, exploit, delisting, lawsuit, ...). Saved to logs/news.json for alerts/dashboard.
 """
@@ -25,7 +25,8 @@ FNG_FILE = os.path.join(ROOT, "data", "fear_greed.csv")
 NEWS_FILE = os.path.join(ROOT, "logs", "news.json")
 UA = {"User-Agent": "Mozilla/5.0 (crypto-agent; +https://github.com)"}
 
-FEEDS = ["https://cointelegraph.com/rss", "https://www.coindesk.com/arc/outboundfeeds/rss/", "https://decrypt.co/feed"]
+FEEDS = ["https://cointelegraph.com/rss", "https://decrypt.co/feed",
+         "https://cryptoslate.com/feed/", "https://www.theblock.co/rss.xml"]
 COIN_WORDS = {
     "BTC/USDT": ["bitcoin", "btc"], "ETH/USDT": ["ethereum", "ether", "eth"], "BNB/USDT": ["bnb"],
     "SOL/USDT": ["solana"], "XRP/USDT": ["xrp", "ripple"], "DOGE/USDT": ["dogecoin", "doge"],
@@ -144,7 +145,7 @@ def update_news(max_age_h=48):
             uniq.append(it)
     os.makedirs(os.path.dirname(NEWS_FILE), exist_ok=True)
     with open(NEWS_FILE, "w") as f:
-        json.dump({"updated": int(time.time()), "items": uniq[:80]}, f, indent=1)
+        json.dump({"updated": int(time.time()), "items": uniq[:120]}, f, indent=1)
     return uniq
 
 

@@ -172,7 +172,7 @@ function render() {
     <div><h1>Crypto Agent Dashboard</h1>
     <div class="muted small">Self-learning paper-trading agent · Binance top-10 coins · ${esc(D.timeframe)} candles · virtual money only</div></div>
     <div style="text-align:right"><span class="badge"><span class="dot" style="background:${D.positions.length ? 'var(--series-1)' : 'var(--good)'}"></span>${holding}</span>
-    <div class="muted small" style="margin-top:6px">Updated ${esc(D.updated_ist)} IST · next check ${esc(D.next_ist)} IST</div></div></header>`));
+    <div class="muted small" style="margin-top:6px">Updated ${esc(D.updated_ist)} IST · next candle closes ${esc(D.next_ist)} IST</div></div></header>`));
 
   const k = (label, value, sub, style = '') => `<div class="card kpi"><div class="label">${label}</div><div class="value" style="${style}">${value}</div><div class="sub">${sub}</div></div>`;
   app.appendChild($(`<div class="grid kpis">
@@ -183,6 +183,20 @@ function render() {
     ${k('TP / SL hits', `<span style="color:var(--good-text)">${o.tp_hits}</span> / <span style="color:var(--critical)">${o.sl_hits}</span>`, o.other_exits + ' other exits (trend / time)')}
     ${k('Profit factor', o.trades ? (o.profit_factor == null ? '∞' : o.profit_factor.toFixed(2)) : '-', 'gross profit ÷ gross loss')}
   </div>`));
+
+  // why is it (not) buying
+  if (D.why) {
+    const tick = k => k.ok ? '<span style="color:var(--good-text);font-weight:600">✔</span>' : '<span style="color:var(--critical);font-weight:600">✖</span>';
+    const h = D.health, names = D.why.coins.length ? D.why.coins.reduce((a, c) => c.checks.length > a.length ? c.checks : a, []).map(k => k.name) : [];
+    const rows = D.why.coins.slice().sort((a, b) => b.checks.filter(k => k.ok).length / b.checks.length - a.checks.filter(k => k.ok).length / a.checks.length);
+    app.appendChild($(`<section class="card"><h2>Why it is ${D.positions.length ? 'holding' : 'waiting'}: the buy checklist</h2>
+      <p class="rules">${esc(D.why_text)}</p>
+      <div style="margin:0 0 10px">${D.why.market.map(k => `<div>${tick(k)} <b>${esc(k.name)}</b> <span class="muted">${esc(k.detail)}</span></div>`).join('')}</div>
+      <div class="scroll"><table><thead><tr><th>Coin</th>${names.map(n => `<th>${esc(n)}</th>`).join('')}<th class="num">Rules met</th></tr></thead><tbody>
+      ${rows.map(c => `<tr><td><b>${esc(c.coin.replace('/USDT', ''))}</b></td>${names.map(n => { const k = c.checks.find(x => x.name === n); return k ? `<td>${tick(k)} <span class="muted small">${esc(k.detail)}</span></td>` : '<td>-</td>'; }).join('')}<td class="num">${c.checks.filter(k => k.ok).length} / ${c.checks.length}</td></tr>`).join('')}
+      </tbody></table></div>
+      <div class="muted small" style="margin-top:8px">A coin is bought only when every market rule and all of its own rules are met.${h && h.checked ? ` Punctuality, last 7 days: ${h.checked} of ${h.total} candles checked, typical delay ${h.delay_min} min.` : ''}</div></section>`));
+  }
 
   // market mood & news
   const fl = D.fng && D.fng.length ? D.fng[D.fng.length - 1] : null;
@@ -273,6 +287,7 @@ function render() {
     const b = D.backtest, m = b.metrics;
     const s2 = $(`<section class="card"><h2>Current strategy on past data vs holding BTC</h2>
       <div class="muted small" style="margin-bottom:8px">$10,000 start, after fees, log scale. Most of this period was used for learning, so it looks better than live trading will - the shaded part is the latest unseen-data test.</div>
+      ${D.reality ? `<p class="rules"><b>What to realistically expect:</b> when the whole learning process was replayed on ${esc(D.reality.period)}, always trading data it had never seen, it typically made ${pct(D.reality.agent_return, 0)} in total (range ${pct(D.reality.agent_low, 0)} to ${pct(D.reality.agent_high, 0)}), with a ${Math.round(D.reality.agent_drawdown * 100)}% worst drop. Holding BTC made ${pct(D.reality.btc_return, 0)} with a ${Math.round(D.reality.btc_drawdown * 100)}% worst drop. The chart below looks far better because the strategy was chosen using most of that data.</p>` : ''}
       <div class="chart" id="bt"></div><div class="legend"><span><i style="background:var(--series-1)"></i>Agent strategy</span><span><i style="background:var(--series-2)"></i>Buy &amp; hold BTC</span></div>
       <div class="muted small" style="margin-top:8px">Whole period: return ${pct(m.total_return, 0)}, win rate ${Math.round(m.win_rate * 100)}%, max drawdown ${Math.round(m.max_drawdown * 100)}%, ${m.trades} trades</div></section>`);
     app.appendChild(s2);

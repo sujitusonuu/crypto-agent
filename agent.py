@@ -61,9 +61,50 @@ def live_prices(ex, symbols):
         return {}
 
 
+def check_fresh(ds, cfg, held=(), now_ms=None):
+    """Stop the run (it is retried within the hour) rather than trade on missing prices."""
+    from due import last_closed_open
+    step_ms = tf_to_ms(cfg["timeframe"])
+    want = last_closed_open(now_ms or int(time.time() * 1000), step_ms)
+    if int(ds.ts[-1]) < want:
+        raise RuntimeError(f"price data is out of date (latest candle {ds.date(ds.n - 1)} UTC)")
+    for s in {ds.regime_symbol, *held}:
+        if s in ds.c and ds.c[s][-1] != ds.c[s][-1] and any(x == x for x in ds.c[s][-4:-1]):
+            raise RuntimeError(f"latest price for {s} is missing")
+        if s not in ds.c:
+            raise RuntimeError(f"no price data for {s}")
+
+
+def weekly_summary(ds, cfg, ast):
+    """One Telegram message a week, so silence never leaves you guessing whether the agent is alive."""
+    import explain
+    import ledger
+    from paper import load_state
+    week = datetime.now(timezone.utc).strftime("%G-W%V")
+    champ = load_json(CHAMPION, None)
+    if not notify.enabled() or not champ or ast.get("last_weekly") == week:
+        return False
+    st = load_state(cfg)
+    px = {s: float(ds.c[s][-1]) for s in ds.symbols}
+    eq = st["cash"] + sum(p["qty"] * px.get(s, p["entry"]) for s, p in st["positions"].items())
+    o, _ = ledger.stats()
+    now_ms = int(time.time() * 1000)
+    pu = explain.punctuality(now_ms, tf_to_ms(cfg["timeframe"]))
+    health = f"\nChecks this week: {pu['checked']} of {pu['total']} candles, typical delay {pu['delay_min']} min" if pu and pu["checked"] else ""
+    ok = notify.send(f"📊 <b>Weekly summary</b>\nPaper portfolio: <b>${eq:,.2f}</b> ({eq / cfg['starting_capital'] - 1:+.2%} since start)\n"
+                     f"Holding: {', '.join(st['positions']) or 'cash'}\n"
+                     f"Closed trades: {o['trades']} ({o['wins']}W/{o['losses']}L), P&amp;L {o['pnl']:+,.2f} USD\n\n"
+                     f"{notify_esc(explain.headline(explain.explain(champ['genome'], ds)))}{health}\n\n"
+                     f"{cfg.get('dashboard_url', '')}\n<i>Paper trading - not financial advice.</i>")
+    if ok:
+        ast["last_weekly"] = week
+        save_json(AGENT_STATE, ast)
+    return ok
+
+
 def agent_cycle(cfg, ex=None, offline_ds=None):
     """One autonomous cycle: perceive -> (re)learn if due -> act -> self-review."""
-    from paper import live_review, step
+    from paper import live_review, load_state, step
     ast = load_json(AGENT_STATE, {"last_learn": 0})
     if offline_ds is None:
         print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M')}] updating market data")
@@ -73,6 +114,7 @@ def agent_cycle(cfg, ex=None, offline_ds=None):
         flagged = [n for n in news if n["risk"] and n["coins"]]
         print(f"  news: {len(news)} recent headlines, {len(flagged)} flagged as risk for a coin")
         ds = load_dataset(cfg)
+        check_fresh(ds, cfg, load_state(cfg)["positions"])
     else:
         ds = offline_ds
 
@@ -106,11 +148,16 @@ def agent_cycle(cfg, ex=None, offline_ds=None):
     prices = live_prices(ex, ds.symbols) if ex else {}
     res = step(ds, cfg, prices)
     if res["status"] == "ok":
+        if offline_ds is None:
+            import explain
+            explain.log_check(int(ds.ts[-1]), tf_to_ms(cfg["timeframe"]), int(time.time() * 1000))
         print(f"  bar {res['bar']}  equity {res['equity']:.2f}  holding {', '.join(res['positions']) or 'cash'}")
         for e in res["events"]:
             print("   ", e)
     else:
         print("  ", res["msg"])
+    if offline_ds is None:
+        weekly_summary(ds, cfg, ast)
     return res
 
 
@@ -122,6 +169,8 @@ def cmd_paper(cfg, once=False):
             agent_cycle(cfg, ex)
         except Exception as e:  # never die on a network hiccup
             print("  cycle error:", e)
+            if once:            # in the cloud a crash must fail the run, so GitHub reports it and the next run retries
+                raise
         if once:
             return
         now = int(time.time() * 1000)

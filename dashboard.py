@@ -7,6 +7,7 @@ from datetime import datetime, timedelta, timezone
 
 import numpy as np
 
+import explain
 import ledger
 import market
 from data import load_dataset, tf_to_ms
@@ -73,8 +74,12 @@ def collect(cfg, ds=None):
 
     now = datetime.now(timezone.utc)
     step_ms = tf_to_ms(cfg["timeframe"])
-    nxt = datetime.fromtimestamp(((int(now.timestamp() * 1000) // step_ms) + 1) * step_ms / 1000, tz=timezone.utc) + timedelta(minutes=5)
+    nxt = datetime.fromtimestamp(((int(now.timestamp() * 1000) // step_ms) + 1) * step_ms / 1000, tz=timezone.utc)
+    why = explain.explain(champ["genome"], ds) if champ else None
     return {
+        "why": why, "why_text": explain.headline(why) if why else "",
+        "health": explain.punctuality(int(now.timestamp() * 1000), step_ms),
+        "reality": load_json(os.path.join(ROOT, "reality_check.json"), None),
         "updated_utc": now.strftime("%Y-%m-%d %H:%M"), "updated_ist": now.astimezone(IST).strftime("%d %b %Y, %H:%M"),
         "next_ist": nxt.astimezone(IST).strftime("%d %b, %H:%M"), "last_candle": ds.date(t),
         "start_capital": cfg["starting_capital"], "cash": st["cash"], "equity": equity,

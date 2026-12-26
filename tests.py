@@ -12,7 +12,7 @@ import tempfile
 import textwrap
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-FILES = [f for f in os.listdir(ROOT) if f.endswith(".py") or f in ("config.json", "dashboard_template.html")]
+FILES = [f for f in os.listdir(ROOT) if f.endswith(".py") or f in ("config.json", "dashboard_template.html", "reality_check.json")]
 
 
 def run_isolated(code):
@@ -169,6 +169,68 @@ day = 86_400_000; base = 1796515200000   # 2026-12-06 00:00 UTC
 ts = [base + h * 3_600_000 for h in (0, 4, 8, 20, 24)]
 v = market.align_fng(ts, {'2026-12-05': 9, '2026-12-06': 8, '2026-12-07': 50})
 assert list(v) == [9, 9, 9, 9, 8], list(v)
+""",
+
+"scheduler gate: works once per candle, and always catches up": PRELUDE + """
+from due import is_due, last_closed_open
+H = 3_600_000; step = 4 * H; base = 1796515200000          # a 00:00 UTC candle open
+assert last_closed_open(base + step + 5 * 60_000, step) == base
+assert is_due(base + step + 5 * 60_000, base - step, step)        # candle just closed: check it
+assert not is_due(base + step + 5 * 60_000, base, step)           # already checked: skip
+assert not is_due(base + step + 30_000, base - step + step, step)
+assert not is_due(base + step - 1, base - step, step)             # candle still forming: wait
+assert is_due(base + 9 * H, base - step, step)                    # earlier runs were dropped: catch up
+""",
+
+"buy checklist always agrees with what the trader does": PRELUDE + """
+import explain
+from strategy import Signals
+ds = synthetic_dataset(cfg); rng = random.Random(8); yes = 0
+for i in range(60):
+    g = random_genome(rng)
+    if i % 2: g.update(vol_filter=False, htf_filter=False, max_atr_pct=1.0)
+    sig = Signals(g, ds)
+    for t in range(1700 + i, ds.n, 97):
+        ex = explain.explain(g, ds, t, sig)
+        assert all(m['ok'] for m in ex['market']) == bool(sig.regime_ok(t)), (g['mode'], t, ex['market'])
+        for c in ex['coins']:
+            a = all(k['ok'] for k in c['checks']); b = sig.entry_score(c['coin'], t) is not None
+            assert a == b, (g['mode'], c); yes += b
+assert yes > 200, yes
+""",
+
+"stale or missing prices stop the run instead of trading blind": PRELUDE + """
+import agent
+ds = synthetic_dataset(cfg); now = int(ds.ts[-1]) + 4 * 3_600_000 + 300_000
+agent.check_fresh(ds, cfg, ['ETH/USDT'], now)
+def fails(*a):
+    try: agent.check_fresh(*a)
+    except RuntimeError: return True
+    return False
+assert fails(ds, cfg, [], now + 4 * 3_600_000), 'old data accepted'
+ds.c['ETH/USDT'] = ds.c['ETH/USDT'].copy(); ds.c['ETH/USDT'][-1] = np.nan
+assert fails(ds, cfg, ['ETH/USDT'], now), 'missing price for a held coin accepted'
+assert not fails(ds, cfg, [], now), 'a coin that is not held should not block the run'
+""",
+
+"a crash in the cloud fails the run instead of looking green": PRELUDE + """
+import agent
+agent.agent_cycle = lambda *a, **k: (_ for _ in ()).throw(ConnectionError('Binance down'))
+try: agent.cmd_paper(cfg, once=True)
+except ConnectionError: pass
+else: raise AssertionError('crash was hidden')
+""",
+
+"weekly summary is sent once a week": PRELUDE + """
+import agent, notify, learner, explain, time
+ds = synthetic_dataset(cfg); sent = []
+notify.enabled = lambda: True; notify.send = lambda t: sent.append(t) or True
+learner.save_json(learner.CHAMPION, {'genome': random_genome(random.Random(4)), 'rules': 'r', 'promoted_at': 'T'})
+now = int(time.time() * 1000); step = 14_400_000; b = (now // step - 1) * step
+for k, d in ((3, 10), (1, 40), (0, 20)): explain.log_check(b - k * step, step, b - k * step + step + d * 60_000)
+ast = {}
+assert agent.weekly_summary(ds, cfg, ast) and not agent.weekly_summary(ds, cfg, ast) and len(sent) == 1
+assert '3 of 4 candles, typical delay 20 min' in sent[0], sent[0]
 """,
 
 "dashboard builds without errors": PRELUDE + """

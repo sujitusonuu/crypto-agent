@@ -39,5 +39,6 @@
     "degrade_min_trades": 15,
     "degrade_profit_factor": 0.9
   },
-  "news_veto": true
+  "news_veto": true,
+  "dashboard_url": "https://sujitusonuu.github.io/crypto-agent/"
 }
