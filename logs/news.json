@@ -1,6 +1,18 @@
 {
- "updated": 1798349531,
+ "updated": 1798372971,
  "items": [
+  {
+   "time": "2026-12-27 11:04",
+   "ts": 1798369458,
+   "title": "How Bitcoin ETF holders can realize a taxable gain without selling a share",
+   "link": "https://cryptoslate.com/how-bitcoin-etf-holders-can-realize-a-taxable-gain-without-selling-a-share/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2026-12-26 23:00",
    "ts": 1798326008,
@@ -184,18 +196,6 @@
    "good": []
   },
   {
-   "time": "2026-12-25 22:00",
-   "ts": 1798236012,
-   "title": "XRP\u2019s brutal year ends with a proposal to destroy $25 billion of Ripple\u2019s holdings",
-   "link": "https://cryptoslate.com/xrps-brutal-year-ends-with-a-proposal-to-destroy-25-billion-of-ripples-holdings/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "XRP/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-25 21:50",
    "ts": 1798235446,
    "title": "Lido operator Launchnodes to exit Ethereum validators following security breach",
@@ -309,32 +309,6 @@
    "risk": [
     "exploit"
    ],
-   "good": []
-  },
-  {
-   "time": "2026-12-25 09:42",
-   "ts": 1798191745,
-   "title": "Bitcoin taps $50K for first time in 2 weeks as Santa rally holds",
-   "link": "https://cointelegraph.com/markets/bitcoin-taps-50k-first-time-two-weeks-btc-price-santa-rally-holds?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": [
-    "rally"
-   ]
-  },
-  {
-   "time": "2026-12-25 08:44",
-   "ts": 1798188247,
-   "title": "Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows",
-   "link": "https://cointelegraph.com/news/bitcoin-etfs-281m-christmas-reverse-weekly-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
    "good": []
   }
  ]
