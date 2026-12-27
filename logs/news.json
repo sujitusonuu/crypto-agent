@@ -1,6 +1,92 @@
 {
- "updated": 1798394425,
+ "updated": 1798409287,
  "items": [
+  {
+   "time": "2026-12-27 22:00",
+   "ts": 1798408834,
+   "title": "Disconnected your wallet from Pala? Your NFTs could still be at risk",
+   "link": "https://cryptoslate.com/disconnected-your-wallet-from-pala-your-nfts-could-still-be-at-risk/",
+   "source": "cryptoslate.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-27 21:20",
+   "ts": 1798406435,
+   "title": "Bitcoin mining difficulty drops 5.9%, making 2026 its first down year ever",
+   "link": "https://www.theblock.co/news/ecosystems/2026-12-27-bitcoin-mining-difficulty-drops-5-9-making-2026-its-first-down-year-ever-457880",
+   "source": "theblock.co",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-27 21:00",
+   "ts": 1798405212,
+   "title": "ChatGPT arrived after young workers had already lost ground in AI-exposed jobs",
+   "link": "https://cryptoslate.com/chatgpt-arrived-after-young-workers-had-already-lost-ground-in-ai-exposed-jobs/",
+   "source": "cryptoslate.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-27 20:04",
+   "ts": 1798401856,
+   "title": "Nine major altcoins rallied during Christmas week but Bitcoin beat seven of them",
+   "link": "https://cryptoslate.com/nine-major-altcoins-rallied-during-christmas-week-but-bitcoin-beat-seven-of-them/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-27 19:04",
+   "ts": 1798398289,
+   "title": "One OpenAI agent wrote a love letter to check its math and another proposed marriage",
+   "link": "https://cryptoslate.com/one-openai-agent-wrote-a-love-letter-to-check-its-math-and-another-proposed-marriage/",
+   "source": "cryptoslate.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-27 18:59",
+   "ts": 1798397959,
+   "title": "Bitcoin ETFs see $282 million Christmas Eve rebound while Zcash\u2019s fund takes the crown",
+   "link": "https://www.theblock.co/news/markets/2026-12-27-bitcoin-etfs-see-282-million-christmas-eve-rebound-while-zcashs-fund-takes-the-crown-457874",
+   "source": "theblock.co",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-27 18:01",
+   "ts": 1798394463,
+   "title": "The Year in Gaming 2026: AI Changes the Game",
+   "link": "https://decrypt.co/385032/the-year-in-gaming-2026-ai-changes-the-game",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-27 18:00",
+   "ts": 1798394400,
+   "title": "The $10B question: Where is crypto safe after 2026?",
+   "link": "https://cointelegraph.com/magazine/the-10b-question-where-crypto-safe-after-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2026-12-27 17:51",
    "ts": 1798393874,
@@ -106,16 +192,6 @@
    "good": []
   },
   {
-   "time": "2026-12-26 23:00",
-   "ts": 1798326008,
-   "title": "American workers are producing more wealth while their pay buys less",
-   "link": "https://cryptoslate.com/the-american-economy-is-doing-better-than-most-americans/",
-   "source": "cryptoslate.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-26 21:23",
    "ts": 1798320188,
    "title": "UAE \u2018spy sheikh\u2019 gives up 49% stakes in Trump-backed World Liberty Financial and its proposed bank: reports",
@@ -135,16 +211,6 @@
    "risk": [
     "hackers"
    ],
-   "good": []
-  },
-  {
-   "time": "2026-12-26 18:30",
-   "ts": 1798309829,
-   "title": "Why cashing out the same Tether stablecoin could pay you $30,000 more if you bank in the right place",
-   "link": "https://cryptoslate.com/why-cashing-out-the-same-tether-stablecoin-could-pay-you-30000-more-if-you-bank-in-the-right-place/",
-   "source": "cryptoslate.com",
-   "coins": [],
-   "risk": [],
    "good": []
   },
   {
@@ -170,18 +236,6 @@
    "good": []
   },
   {
-   "time": "2026-12-26 17:30",
-   "ts": 1798306227,
-   "title": "Two XRP Ledger pools earned 36.7% of weekly AMM fees with under 1% of liquidity",
-   "link": "https://cryptoslate.com/two-xrp-ledger-pools-earned-36-7-of-weekly-amm-fees-with-under-1-of-liquidity/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "XRP/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-26 17:01",
    "ts": 1798304463,
    "title": "The Year in XRP 2026: Ripple Becomes a Bank as XRP Breaks Below $1",
@@ -189,18 +243,6 @@
    "source": "decrypt.co",
    "coins": [
     "XRP/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-26 16:30",
-   "ts": 1798302655,
-   "title": "Circle\u2019s USDC went from controlling 70% of Solana\u2019s stablecoin market to less than half",
-   "link": "https://cryptoslate.com/circles-usdc-went-from-controlling-70-of-solanas-stablecoin-market-to-less-than-half/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "SOL/USDT"
    ],
    "risk": [],
    "good": []
@@ -221,44 +263,6 @@
    "title": "EU\u2019s MiCA crypto register shows cracks 2 years after rollout",
    "link": "https://cointelegraph.com/magazine/eu-mica-register-cracks-two-years-rollout?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-25 21:50",
-   "ts": 1798235446,
-   "title": "Lido operator Launchnodes to exit Ethereum validators following security breach",
-   "link": "https://cointelegraph.com/news/lido-operator-launchnodes-exit-ethereum-validators-security-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "ETH/USDT"
-   ],
-   "risk": [
-    "breach"
-   ],
-   "good": []
-  },
-  {
-   "time": "2026-12-25 19:01",
-   "ts": 1798225262,
-   "title": "Crypto\u2019s 12 biggest stories of 2026: From bitcoin\u2019s bear market to Strategy\u2019s BTC sales, tokenized stocks and the $6.3 billion Binance hack",
-   "link": "https://www.theblock.co/news/markets/2026-12-25-cryptos-12-biggest-stories-of-2026-from-bitcoins-bear-market-to-strategys-btc-sales-tokenized-stocks-and-the-6-3-billion-binance-hack-447061",
-   "source": "theblock.co",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [
-    "hack"
-   ],
-   "good": []
-  },
-  {
-   "time": "2026-12-25 18:01",
-   "ts": 1798221662,
-   "title": "The 10 Most-Hyped Crypto Projects of 2026",
-   "link": "https://decrypt.co/385405/10-most-hyped-crypto-projects-2026",
-   "source": "decrypt.co",
    "coins": [],
    "risk": [],
    "good": []
