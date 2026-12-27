@@ -1,6 +1,26 @@
 {
- "updated": 1798320069,
+ "updated": 1798349531,
  "items": [
+  {
+   "time": "2026-12-26 23:00",
+   "ts": 1798326008,
+   "title": "American workers are producing more wealth while their pay buys less",
+   "link": "https://cryptoslate.com/the-american-economy-is-doing-better-than-most-americans/",
+   "source": "cryptoslate.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-26 21:23",
+   "ts": 1798320188,
+   "title": "UAE \u2018spy sheikh\u2019 gives up 49% stakes in Trump-backed World Liberty Financial and its proposed bank: reports",
+   "link": "https://www.theblock.co/news/business/2026-12-26-uae-spy-sheikh-gives-up-49-stakes-in-trump-backed-world-liberty-financial-and-its-proposed-bank-reports-457863",
+   "source": "theblock.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2026-12-26 19:09",
    "ts": 1798312196,
@@ -190,16 +210,6 @@
    "good": []
   },
   {
-   "time": "2026-12-25 20:30",
-   "ts": 1798230624,
-   "title": "Finland\u2019s plan to automate crypto taxes has one big problem",
-   "link": "https://cryptoslate.com/finlands-plan-to-automate-crypto-taxes-has-one-big-problem/",
-   "source": "cryptoslate.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-25 19:01",
    "ts": 1798225262,
    "title": "Crypto\u2019s 12 biggest stories of 2026: From bitcoin\u2019s bear market to Strategy\u2019s BTC sales, tokenized stocks and the $6.3 billion Binance hack",
@@ -324,26 +334,6 @@
    "coins": [
     "BTC/USDT"
    ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-25 02:01",
-   "ts": 1798164062,
-   "title": "Asia\u2019s tokenization push gains momentum in 2026 as Singapore and Hong Kong lead the way",
-   "link": "https://www.theblock.co/news/regulation/2026-12-24-asias-tokenization-push-2026-455761",
-   "source": "theblock.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-25 01:49",
-   "ts": 1798163340,
-   "title": "6 of the biggest crypto security questions this year",
-   "link": "https://cointelegraph.com/magazine/6-of-the-biggest-crypto-security-questions-this-year?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
    "risk": [],
    "good": []
   }

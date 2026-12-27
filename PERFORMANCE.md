@@ -1,12 +1,12 @@
 # Crypto agent - performance
 
-_Updated 2026-12-26 20:04 UTC (last candle 2026-12-26 16:00 UTC). Paper trading with virtual money - not financial advice._
+_Updated 2026-12-27 05:32 UTC (last candle 2026-12-27 00:00 UTC). Paper trading with virtual money - not financial advice._
 
 ## Overall
 
-| Portfolio value | Total return | Closed trades | Wins | Losses | Win rate | Realised P&L | Profit factor | TP hits | SL hits | Other exits |
-|---|---|---|---|---|---|---|---|---|---|---|
-| $10,000.00 | +0.00% | 0 | 0 | 0 | 0% | +$0.00 | 0.00 | 0 | 0 | 0 |
+| Portfolio value | Total return | Closed trades | Wins | Losses | Win rate | Average per trade | Average win | Average loss | Realised P&L | Profit factor | TP hits | SL hits | Other exits |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| $10,000.00 | +0.00% | 0 | 0 | 0 | 0% | +0.00% | +0.00% | +0.00% | +$0.00 | 0.00 | 0 | 0 | 0 |
 
 ## By coin
 
@@ -18,7 +18,7 @@ None - holding $10,000.00 cash.
 
 ## Current strategy
 
-BREAKOUT: buy when close breaks 52-bar high and momentum > 1.3%; volume > 1.0x its 23-bar average; coin above its 50-day trend; only while BTC > EMA234; stop 3.2 ATR; max hold 36 bars, up to 2 coins
+BREAKOUT: buy when close breaks 52-bar high and momentum > 1.3%; volume > 1.0x its 23-bar average; coin above its 50-day trend; only while BTC > EMA234; stop 3.2 ATR; max hold 36 bars; no limit on coins held (10% of the portfolio each)
 
 ## Last 25 signals
 

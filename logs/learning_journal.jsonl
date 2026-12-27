@@ -47,3 +47,4 @@
 {"time": "2026-12-26 14:51 UTC", "event": "paper", "detail": "caught up on 1 missed candle(s)"}
 {"time": "2026-12-26 20:04 UTC", "event": "paper", "detail": "caught up on 1 missed candle(s)"}
 {"time": "2026-12-26 21:13 UTC", "event": "note", "detail": "saved strategy updated to the current rules: BREAKOUT: buy when close breaks 52-bar high and momentum > 1.3%; volume > 1.0x its 23-bar average; coin above its 50-day trend; only while BTC > EMA234; stop 3.2 ATR; max hold 36 bars; no limit on coins held (10% of the portfolio each)"}
+{"time": "2026-12-27 05:32 UTC", "event": "paper", "detail": "caught up on 1 missed candle(s)"}
