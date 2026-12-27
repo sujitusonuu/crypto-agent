@@ -1,6 +1,98 @@
 {
- "updated": 1798372971,
+ "updated": 1798394425,
  "items": [
+  {
+   "time": "2026-12-27 17:51",
+   "ts": 1798393874,
+   "title": "Why $50,625 mattered more than $50,000 for Bitcoin shorts on Sunday",
+   "link": "https://cryptoslate.com/why-50625-mattered-more-than-50000-for-bitcoin-shorts-on-sunday/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-27 15:04",
+   "ts": 1798383885,
+   "title": "Tokenized gold kept trading over Christmas as the price gap between Tether and Paxos widened 61%",
+   "link": "https://cryptoslate.com/tokenized-gold-kept-trading-over-christmas-as-the-price-gap-between-tether-and-paxos-widened-61/",
+   "source": "cryptoslate.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-27 15:01",
+   "ts": 1798383663,
+   "title": "The Year in Prediction Markets 2026: Insider Trading Rumbles Regulators and Lawmakers",
+   "link": "https://decrypt.co/385030/the-year-in-prediction-markets-2026-insider-trading-rumbles-regulators-and-lawmakers",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-27 14:04",
+   "ts": 1798380282,
+   "title": "Cardano\u2019s proposed 7% staking margin could cut one pool\u2019s fees and raise another\u2019s",
+   "link": "https://cryptoslate.com/cardanos-proposed-7-staking-margin-could-cut-one-pools-fees-and-raise-anothers/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "ADA/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-27 14:00",
+   "ts": 1798380000,
+   "title": "The West is building walls. Build your plan B first",
+   "link": "https://cointelegraph.com/opinion/west-is-building-walls-build-your-plan-b-first?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-27 13:04",
+   "ts": 1798376696,
+   "title": "Why Grayscale\u2019s Bitcoin ETFs showed premiums above 2% on Christmas Eve",
+   "link": "https://cryptoslate.com/why-grayscales-bitcoin-etfs-showed-premiums-above-2-on-christmas-eve/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-27 12:04",
+   "ts": 1798373080,
+   "title": "Lido is moving 259,596 ETH after a security incident. Who covers missed rewards?",
+   "link": "https://cryptoslate.com/lido-is-moving-259596-eth-after-a-security-incident-who-covers-missed-rewards/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "ETH/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-27 12:00",
+   "ts": 1798372800,
+   "title": "Bitcoin\u2019s government adoption came with a hefty price tag in 2026",
+   "link": "https://cointelegraph.com/magazine/bitcoins-government-adoption-hefty-price-tag-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": [
+    "adoption"
+   ]
+  },
   {
    "time": "2026-12-27 11:04",
    "ts": 1798369458,
@@ -114,18 +206,6 @@
    "good": []
   },
   {
-   "time": "2026-12-26 15:06",
-   "ts": 1798297604,
-   "title": "Crypto\u2019s biggest buyback tokens all beat Bitcoin in 2026 but most still lost money",
-   "link": "https://cryptoslate.com/cryptos-biggest-buyback-tokens-all-beat-bitcoin-in-2026-but-most-still-lost-money/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-26 15:01",
    "ts": 1798297263,
    "title": "Every AI Tool You Need in 2027",
@@ -136,62 +216,12 @@
    "good": []
   },
   {
-   "time": "2026-12-26 14:06",
-   "ts": 1798294011,
-   "title": "Firms clearing CME Bitcoin futures must fund weekend trades by New Year\u2019s Eve",
-   "link": "https://cryptoslate.com/firms-clearing-cme-bitcoin-futures-must-fund-weekend-trades-by-new-years-eve/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-26 13:06",
-   "ts": 1798290375,
-   "title": "Bitcoin rose toward $50,000, yet long-term holders recorded $212 million in net losses",
-   "link": "https://cryptoslate.com/bitcoin-rose-toward-50000-yet-long-term-holders-recorded-212-million-in-net-losses/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-26 12:00",
-   "ts": 1798286431,
-   "title": "Bitcoin ETF inflows return with record short interest hanging over BlackRock\u2019s IBIT",
-   "link": "https://cryptoslate.com/bitcoin-etf-inflows-return-with-record-short-interest-hanging-over-blackrocks-ibit/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": [
-    "inflows"
-   ]
-  },
-  {
    "time": "2026-12-26 12:00",
    "ts": 1798286400,
    "title": "EU\u2019s MiCA crypto register shows cracks 2 years after rollout",
    "link": "https://cointelegraph.com/magazine/eu-mica-register-cracks-two-years-rollout?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "source": "cointelegraph.com",
    "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-26 10:45",
-   "ts": 1798281938,
-   "title": "BlackRock controls nearly nine out of every ten dollars traded in Bitcoin ETFs overnight",
-   "link": "https://cryptoslate.com/blackrock-controls-nearly-nine-out-of-every-ten-dollars-traded-in-bitcoin-etfs-overnight/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "BTC/USDT"
-   ],
    "risk": [],
    "good": []
   },
@@ -231,84 +261,6 @@
    "source": "decrypt.co",
    "coins": [],
    "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-25 18:00",
-   "ts": 1798221600,
-   "title": "Bitcoin went mainstream, but can it stay revolutionary?",
-   "link": "https://cointelegraph.com/magazine/bitcoin-went-mainstream-but-can-it-stay-revolutionary?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-25 16:04",
-   "ts": 1798214698,
-   "title": "Bitcoin taps $50K, but Glassnode warns the market bottom may not be in",
-   "link": "https://cointelegraph.com/markets/bitcoin-taps-50k-glassnode-warns-market-bottom-may-not-be-in?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-25 16:01",
-   "ts": 1798214464,
-   "title": "The Year in AI Security 2026: The Machines Start Hacking on Their Own",
-   "link": "https://decrypt.co/385399/year-ai-security-2026-machines-start-hacking",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-25 15:01",
-   "ts": 1798210863,
-   "title": "Crypto DATs in 2026: A year of reckoning and changing business models",
-   "link": "https://www.theblock.co/news/ecosystems/2026-12-25-crypto-dats-in-2026-a-year-of-reckoning-and-changing-business-models-455765",
-   "source": "theblock.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-25 14:01",
-   "ts": 1798207263,
-   "title": "The Year in Dogecoin 2026: DOGE Gets Wall Street's Stamp\u2014And a Cold Shoulder",
-   "link": "https://decrypt.co/385522/year-in-dogecoin-2026-doge-gets-wall-street-stamp",
-   "source": "decrypt.co",
-   "coins": [
-    "DOGE/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-25 13:33",
-   "ts": 1798205618,
-   "title": "Here\u2019s what happened in crypto today",
-   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-25 13:31",
-   "ts": 1798205501,
-   "title": "Coinbase confirms exploit on Christmas, says user funds safe",
-   "link": "https://cointelegraph.com/news/coinbase-christmas-day-exploit-user-funds-safe?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [
-    "exploit"
-   ],
    "good": []
   }
  ]
