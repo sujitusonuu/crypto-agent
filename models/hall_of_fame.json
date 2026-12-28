@@ -30,7 +30,7 @@
       "use_tp": false,
       "trail": false,
       "max_hold": 37,
-      "max_positions": 2
+      "max_positions": 10
     },
     "train_fitness": 1.98693893211178,
     "found": "2026-12-21 17:51 UTC"
@@ -66,7 +66,7 @@
       "use_tp": false,
       "trail": false,
       "max_hold": 37,
-      "max_positions": 2
+      "max_positions": 10
     },
     "train_fitness": 1.98693893211178,
     "found": "2026-12-21 17:51 UTC"
@@ -102,7 +102,7 @@
       "use_tp": false,
       "trail": false,
       "max_hold": 37,
-      "max_positions": 2
+      "max_positions": 10
     },
     "train_fitness": 1.9552269862741394,
     "found": "2026-12-21 17:51 UTC"
@@ -138,7 +138,7 @@
       "use_tp": false,
       "trail": true,
       "max_hold": 37,
-      "max_positions": 2
+      "max_positions": 10
     },
     "train_fitness": 1.9504952869787873,
     "found": "2026-12-14 06:21 UTC"
@@ -174,7 +174,7 @@
       "use_tp": false,
       "trail": false,
       "max_hold": 37,
-      "max_positions": 2
+      "max_positions": 10
     },
     "train_fitness": 1.948058784265415,
     "found": "2026-12-21 17:51 UTC"
@@ -210,7 +210,7 @@
       "use_tp": false,
       "trail": false,
       "max_hold": 37,
-      "max_positions": 2
+      "max_positions": 10
     },
     "train_fitness": 1.9461474809165304,
     "found": "2026-12-21 17:51 UTC"
@@ -246,7 +246,7 @@
       "use_tp": false,
       "trail": false,
       "max_hold": 37,
-      "max_positions": 2
+      "max_positions": 10
     },
     "train_fitness": 1.917708759496271,
     "found": "2026-12-14 06:21 UTC"
@@ -282,7 +282,7 @@
       "use_tp": false,
       "trail": true,
       "max_hold": 37,
-      "max_positions": 2
+      "max_positions": 10
     },
     "train_fitness": 1.9123272016742987,
     "found": "2026-12-14 06:21 UTC"
@@ -318,10 +318,46 @@
       "use_tp": false,
       "trail": false,
       "max_hold": 37,
-      "max_positions": 2
+      "max_positions": 10
     },
     "train_fitness": 1.8957732292312819,
     "found": "2026-12-14 06:21 UTC"
+  },
+  {
+    "genome": {
+      "vol_filter": true,
+      "vol_len": 29,
+      "vol_mult": 1.202,
+      "htf_filter": false,
+      "htf_days": 55,
+      "breadth_filter": false,
+      "breadth_min": 0.2,
+      "max_atr_pct": 0.02,
+      "fng_filter": false,
+      "fng_min": 22,
+      "fng_max": 82,
+      "mode": "breakout",
+      "ema_fast": 29,
+      "ema_slow": 195,
+      "mom_len": 120,
+      "mom_thresh": 0.134,
+      "don_len": 10,
+      "rsi_len": 20,
+      "rsi_max": 71.143,
+      "rsi_entry": 45.0,
+      "rsi_exit": 55.216,
+      "regime_filter": true,
+      "regime_len": 50,
+      "atr_len": 28,
+      "sl_atr": 3.601,
+      "tp_atr": 12.0,
+      "use_tp": true,
+      "trail": false,
+      "max_hold": 6,
+      "max_positions": 10
+    },
+    "train_fitness": 1.7077905645400246,
+    "found": "2026-12-28 20:47 UTC"
   },
   {
     "genome": {
@@ -354,7 +390,7 @@
       "use_tp": false,
       "trail": false,
       "max_hold": 36,
-      "max_positions": 2
+      "max_positions": 10
     },
     "train_fitness": 1.6489446161350734,
     "found": "2026-12-06 19:51 UTC"
@@ -390,7 +426,7 @@
       "use_tp": false,
       "trail": false,
       "max_hold": 36,
-      "max_positions": 2
+      "max_positions": 10
     },
     "train_fitness": 1.613244524040546,
     "found": "2026-12-06 19:51 UTC"
@@ -398,109 +434,109 @@
   {
     "genome": {
       "vol_filter": true,
-      "vol_len": 23,
-      "vol_mult": 1.019,
-      "htf_filter": true,
-      "htf_days": 50,
-      "breadth_filter": false,
-      "breadth_min": 0.8,
-      "max_atr_pct": 1,
+      "vol_len": 29,
+      "vol_mult": 1.626,
+      "htf_filter": false,
+      "htf_days": 100,
+      "breadth_filter": true,
+      "breadth_min": 0.349,
+      "max_atr_pct": 0.02,
       "fng_filter": false,
       "fng_min": 0,
       "fng_max": 100,
       "mode": "breakout",
-      "ema_fast": 44,
-      "ema_slow": 250,
-      "mom_len": 116,
-      "mom_thresh": 0.013,
-      "don_len": 52,
-      "rsi_len": 14,
-      "rsi_max": 95,
-      "rsi_entry": 32.812,
-      "rsi_exit": 82.797,
+      "ema_fast": 45,
+      "ema_slow": 192,
+      "mom_len": 120,
+      "mom_thresh": 0.129,
+      "don_len": 10,
+      "rsi_len": 26,
+      "rsi_max": 90.258,
+      "rsi_entry": 45.0,
+      "rsi_exit": 67.466,
       "regime_filter": true,
-      "regime_len": 202,
-      "atr_len": 22,
-      "sl_atr": 3.233,
-      "tp_atr": 2.416,
-      "use_tp": false,
+      "regime_len": 87,
+      "atr_len": 7,
+      "sl_atr": 4.404,
+      "tp_atr": 11.191,
+      "use_tp": true,
       "trail": false,
-      "max_hold": 36,
-      "max_positions": 2
+      "max_hold": 6,
+      "max_positions": 10
     },
-    "train_fitness": 1.5765671073302399,
-    "found": "2026-12-06 19:51 UTC"
+    "train_fitness": 1.6121984582992765,
+    "found": "2026-12-28 20:47 UTC"
   },
   {
     "genome": {
       "vol_filter": true,
-      "vol_len": 23,
-      "vol_mult": 1.019,
-      "htf_filter": true,
-      "htf_days": 50,
-      "breadth_filter": false,
-      "breadth_min": 0.775,
-      "max_atr_pct": 0.15,
+      "vol_len": 29,
+      "vol_mult": 1.626,
+      "htf_filter": false,
+      "htf_days": 55,
+      "breadth_filter": true,
+      "breadth_min": 0.212,
+      "max_atr_pct": 0.02,
+      "fng_filter": false,
+      "fng_min": 0,
+      "fng_max": 68,
+      "mode": "breakout",
+      "ema_fast": 11,
+      "ema_slow": 208,
+      "mom_len": 120,
+      "mom_thresh": 0.129,
+      "don_len": 10,
+      "rsi_len": 26,
+      "rsi_max": 88.528,
+      "rsi_entry": 45.0,
+      "rsi_exit": 76.614,
+      "regime_filter": true,
+      "regime_len": 254,
+      "atr_len": 9,
+      "sl_atr": 4.889,
+      "tp_atr": 11.234,
+      "use_tp": true,
+      "trail": true,
+      "max_hold": 6,
+      "max_positions": 10
+    },
+    "train_fitness": 1.5968495295091305,
+    "found": "2026-12-28 20:47 UTC"
+  },
+  {
+    "genome": {
+      "vol_filter": true,
+      "vol_len": 29,
+      "vol_mult": 1.626,
+      "htf_filter": false,
+      "htf_days": 55,
+      "breadth_filter": true,
+      "breadth_min": 0.212,
+      "max_atr_pct": 0.02,
       "fng_filter": false,
       "fng_min": 0,
       "fng_max": 100,
       "mode": "breakout",
-      "ema_fast": 30,
-      "ema_slow": 250,
-      "mom_len": 116,
-      "mom_thresh": 0.013,
-      "don_len": 52,
-      "rsi_len": 14,
+      "ema_fast": 11,
+      "ema_slow": 208,
+      "mom_len": 120,
+      "mom_thresh": 0.129,
+      "don_len": 10,
+      "rsi_len": 26,
       "rsi_max": 95.0,
-      "rsi_entry": 32.812,
-      "rsi_exit": 82.797,
+      "rsi_entry": 45.0,
+      "rsi_exit": 72.817,
       "regime_filter": true,
-      "regime_len": 202,
-      "atr_len": 22,
-      "sl_atr": 3.233,
-      "tp_atr": 2.209,
-      "use_tp": false,
-      "trail": false,
-      "max_hold": 36,
-      "max_positions": 2
+      "regime_len": 254,
+      "atr_len": 9,
+      "sl_atr": 4.889,
+      "tp_atr": 11.234,
+      "use_tp": true,
+      "trail": true,
+      "max_hold": 6,
+      "max_positions": 10
     },
-    "train_fitness": 1.5765671073302399,
-    "found": "2026-12-06 19:51 UTC"
-  },
-  {
-    "genome": {
-      "vol_filter": true,
-      "vol_len": 42,
-      "vol_mult": 1.027,
-      "htf_filter": true,
-      "htf_days": 50,
-      "breadth_filter": false,
-      "breadth_min": 0.723,
-      "max_atr_pct": 0.149,
-      "fng_filter": false,
-      "fng_min": 10,
-      "fng_max": 100,
-      "mode": "breakout",
-      "ema_fast": 44,
-      "ema_slow": 250,
-      "mom_len": 116,
-      "mom_thresh": 0.013,
-      "don_len": 52,
-      "rsi_len": 15,
-      "rsi_max": 94.924,
-      "rsi_entry": 23.553,
-      "rsi_exit": 82.797,
-      "regime_filter": true,
-      "regime_len": 234,
-      "atr_len": 22,
-      "sl_atr": 3.233,
-      "tp_atr": 2.529,
-      "use_tp": false,
-      "trail": false,
-      "max_hold": 36,
-      "max_positions": 2
-    },
-    "train_fitness": 1.5671334761086897,
-    "found": "2026-12-06 19:51 UTC"
+    "train_fitness": 1.5968495295091305,
+    "found": "2026-12-28 20:47 UTC"
   }
 ]

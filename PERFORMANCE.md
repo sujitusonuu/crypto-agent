@@ -1,6 +1,6 @@
 # Crypto agent - performance
 
-_Updated 2026-12-28 09:44 UTC (last candle 2026-12-28 04:00 UTC). Paper trading with virtual money - not financial advice._
+_Updated 2026-12-28 20:47 UTC (last candle 2026-12-28 16:00 UTC). Paper trading with virtual money - not financial advice._
 
 ## Overall
 
@@ -18,7 +18,7 @@ None - holding $10,000.00 cash.
 
 ## Current strategy
 
-BREAKOUT: buy when close breaks 52-bar high and momentum > 1.3%; volume > 1.0x its 23-bar average; coin above its 50-day trend; only while BTC > EMA234; stop 3.2 ATR; max hold 36 bars; no limit on coins held (10% of the portfolio each)
+BREAKOUT: buy when close breaks 10-bar high and momentum > 12.9%; volume > 1.6x its 29-bar average; skip if volatility > 2.0%; only while BTC > EMA254; only while >= 21% of coins are above EMA208; stop 4.9 ATR trailing; target 11.2 ATR; max hold 6 bars; no limit on coins held (10% of the portfolio each)
 
 ## Last 25 signals
 

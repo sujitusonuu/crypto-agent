@@ -1,54 +1,54 @@
 {
   "genome": {
     "vol_filter": true,
-    "vol_len": 23,
-    "vol_mult": 1.019,
-    "htf_filter": true,
-    "htf_days": 50,
-    "breadth_filter": false,
-    "breadth_min": 0.8,
-    "max_atr_pct": 1,
+    "vol_len": 29,
+    "vol_mult": 1.626,
+    "htf_filter": false,
+    "htf_days": 55,
+    "breadth_filter": true,
+    "breadth_min": 0.212,
+    "max_atr_pct": 0.02,
     "fng_filter": false,
     "fng_min": 0,
-    "fng_max": 100,
+    "fng_max": 68,
     "mode": "breakout",
-    "ema_fast": 35,
-    "ema_slow": 250,
-    "mom_len": 116,
-    "mom_thresh": 0.013,
-    "don_len": 52,
-    "rsi_len": 14,
-    "rsi_max": 95,
-    "rsi_entry": 32.105,
-    "rsi_exit": 85,
+    "ema_fast": 11,
+    "ema_slow": 208,
+    "mom_len": 120,
+    "mom_thresh": 0.129,
+    "don_len": 10,
+    "rsi_len": 26,
+    "rsi_max": 88.528,
+    "rsi_entry": 45.0,
+    "rsi_exit": 76.614,
     "regime_filter": true,
-    "regime_len": 234,
-    "atr_len": 22,
-    "sl_atr": 3.233,
-    "tp_atr": 2.416,
-    "use_tp": false,
-    "trail": false,
-    "max_hold": 36,
+    "regime_len": 254,
+    "atr_len": 9,
+    "sl_atr": 4.889,
+    "tp_atr": 11.234,
+    "use_tp": true,
+    "trail": true,
+    "max_hold": 6,
     "max_positions": 10
   },
-  "rules": "BREAKOUT: buy when close breaks 52-bar high and momentum > 1.3%; volume > 1.0x its 23-bar average; coin above its 50-day trend; only while BTC > EMA234; stop 3.2 ATR; max hold 36 bars; no limit on coins held (10% of the portfolio each)",
-  "promoted_at": "2026-12-06 18:26 UTC",
+  "rules": "BREAKOUT: buy when close breaks 10-bar high and momentum > 12.9%; volume > 1.6x its 29-bar average; skip if volatility > 2.0%; only while BTC > EMA254; only while >= 21% of coins are above EMA208; stop 4.9 ATR trailing; target 11.2 ATR; max hold 6 bars; no limit on coins held (10% of the portfolio each)",
+  "promoted_at": "2026-12-28 20:47 UTC",
   "holdout": {
-    "total_return": 0.1225408632332845,
-    "sharpe": 1.542807025650685,
-    "max_drawdown": 0.09631255287909683,
-    "trades": 38,
-    "win_rate": 0.47368421052631576,
-    "profit_factor": 2.204633500692338,
-    "score": 1.4901754467033164
+    "total_return": 0.022616103869425697,
+    "sharpe": 1.8649943220673333,
+    "max_drawdown": 0.010382508308100438,
+    "trades": 17,
+    "win_rate": 0.5882352941176471,
+    "profit_factor": 2.8820502550920883,
+    "score": 2.0414649103026274
   },
   "train": {
-    "sharpe": 1.7031793684015184,
-    "win_rate": 0.5083664256864542,
-    "profit_factor": 1.7494860711645732,
-    "max_drawdown": 0.2076664732269268,
-    "total_return": 0.7725282072401591,
-    "trades": 135
+    "sharpe": 1.9276963686333815,
+    "win_rate": 0.5341687552213868,
+    "profit_factor": 2.3845261373520668,
+    "max_drawdown": 0.013488940750373352,
+    "total_return": 0.04646786278461298,
+    "trades": 104
   },
   "history": [
     {
@@ -63,7 +63,19 @@
         "profit_factor": 1.098522308319838,
         "score": 0.05248953821166158
       }
+    },
+    {
+      "promoted_at": "2026-12-06 18:26 UTC",
+      "rules": "BREAKOUT: buy when close breaks 52-bar high and momentum > 1.3%; volume > 1.0x its 23-bar average; coin above its 50-day trend; only while BTC > EMA234; stop 3.2 ATR; max hold 36 bars; no limit on coins held (10% of the portfolio each)",
+      "holdout": {
+        "total_return": 0.1225408632332845,
+        "sharpe": 1.542807025650685,
+        "max_drawdown": 0.09631255287909683,
+        "trades": 38,
+        "win_rate": 0.47368421052631576,
+        "profit_factor": 2.204633500692338,
+        "score": 1.4901754467033164
+      }
     }
-  ],
-  "last_reviewed": "2026-12-21 17:51 UTC"
+  ]
 }
