@@ -1,6 +1,96 @@
 {
- "updated": 1798423618,
+ "updated": 1798451095,
  "items": [
+  {
+   "time": "2026-12-28 09:40",
+   "ts": 1798450844,
+   "title": "Ripple\u2019s RLUSD stablecoin success is increasingly happening outside the XRP Ledger",
+   "link": "https://cryptoslate.com/ripples-rlusd-stablecoin-success-is-increasingly-happening-outside-the-xrp-ledger/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "XRP/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-28 08:33",
+   "ts": 1798446825,
+   "title": "China warns of crypto mining malware targeting AI developers",
+   "link": "https://cointelegraph.com/news/china-ai-malware-mine-30-cryptocurrencies?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-28 08:20",
+   "ts": 1798446028,
+   "title": "Strategy could burn through 94% of its flexible cash in a single debt repayment",
+   "link": "https://cryptoslate.com/strategy-could-burn-through-94-of-its-flexible-cash-in-a-single-debt-repayment/",
+   "source": "cryptoslate.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-28 07:01",
+   "ts": 1798441302,
+   "title": "Mt. Gox moves $1.66 billion worth of bitcoin to fresh wallets after six-month pause",
+   "link": "https://www.theblock.co/news/business/2026-12-28-mt-gox-moves-bitcoin-to-fresh-wallets-457896",
+   "source": "theblock.co",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-28 06:00",
+   "ts": 1798437600,
+   "title": "Here\u2019s what happened in crypto today",
+   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-28 04:50",
+   "ts": 1798433419,
+   "title": "No \u2018Merry Christmas\u2019 for crypto as holiday hacks hit record high",
+   "link": "https://cointelegraph.com/news/no-merry-christmas-for-crypto-as-holiday-hacks-hit-record-high?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": [
+    "record high"
+   ]
+  },
+  {
+   "time": "2026-12-28 03:28",
+   "ts": 1798428504,
+   "title": "Bitcoin slips to $48.5K as Christmas rally loses steam again",
+   "link": "https://cointelegraph.com/markets/bitcoin-slips-to-485k-as-christmas-rally-loses-steam?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": [
+    "rally"
+   ]
+  },
+  {
+   "time": "2026-12-28 02:09",
+   "ts": 1798423749,
+   "title": "Israeli officer indicted for Iran strike Polymarket bets also wagered on Yemen strike 23 minutes before public warning",
+   "link": "https://www.theblock.co/news/regulation/2026-12-27-israeli-officer-polymarket-bets-457888",
+   "source": "theblock.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2026-12-28 01:41",
    "ts": 1798422083,
@@ -164,30 +254,6 @@
    "link": "https://cointelegraph.com/opinion/west-is-building-walls-build-your-plan-b-first?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "source": "cointelegraph.com",
    "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-27 13:04",
-   "ts": 1798376696,
-   "title": "Why Grayscale\u2019s Bitcoin ETFs showed premiums above 2% on Christmas Eve",
-   "link": "https://cryptoslate.com/why-grayscales-bitcoin-etfs-showed-premiums-above-2-on-christmas-eve/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-27 12:04",
-   "ts": 1798373080,
-   "title": "Lido is moving 259,596 ETH after a security incident. Who covers missed rewards?",
-   "link": "https://cryptoslate.com/lido-is-moving-259596-eth-after-a-security-incident-who-covers-missed-rewards/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "ETH/USDT"
-   ],
    "risk": [],
    "good": []
   },
