@@ -1,6 +1,32 @@
 {
- "updated": 1798409287,
+ "updated": 1798423618,
  "items": [
+  {
+   "time": "2026-12-28 01:41",
+   "ts": 1798422083,
+   "title": "Coinbase\u2019s Christmas exploit, Bitcoin\u2019s Santa rally: Hodler\u2019s Digest",
+   "link": "https://cointelegraph.com/magazine/coinbases-christmas-exploit-bitcoins-santa-rally-hodlers-digest?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [
+    "exploit"
+   ],
+   "good": [
+    "rally"
+   ]
+  },
+  {
+   "time": "2026-12-27 23:00",
+   "ts": 1798412418,
+   "title": "How did stablecoin transfers hit $88.5 trillion in 11 months as supply shrank?",
+   "link": "https://cryptoslate.com/how-did-stablecoin-transfers-hit-88-5-trillion-in-11-months-as-supply-shrank/",
+   "source": "cryptoslate.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2026-12-27 22:00",
    "ts": 1798408834,
@@ -178,18 +204,6 @@
    "good": [
     "adoption"
    ]
-  },
-  {
-   "time": "2026-12-27 11:04",
-   "ts": 1798369458,
-   "title": "How Bitcoin ETF holders can realize a taxable gain without selling a share",
-   "link": "https://cryptoslate.com/how-bitcoin-etf-holders-can-realize-a-taxable-gain-without-selling-a-share/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
   },
   {
    "time": "2026-12-26 21:23",
