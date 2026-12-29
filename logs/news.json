@@ -1,6 +1,28 @@
 {
- "updated": 1798556459,
+ "updated": 1798558643,
  "items": [
+  {
+   "time": "2026-12-29 15:25",
+   "ts": 1798557932,
+   "title": "Bitcoin bears could predict the selloff correctly and still lose money",
+   "link": "https://cryptoslate.com/bitcoin-bears-could-predict-the-selloff-correctly-and-still-lose-money/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-29 15:00",
+   "ts": 1798556400,
+   "title": "Stablecoins are changing Wall Street\u2019s thinking on blockchains: Kraken co-CEO",
+   "link": "https://cointelegraph.com/magazine/stablecoins-wall-streets-thinking-blockchains-kraken-ceo?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2026-12-29 14:00",
    "ts": 1798552803,
@@ -262,16 +284,6 @@
    "coins": [
     "BTC/USDT"
    ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-29 01:50",
-   "ts": 1798509001,
-   "title": "Haiku 5.5 passed 120 courier injury tests and then missed 41 alerts during simulated shifts",
-   "link": "https://cryptoslate.com/haiku-5-5-passed-120-courier-injury-tests-and-then-missed-41-alerts-during-simulated-shifts/",
-   "source": "cryptoslate.com",
-   "coins": [],
    "risk": [],
    "good": []
   },
@@ -678,26 +690,6 @@
    "ts": 1798394463,
    "title": "The Year in Gaming 2026: AI Changes the Game",
    "link": "https://decrypt.co/385032/the-year-in-gaming-2026-ai-changes-the-game",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-27 18:00",
-   "ts": 1798394400,
-   "title": "The $10B question: Where is crypto safe after 2026?",
-   "link": "https://cointelegraph.com/magazine/the-10b-question-where-crypto-safe-after-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-27 15:01",
-   "ts": 1798383663,
-   "title": "The Year in Prediction Markets 2026: Insider Trading Rumbles Regulators and Lawmakers",
-   "link": "https://decrypt.co/385030/the-year-in-prediction-markets-2026-insider-trading-rumbles-regulators-and-lawmakers",
    "source": "decrypt.co",
    "coins": [],
    "risk": [],
