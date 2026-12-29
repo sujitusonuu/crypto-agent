@@ -1,6 +1,150 @@
 {
- "updated": 1798490769,
+ "updated": 1798515474,
  "items": [
+  {
+   "time": "2026-12-29 03:10",
+   "ts": 1798513843,
+   "title": "Bitcoin holders can trigger two EU tax reporting fields without selling a single satoshi",
+   "link": "https://cryptoslate.com/bitcoin-holders-can-trigger-two-eu-tax-reporting-fields-without-selling-a-single-satoshi/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-29 01:50",
+   "ts": 1798509001,
+   "title": "Haiku 5.5 passed 120 courier injury tests and then missed 41 alerts during simulated shifts",
+   "link": "https://cryptoslate.com/haiku-5-5-passed-120-courier-injury-tests-and-then-missed-41-alerts-during-simulated-shifts/",
+   "source": "cryptoslate.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-29 01:00",
+   "ts": 1798506001,
+   "title": "Bitcoin rallies 6% as active addresses hit their lowest level since 2020",
+   "link": "https://cryptoslate.com/bitcoin-rallies-6-as-active-addresses-hit-their-lowest-level-since-2020/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-29 00:30",
+   "ts": 1798504231,
+   "title": "Bitcoin holders could pay twice to solve a problem they never face",
+   "link": "https://cryptoslate.com/bitcoin-holders-could-pay-twice-to-solve-a-problem-they-never-face/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-29 00:20",
+   "ts": 1798503645,
+   "title": "Aave proposal seeks to accelerate $477M leveraged ETH unwind",
+   "link": "https://cointelegraph.com/news/aave-proposal-seeks-to-accelerate-477m-leveraged-eth-unwind?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "ETH/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-28 23:00",
+   "ts": 1798498815,
+   "title": "One day of Zcash ETF net inflows beat a whole Christmas week for Bitcoin ETFs",
+   "link": "https://cryptoslate.com/one-day-of-zcash-etf-net-inflows-beat-a-whole-christmas-week-for-bitcoin-etfs/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": [
+    "inflows"
+   ]
+  },
+  {
+   "time": "2026-12-28 22:12",
+   "ts": 1798495921,
+   "title": "Google Moves to Stop Gemini From Helping Users Break Encryption",
+   "link": "https://decrypt.co/385712/google-stop-gemini-helping-users-break-encryption",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-28 22:00",
+   "ts": 1798495216,
+   "title": "Bitwise accounted for 99% of the XRP five ETFs added over Christmas week",
+   "link": "https://cryptoslate.com/bitwise-accounted-for-99-of-the-xrp-five-etfs-added-over-christmas-week/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "XRP/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-28 21:59",
+   "ts": 1798495147,
+   "title": "Here\u2019s what happened in crypto today",
+   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-28 21:14",
+   "ts": 1798492485,
+   "title": "Bitget Wallet denies breach after discovery of fake AI agent tools",
+   "link": "https://cointelegraph.com/news/bitget-wallet-denies-breach-discovery-fake-ai-agent-tools?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [
+    "breach"
+   ],
+   "good": []
+  },
+  {
+   "time": "2026-12-28 21:00",
+   "ts": 1798491650,
+   "title": "Coinbase closes third Solana transfer alert since Christmas Day",
+   "link": "https://cryptoslate.com/coinbase-closes-third-solana-transfer-alert-since-christmas-day/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "SOL/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-28 20:56",
+   "ts": 1798491372,
+   "title": "Aave approves up to $63M to settle Kelp exploit debt on Ethereum",
+   "link": "https://cointelegraph.com/news/aave-approves-up-to-63m-settle-kelp-exploit-debt-ethereum?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "ETH/USDT"
+   ],
+   "risk": [
+    "exploit"
+   ],
+   "good": [
+    "approves"
+   ]
+  },
   {
    "time": "2026-12-28 20:30",
    "ts": 1798489822,
@@ -104,18 +248,6 @@
    "good": []
   },
   {
-   "time": "2026-12-28 17:40",
-   "ts": 1798479636,
-   "title": "Why the IRS can count a Bitcoin futures gain before you close the trade",
-   "link": "https://cryptoslate.com/why-the-irs-can-count-a-bitcoin-futures-gain-before-you-close-the-trade/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-28 16:58",
    "ts": 1798477081,
    "title": "Mt. Gox Wallets Move $1.66 Billion in Bitcoin, Nearly Emptying the Defunct Exchange's Stash",
@@ -135,19 +267,6 @@
    "source": "cointelegraph.com",
    "coins": [
     "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-28 16:40",
-   "ts": 1798476032,
-   "title": "Solana apps earned more than Ethereum apps in Christmas week even as users paid $8 million less",
-   "link": "https://cryptoslate.com/solana-apps-earned-more-than-ethereum-apps-in-christmas-week-even-as-users-paid-8-million-less/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "ETH/USDT",
-    "SOL/USDT"
    ],
    "risk": [],
    "good": []
@@ -177,36 +296,12 @@
    "good": []
   },
   {
-   "time": "2026-12-28 15:40",
-   "ts": 1798472434,
-   "title": "An empty Ethereum wallet could still give an old app access to your next Dai deposit",
-   "link": "https://cryptoslate.com/an-empty-ethereum-wallet-could-still-give-an-old-app-access-to-your-next-dai-deposit/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "ETH/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-28 15:01",
    "ts": 1798470063,
    "title": "The Year in Quantum Computing 2026: Forcing Crypto's Hand",
    "link": "https://decrypt.co/385036/the-year-in-quantum-computing-2026-forcing-cryptos-hand",
    "source": "decrypt.co",
    "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-28 14:40",
-   "ts": 1798468810,
-   "title": "How a Bitcoin ETF dividend could delay part of your tax deduction without you placing an order",
-   "link": "https://cryptoslate.com/how-a-bitcoin-etf-dividend-could-delay-part-of-your-tax-deduction-without-you-placing-an-order/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "BTC/USDT"
-   ],
    "risk": [],
    "good": []
   },
@@ -233,46 +328,12 @@
    "good": []
   },
   {
-   "time": "2026-12-28 13:40",
-   "ts": 1798465227,
-   "title": "Justin Sun\u2019s father trims Tron Inc. stake by $223 million as rival treasury stocks tumble",
-   "link": "https://cryptoslate.com/justin-suns-father-trims-tron-inc-stake-by-223-million-as-rival-treasury-stocks-tumble/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "TRX/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-28 13:30",
-   "ts": 1798464605,
-   "title": "Here\u2019s what happened in crypto today",
-   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-28 13:02",
    "ts": 1798462944,
    "title": "South Korea plans quantum-risk checks for crypto listings in H2 2027",
    "link": "https://cointelegraph.com/news/south-korea-quantum-risk-checks-crypto-listings-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "source": "cointelegraph.com",
    "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-28 12:20",
-   "ts": 1798460402,
-   "title": "Bitcoin\u2019s $53 billion mystery deepens as hidden whitepaper fingerprints reveal no trace of Satoshi Nakamoto",
-   "link": "https://cryptoslate.com/bitcoins-53-billion-mystery-deepens-as-hidden-whitepaper-fingerprints-reveal-no-trace-of-satoshi-nakamoto/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "BTC/USDT"
-   ],
    "risk": [],
    "good": []
   },
@@ -325,18 +386,6 @@
    "link": "https://cointelegraph.com/news/nomura-sell-crypto-subsidiary-laser-digital-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "source": "cointelegraph.com",
    "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-28 11:00",
-   "ts": 1798455634,
-   "title": "21shares pulls the plug on leveraged Dogecoin, Sui and Hyperliquid ETFs",
-   "link": "https://cryptoslate.com/21shares-pulls-the-plug-on-leveraged-dogecoin-sui-and-hyperliquid-etfs/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "DOGE/USDT"
-   ],
    "risk": [],
    "good": []
   },
@@ -533,16 +582,6 @@
    "good": [
     "adoption"
    ]
-  },
-  {
-   "time": "2026-12-26 21:23",
-   "ts": 1798320188,
-   "title": "UAE \u2018spy sheikh\u2019 gives up 49% stakes in Trump-backed World Liberty Financial and its proposed bank: reports",
-   "link": "https://www.theblock.co/news/business/2026-12-26-uae-spy-sheikh-gives-up-49-stakes-in-trump-backed-world-liberty-financial-and-its-proposed-bank-reports-457863",
-   "source": "theblock.co",
-   "coins": [],
-   "risk": [],
-   "good": []
   }
  ]
 }
