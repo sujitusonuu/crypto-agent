@@ -1,6 +1,172 @@
 {
- "updated": 1798515474,
+ "updated": 1798544408,
  "items": [
+  {
+   "time": "2026-12-29 11:30",
+   "ts": 1798543816,
+   "title": "Bitcoin buyers returned over Christmas but one crucial warning signal got worse",
+   "link": "https://cryptoslate.com/bitcoin-buyers-returned-over-christmas-but-one-crucial-warning-signal-got-worse/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-29 11:00",
+   "ts": 1798542020,
+   "title": "Bitcoin capital outflows hit \u2018record\u2019 pace as realized cap falls 6.6%",
+   "link": "https://cointelegraph.com/markets/bitcoin-record-capital-outflows-continue-realized-cap-contracts?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-29 11:00",
+   "ts": 1798542000,
+   "title": "Crypto\u2019s biggest market winners and losers of 2026",
+   "link": "https://cointelegraph.com/magazine/cryptos-biggest-market-winners-losers-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-29 10:35",
+   "ts": 1798540556,
+   "title": "Putin signs law requiring crypto exchanges to withhold investor taxes",
+   "link": "https://cointelegraph.com/news/putin-law-require-exchanges-withhold-taxes?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-29 10:10",
+   "ts": 1798539038,
+   "title": "Bitcoin\u2019s latest AI security fears rest on findings independent researchers cannot verify",
+   "link": "https://cryptoslate.com/bitcoins-latest-ai-security-fears-rest-on-findings-independent-researchers-cannot-verify/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-29 09:42",
+   "ts": 1798537338,
+   "title": "Lido plans January governance vote for post-quantum staking transition",
+   "link": "https://cointelegraph.com/news/lido-january-vote-post-quantum-staking-transition?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-29 09:17",
+   "ts": 1798535877,
+   "title": "Artemis shuts down crypto business following acquisition by Token Terminal",
+   "link": "https://www.theblock.co/news/business/2026-12-29-artemis-shuts-down-crypto-business-457964",
+   "source": "theblock.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-29 08:50",
+   "ts": 1798534215,
+   "title": "Strategy boosts net Bitcoin per share by 77 sats without buying any BTC",
+   "link": "https://cryptoslate.com/strategy-boosts-net-bitcoin-per-share-by-77-sats-without-buying-any-btc/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-29 08:29",
+   "ts": 1798532949,
+   "title": "Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows",
+   "link": "https://cointelegraph.com/markets/bitcoin-etf-inflow-streak-449-million-three-day?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": [
+    "inflows"
+   ]
+  },
+  {
+   "time": "2026-12-29 08:12",
+   "ts": 1798531951,
+   "title": "South Korea to ease restrictions to promote blockchain adoption among financial institutions",
+   "link": "https://www.theblock.co/news/regulation/2026-12-29-south-korea-ease-regulations-promote-blockchain-457955",
+   "source": "theblock.co",
+   "coins": [],
+   "risk": [],
+   "good": [
+    "adoption"
+   ]
+  },
+  {
+   "time": "2026-12-29 07:30",
+   "ts": 1798529422,
+   "title": "Vietnam gives crypto investors six months before unlicensed trading could trigger fines",
+   "link": "https://cryptoslate.com/vietnam-gives-crypto-investors-six-months-before-unlicensed-trading-could-trigger-fines/",
+   "source": "cryptoslate.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-29 06:10",
+   "ts": 1798524625,
+   "title": "Selling $11,000 in stablecoins could trigger two IRS tax forms or none at all",
+   "link": "https://cryptoslate.com/selling-11000-in-stablecoins-could-trigger-two-irs-tax-forms-or-none-at-all/",
+   "source": "cryptoslate.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-29 04:57",
+   "ts": 1798520250,
+   "title": "Coinbase hacker began prepping 19 months before attack: BitOK",
+   "link": "https://cointelegraph.com/news/coinbase-hacker-probed-crypto-exchanges-for-19-months-before-attack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-29 04:40",
+   "ts": 1798519254,
+   "title": "OpenAI\u2019s coding agents expose a blind spot in how companies measure AI adoption",
+   "link": "https://cryptoslate.com/openais-coding-agents-expose-a-blind-spot-in-how-companies-measure-ai-adoption/",
+   "source": "cryptoslate.com",
+   "coins": [],
+   "risk": [],
+   "good": [
+    "adoption"
+   ]
+  },
+  {
+   "time": "2026-12-29 04:36",
+   "ts": 1798519012,
+   "title": "Putin signs law imposing up to five years in prison for illegal crypto mining",
+   "link": "https://www.theblock.co/news/regulation/2026-12-28-putin-signs-law-illegal-crypto-mining-457944",
+   "source": "theblock.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2026-12-29 03:10",
    "ts": 1798513843,
@@ -60,38 +226,12 @@
    "good": []
   },
   {
-   "time": "2026-12-28 23:00",
-   "ts": 1798498815,
-   "title": "One day of Zcash ETF net inflows beat a whole Christmas week for Bitcoin ETFs",
-   "link": "https://cryptoslate.com/one-day-of-zcash-etf-net-inflows-beat-a-whole-christmas-week-for-bitcoin-etfs/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": [
-    "inflows"
-   ]
-  },
-  {
    "time": "2026-12-28 22:12",
    "ts": 1798495921,
    "title": "Google Moves to Stop Gemini From Helping Users Break Encryption",
    "link": "https://decrypt.co/385712/google-stop-gemini-helping-users-break-encryption",
    "source": "decrypt.co",
    "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-28 22:00",
-   "ts": 1798495216,
-   "title": "Bitwise accounted for 99% of the XRP five ETFs added over Christmas week",
-   "link": "https://cryptoslate.com/bitwise-accounted-for-99-of-the-xrp-five-etfs-added-over-christmas-week/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "XRP/USDT"
-   ],
    "risk": [],
    "good": []
   },
@@ -118,18 +258,6 @@
    "good": []
   },
   {
-   "time": "2026-12-28 21:00",
-   "ts": 1798491650,
-   "title": "Coinbase closes third Solana transfer alert since Christmas Day",
-   "link": "https://cryptoslate.com/coinbase-closes-third-solana-transfer-alert-since-christmas-day/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "SOL/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-28 20:56",
    "ts": 1798491372,
    "title": "Aave approves up to $63M to settle Kelp exploit debt on Ethereum",
@@ -146,36 +274,12 @@
    ]
   },
   {
-   "time": "2026-12-28 20:30",
-   "ts": 1798489822,
-   "title": "How losses on less than half of Bitcoin can erase gains across the rest",
-   "link": "https://cryptoslate.com/how-losses-on-less-than-half-of-bitcoin-can-erase-gains-across-the-rest/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-28 20:29",
    "ts": 1798489792,
    "title": "China Takes First Step Toward Sweeping AI Law With New Safety and Liability Rules",
    "link": "https://decrypt.co/385708/china-ai-law-safety-liability-rules",
    "source": "decrypt.co",
    "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-28 20:04",
-   "ts": 1798488262,
-   "title": "Strategy pauses Bitcoin purchases after eight weeks and buys back $243 million of preferred stock",
-   "link": "https://cryptoslate.com/strategy-pauses-bitcoin-purchases-after-eight-weeks-and-buys-back-243-million-of-preferred-stock/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "BTC/USDT"
-   ],
    "risk": [],
    "good": []
   },
@@ -197,18 +301,6 @@
    "title": "Gold faces worst year since 2013, Bitcoin braces for back-to-back annual losses",
    "link": "https://cointelegraph.com/news/gold-worst-year-since-2013-bitcoin-braces-back-to-back-annual-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-28 19:00",
-   "ts": 1798484449,
-   "title": "Bitcoin mining difficulty ends the year lower for the first time as miners struggle to cover power costs",
-   "link": "https://cryptoslate.com/bitcoin-mining-difficulty-ends-the-year-lower-for-the-first-time-as-miners-struggle-to-cover-power-costs/",
-   "source": "cryptoslate.com",
    "coins": [
     "BTC/USDT"
    ],
