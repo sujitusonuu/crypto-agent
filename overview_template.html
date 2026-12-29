@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My crypto agents</title>
+<meta name="description" content="What my paper-trading agents are doing right now">
+<style>
+:root { color-scheme: light dark;
+  --bg: #f2f6f9; --panel: #ffffff; --ink: #10263b; --soft: #55687a; --line: #d5dfe7; --sea: #dfebf3;
+  --up: #1c70d2; --down: #d9581a; --gain: #0b6e3b; --loss: #b92a2f; --a: #00897a; --b: #8250d6; }
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #0e1a26; --panel: #162636; --ink: #e8f0f6; --soft: #9db0c0; --line: #2a3d4f; --sea: #12283b;
+  --up: #5aa2f2; --down: #f0854d; --gain: #55c98a; --loss: #ff8b8b; --a: #1c9c8c; --b: #9a75e6; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 "Segoe UI Variable Text", "Avenir Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 960px; margin: 0 auto; padding: 28px 18px 48px; }
+h1 { font-size: clamp(28px, 6.4vw, 46px); line-height: 1.1; letter-spacing: -.025em; font-weight: 700; margin: 0 0 12px; max-width: 18em; text-wrap: balance; }
+h2 { font-size: 21px; line-height: 1.25; letter-spacing: -.01em; margin: 40px 0 4px; }
+h3 { font-size: 18px; margin: 0; }
+p { margin: 0; max-width: 62ch; }
+a { color: var(--up); text-underline-offset: 3px; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--up); outline-offset: 3px; border-radius: 4px; }
+.soft { color: var(--soft); } .small { font-size: 14px; } .num { font-variant-numeric: tabular-nums; }
+.gain { color: var(--gain); } .loss { color: var(--loss); }
+.when { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.sea { margin: 22px -18px 0; }
+.sea svg { display: block; width: 100%; height: auto; }
+.agents { display: grid; gap: 14px; margin-top: 14px; }
+@media (min-width: 760px) { .agents { grid-template-columns: 1fr 1fr; } .sea { margin-inline: 0; } }
+.agent { background: var(--panel); border-top: 4px solid var(--c); padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+.big { font-size: 38px; line-height: 1.05; font-weight: 700; letter-spacing: -.02em; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0; }
+.facts dt { font-size: 13px; color: var(--soft); line-height: 1.3; } .facts dd { margin: 2px 0 0; font-size: 18px; font-weight: 600; }
+.near { display: grid; grid-template-columns: auto 1fr auto; gap: 7px 12px; align-items: center; font-size: 14px; }
+.steps { display: flex; gap: 3px; } .steps i { height: 8px; flex: 1; border-radius: 2px; background: var(--line); } .steps i.on { background: var(--c); }
+.more { margin-top: auto; }
+.list { margin: 12px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.list li { border-bottom: 1px solid var(--line); padding: 12px 0; display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; }
+.list b { font-weight: 650; } .list .r { text-align: right; font-weight: 650; }
+.key { display: flex; gap: 18px; font-size: 14px; margin: 10px 0 4px; } .key span::before { content: ""; display: inline-block; width: 16px; height: 3px; vertical-align: middle; margin-right: 7px; background: var(--c); }
+.wrap { overflow-x: auto; } table { border-collapse: collapse; width: 100%; margin-top: 12px; } th, td { text-align: right; padding: 9px 0 9px 14px; border-bottom: 1px solid var(--line); } th:first-child, td:first-child { text-align: left; padding-left: 0; } th { font-size: 14px; font-weight: 500; color: var(--soft); vertical-align: bottom; }
+details { border-bottom: 1px solid var(--line); padding: 12px 0; } summary { cursor: pointer; font-weight: 600; } details p { margin-top: 6px; }
+.chart { position: relative; } .chart svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.tip { position: absolute; top: 4px; background: var(--panel); border: 1px solid var(--line); padding: 6px 10px; font-size: 13px; pointer-events: none; display: none; white-space: nowrap; }
+.warn { background: var(--panel); border-left: 4px solid var(--down); padding: 12px 14px; margin-top: 16px; }
+footer { margin-top: 40px; font-size: 14px; color: var(--soft); }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const D = /*__DATA__*/null;
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const pct = (x, d = 1) => { const v = x * 100, z = Math.abs(v) < 0.5 * 10 ** -d ? 0 : v; return (z > 0 ? '+' : z < 0 ? '\u2212' : '') + Math.abs(z).toFixed(d) + '%'; };
+const cls = x => x > 0.00005 ? 'gain' : x < -0.00005 ? 'loss' : '';
+const usd = x => '$' + Math.round(x).toLocaleString('en-IN');
+const px = x => { x = +x; return x >= 100 ? x.toLocaleString('en-IN', {maximumFractionDigits: 0}) : x >= 1 ? x.toFixed(2) : x.toPrecision(3); };
+const T = {timeZone: 'Asia/Kolkata'};
+const clock = d => d.toLocaleString('en-IN', {...T, hour: 'numeric', minute: '2-digit', hour12: true});
+const day = d => d.toLocaleString('en-IN', {...T, day: 'numeric', month: 'short'});
+const utc = s => new Date(String(s).slice(0, 16).replace(' ', 'T') + ':00Z');
+const coin = s => esc(s.replace('/USDT', ''));
+const A = D.agents, H4 = 144e5;
+const COLOR = {'': 'var(--a)', twoway: 'var(--b)'};
+const WHAT = {'': 'Only buys. Waits for a clearly rising market.', twoway: 'Buys rising coins and shorts falling ones, so it trades more often.'};
+const open = A.flatMap(a => a.positions.map(p => ({...p, a})));
+
+/* plain words for the rules */
+function why(a) {
+  const w = a.why; if (!w) return 'Still learning its first strategy.';
+  const ok = w.allowed, can = Object.keys(ok).filter(k => ok[k]);
+  if (!can.length) {
+    const m = w.market.filter(x => !x.ok), t = n => m.find(x => x.name.toLowerCase().includes(n)), out = [];
+    if (t('btc in an up')) { const g = (t('btc in an up').detail.match(/\(([-+][\d.]+%)\)/) || [])[1]; out.push('Bitcoin must rise above its trend line' + (g ? ` (it is ${g.replace(/^[-+]/, '')} below)` : '')); }
+    if (t('coins rising')) out.push('more coins must be rising');
+    if (t('mood')) out.push('the market mood must change');
+    return out.length ? 'Waiting because ' + out.join(', and ') + '.' : 'Waiting because the market conditions are not right yet.';
+  }
+  const miss = {}; w.coins.filter(c => ok[c.side]).forEach(c => c.checks.forEach(k => { if (!k.ok) miss[k.name] = (miss[k.name] || 0) + 1; }));
+  const top = Object.entries(miss).sort((x, y) => y[1] - x[1])[0];
+  const say = {Volume: 'trading is too quiet right now', 'New high': 'no coin has broken to a new high', 'New high or low': 'no coin has broken out of its recent range', Momentum: 'prices are not moving strongly enough',
+    Trend: 'no clear trend yet', 'Calm enough': 'prices are swinging too wildly', 'Own long-term trend': 'coins are on the wrong side of their trend', Dip: 'no coin has dipped enough', 'Dip or spike': 'no coin has moved far enough'};
+  const way = can.length > 1 ? 'It may buy or short' : can[0] === '1' ? 'It may buy' : 'It may short falling coins';
+  return top ? `${way}, but ${say[top[0]] || 'not every rule is met'}.` : `${way}, and is checking every coin.`;
+}
+function near(a) {
+  if (!a.why) return '';
+  const held = new Set(a.positions.map(p => p.coin)), n = c => c.checks.filter(k => k.ok).length / c.checks.length;
+  const rows = a.why.coins.filter(c => !held.has(c.coin)).sort((x, y) => n(y) - n(x)).slice(0, 3);
+  return `<div><p class="small soft" style="margin-bottom:7px">Coins closest to a trade</p><div class="near">${rows.map(c => { const k = c.checks.filter(q => q.ok).length, m = c.checks.length;
+    return `<b>${coin(c.coin)}</b><span class="steps" role="img" aria-label="${k} of ${m} rules met">${c.checks.map((_, i) => `<i class="${i < k ? 'on' : ''}"></i>`).join('')}</span><span class="num soft">${k} of ${m} rules</span>`; }).join('')}</div></div>`;
+}
+/* the market as a waterline: each coin above or below its own trend */
+function sea(el) {
+  const c = D.trend.slice().sort((a, b) => b.gap - a.gap), W = Math.max(330, el.clientWidth), pad = 18, top = 34, bot = 46;
+  const hi = Math.max(.02, ...c.map(x => x.gap)), lo = Math.min(-.02, ...c.map(x => x.gap)), H = W < 600 ? 250 : 270;
+  const Y = v => top + (H - top - bot) * (hi - v) / (hi - lo), y0 = Y(0), s = (W - 2 * pad) / c.length;
+  let g = `<rect x="0" y="${y0}" width="${W}" height="${H - y0}" fill="var(--sea)"/><line x1="0" x2="${W}" y1="${y0}" y2="${y0}" stroke="var(--ink)" stroke-width="2"/>`;
+  g += `<text x="${pad}" y="${y0 - 10}" font-size="13" fill="var(--soft)">Trend line (40-day average)</text>`;
+  c.forEach((k, i) => { const x = pad + s * (i + .5), y = Y(k.gap), up = k.gap >= 0, col = up ? 'var(--up)' : 'var(--down)', d = up ? -1 : 1;
+    g += `<line x1="${x}" x2="${x}" y1="${y0}" y2="${y}" stroke="${col}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="6" fill="${col}"/>`;
+    g += `<text x="${x}" y="${y + d * (up ? 25 : 20)}" text-anchor="middle" font-size="${W < 600 ? 11.5 : 14}" font-weight="650" fill="var(--ink)">${coin(k.coin)}</text><text x="${x}" y="${y + d * (up ? 11 : 34)}" text-anchor="middle" font-size="${W < 600 ? 11 : 13}" fill="var(--soft)">${pct(k.gap, W < 600 ? 0 : 1)}</text>`; });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H + 8}" role="img" aria-label="Distance of each coin from its trend line: ${c.map(k => coin(k.coin) + ' ' + pct(k.gap)).join(', ')}">${g}</svg>`;
+}
+function growth(el) {
+  const S = A.map(a => ({n: a.label, c: COLOR[a.profile], p: a.equity_curve.map(r => ({x: +utc(r.t) + H4, y: r.v / a.start_capital - 1}))})).filter(s => s.p.length);
+  const all = S.flatMap(s => s.p), W = Math.max(320, el.clientWidth), H = 220, L = 52, R = 12, x0 = Math.min(...all.map(p => p.x)), x1 = Math.max(...all.map(p => p.x)) || x0 + 1;
+  let lo = Math.min(-.01, ...all.map(p => p.y)), hi = Math.max(.01, ...all.map(p => p.y)); const X = v => L + (W - L - R) * (v - x0) / (x1 - x0 || 1), Y = v => 12 + (H - 40) * (hi - v) / (hi - lo);
+  let g = [lo, 0, hi].map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="12" fill="var(--soft)">${pct(v)}</text>`).join('');
+  g += `<text x="${L}" y="${H - 6}" font-size="12" fill="var(--soft)">${day(new Date(x0))}</text><text x="${W - R}" y="${H - 6}" text-anchor="end" font-size="12" fill="var(--soft)">${day(new Date(x1))}</text>`;
+  S.forEach(s => { g += `<path d="${s.p.map((p, i) => (i ? 'L' : 'M') + X(p.x).toFixed(1) + ' ' + Y(p.y).toFixed(1)).join('')}" fill="none" stroke="${s.c}" stroke-width="2"/>`; });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Profit of each agent over time">${g}<line class="h" y1="12" y2="${H - 28}" stroke="var(--soft)" visibility="hidden"/></svg><div class="tip"></div>`;
+  const svg = el.firstChild, tip = el.lastChild, h = svg.querySelector('.h');
+  svg.onpointermove = e => { const r = svg.getBoundingClientRect(), v = x0 + ((e.clientX - r.left) * W / r.width - L) / (W - L - R) * (x1 - x0), at = Math.min(x1, Math.max(x0, v));
+    h.setAttribute('x1', X(at)); h.setAttribute('x2', X(at)); h.setAttribute('visibility', 'visible');
+    tip.innerHTML = `<b>${day(new Date(at))}, ${clock(new Date(at))}</b>` + S.map(s => { const q = s.p.filter(p => p.x <= at).pop(); return q ? `<br>${esc(s.n)}: ${pct(q.y, 2)}` : ''; }).join('');
+    tip.style.display = 'block'; tip.style.left = Math.min(r.width - tip.offsetWidth, Math.max(0, X(at) * r.width / W + 10)) + 'px'; };
+  svg.onpointerleave = () => { tip.style.display = 'none'; h.setAttribute('visibility', 'hidden'); };
+}
+const RESULT = {'TP HIT': 'reached its profit target', 'SL HIT': 'stopped to limit the loss', 'EXIT - trend reversal': 'trend turned', 'EXIT - time limit': 'time limit reached'};
+function render() {
+  const now = Date.now(), upd = new Date(D.updated), next = new Date(Math.floor((now - 3e5) / H4 + 1) * H4 + 3e5), late = now - upd > H4 + 40 * 6e4;
+  const under = D.trend.filter(t => t.gap < 0).length, n = D.trend.length, closed = A.flatMap(a => a.signals.filter(s => s.status === 'CLOSED').map(s => ({...s, a}))).sort((x, y) => y.closed_utc.localeCompare(x.closed_utc));
+  const head = open.length ? `${open.length} paper trade${open.length > 1 ? 's are' : ' is'} open` : 'Both agents are waiting for a good moment';
+  const mkt = under === n ? `All ${n} coins are below their trend line, so the market is falling.` : under === 0 ? `All ${n} coins are above their trend line, so the market is rising.` : `${under} of ${n} coins are below their trend line, so the market is ${under > n / 2 ? 'mostly falling' : 'mostly rising'}.`;
+  const lessons = A.filter(a => a.reality);
+  document.getElementById('app').innerHTML = `
+  <h1>${head}</h1><p>${mkt}</p>
+  <div class="when small soft"><span>Updated ${day(upd)}, ${clock(upd)}</span><span>Next update about ${clock(next)}</span><span>Practice money only</span></div>
+  ${late ? '<p class="warn">This page is late: a new update should have arrived already. The agents try again by themselves.</p>' : ''}
+  <div class="sea" id="sea"></div>
+  <h2>Your two agents</h2><p class="soft">Each one started with $10,000 of practice money.</p>
+  <div class="agents">${A.map(a => { const o = a.overall, r = a.equity / a.start_capital - 1; return `<section class="agent" style="--c:${COLOR[a.profile]}">
+    <div><h3>${esc(a.label)}</h3><p class="small soft">${WHAT[a.profile] || ''}</p></div>
+    <div><div class="big num ${cls(r)}">${pct(r, 2)}</div><p class="small soft num">${usd(a.equity)} now</p></div>
+    <dl class="facts num"><div><dt>Finished trades</dt><dd>${o.trades}</dd></div><div><dt>Won</dt><dd>${o.trades ? o.wins + ' of ' + o.trades : '\u2013'}</dd></div><div><dt>Profit after Indian tax</dt><dd class="${cls(o.pnl_after_tax)}">${o.trades ? pct(o.pnl_after_tax / a.start_capital, 1) : '\u2013'}</dd></div></dl>
+    <p>${a.positions.length ? 'Holding ' + a.positions.map(p => coin(p.coin) + (p.side === 'SHORT' ? ' (short)' : '')).join(', ') + '.' : why(a)}</p>
+    ${near(a)}<p class="more small"><a href="${esc(a.page)}">All details of the ${esc(a.label.toLowerCase())}</a></p></section>`; }).join('')}</div>
+  ${open.length ? `<h2>Open trades</h2><ul class="list num">${open.map(p => `<li><span><b>${p.side === 'SHORT' ? 'Short' : 'Bought'} ${coin(p.coin)}</b> at ${px(p.entry)}</span><span class="r ${cls(p.pnl)}">${pct(p.pnl / p.cost)}</span><span class="small soft">Now ${px(p.price)}. Stops at ${px(p.stop)}${p.tp ? ', target ' + px(p.tp) : ''}.</span><span class="small soft">${esc(p.a.label)}</span></li>`).join('')}</ul>` : ''}
+  <h2>Finished trades</h2>${closed.length ? `<ul class="list num">${closed.slice(0, 8).map(s => `<li><span><b>${s.side === 'SHORT' ? 'Short' : 'Bought'} ${coin(s.coin)}</b>, ${RESULT[s.result] || 'closed'}</span><span class="r ${cls(+s.pnl_pct)}">${pct(s.pnl_pct / 100)}</span><span class="small soft">${day(utc(s.closed_utc))}, ${clock(utc(s.closed_utc))}. Held ${esc(s.hours_held)} hours.</span><span class="small soft">${esc(s.a.label)}</span></li>`).join('')}</ul>` : '<p class="soft">None yet. The first one appears here and on Telegram.</p>'}
+  ${closed.length || open.length ? `<h2>Profit over time</h2><div class="key">${A.map(a => `<span style="--c:${COLOR[a.profile]}">${esc(a.label)}</span>`).join('')}</div><div class="chart" id="growth"></div>` : ''}
+  ${lessons.length ? `<h2>What to expect</h2><p class="soft">Results of replaying three past years (${esc(lessons[0].reality.period)}), always on prices the agent had not seen.</p>
+  <div class="wrap"><table class="num"><tr><th></th><th>Typical profit</th><th>After Indian tax</th><th>Deepest fall</th></tr>${lessons.map(a => { const r = a.reality; return `<tr><td>${esc(a.label)}</td><td>${pct(r.agent_return, 0)}</td><td class="${cls(r.agent_after_tax)}">${r.agent_after_tax == null ? '\u2013' : 'about ' + pct(r.agent_after_tax, 0)}</td><td>${pct(-r.agent_drawdown, 0)}</td></tr>`; }).join('')}<tr><td>Just holding Bitcoin</td><td>${pct(lessons[0].reality.btc_return, 0)}</td><td>about ${pct(lessons[0].reality.btc_return * .688, 0)}</td><td>${pct(-lessons[0].reality.btc_drawdown, 0)}</td></tr></table></div>
+  <p class="small soft" style="margin-top:10px">Tax takes 31.2% of every winning crypto trade and gives nothing back for losing ones. Futures may be taxed differently. Past results do not promise future ones.</p>` : ''}
+  <h2>Words used here</h2>
+  <details><summary>Trend line</summary><p>The average price of the last 40 days or so. Above it a coin is rising, below it falling. Each agent also uses its own version of this line.</p></details>
+  <details><summary>Short</summary><p>A trade that earns when the price falls and loses when it rises. In real life it needs a futures account.</p></details>
+  <details><summary>Stop and target</summary><p>The stop closes a losing trade before the loss grows. The target closes a winning trade at a planned profit.</p></details>
+  <footer>Not financial advice. Prices from Binance, in US dollars. Times are Indian time.</footer>`;
+  sea(document.getElementById('sea')); const gr = document.getElementById('growth'); if (gr) growth(gr);
+}
+render(); let rz, w0 = innerWidth; addEventListener('resize', () => { if (innerWidth === w0) return; w0 = innerWidth; clearTimeout(rz); rz = setTimeout(render, 200); });
+</script>
+</body>
+</html>

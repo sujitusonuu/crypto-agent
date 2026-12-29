@@ -7,5 +7,6 @@
  "agent_high": 0.22,
  "agent_drawdown": 0.29,
  "btc_return": 0.14,
- "btc_drawdown": 0.66
+ "btc_drawdown": 0.66,
+ "agent_after_tax": -0.38
 }

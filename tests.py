@@ -12,7 +12,7 @@ import tempfile
 import textwrap
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-FILES = [f for f in os.listdir(ROOT) if f.endswith(".py") or f in ("config.json", "dashboard_template.html") or f.startswith("reality_check")]
+FILES = [f for f in os.listdir(ROOT) if f.endswith(".py") or f in ("config.json", "dashboard_template.html", "overview_template.html") or f.startswith("reality_check")]
 
 
 def run_isolated(code):
@@ -366,7 +366,7 @@ learner.save_json(learner.CHAMPION, {'genome': g, 'rules': 'r', 'promoted_at': '
 for k in range(ds.n - 60, ds.n): paper.step(truncated(ds, k + 1), cfg)
 dashboard.build(cfg, ds)
 '''
-snap = lambda: {f: hashlib.md5(open(f, 'rb').read()).hexdigest() for f in glob.glob('**/*', recursive=True) if os.path.isfile(f) and '__pycache__' not in f}
+snap = lambda: {f: hashlib.md5(open(f, 'rb').read()).hexdigest() for f in glob.glob('**/*', recursive=True) if os.path.isfile(f) and '__pycache__' not in f and f != 'site/index.html'}   # the overview shows both
 def go(p): subprocess.run([sys.executable, '-c', code], env={**os.environ, 'AGENT_PROFILE': p}, check=True)
 go(''); a = snap(); go('twoway'); b = snap()
 assert all(b[f] == h for f, h in a.items()), [f for f, h in a.items() if b.get(f) != h]
@@ -374,7 +374,7 @@ new = [f for f in b if f not in a]
 assert new and all('twoway' in f.lower() for f in new), new
 go(''); c = snap()
 assert all(c[f] == b[f] for f in new), 'main agent changed the two-way agent'
-assert 'Two-way agent' in open('site/index.html').read() and 'Main agent' in open('site/twoway.html').read()
+page = open('site/index.html').read(); assert 'Two-way agent' in page and 'Main agent' in page and 'Main agent' in open('site/twoway.html').read()
 """,
 
 "each agent keeps its direction: only the two-way agent may short": PRELUDE + """
@@ -441,6 +441,7 @@ import dashboard
 out = dashboard.build(cfg, synthetic_dataset(cfg))
 html = open(out, encoding='utf-8').read()
 assert '/*__DATA__*/' not in html and len(html) > 5000
+html = open('site/index.html', encoding='utf-8').read(); assert '/*__DATA__*/' not in html and '"trend": [{' in html
 """,
 }
 

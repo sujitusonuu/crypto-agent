@@ -171,7 +171,7 @@ function render() {
   const app = document.getElementById('app'), o = D.overall, ret = D.equity / D.start_capital - 1;
   const holding = D.positions.length ? `Holding ${D.positions.map(p => esc(p.coin)).join(', ')}` : 'In cash - waiting for a signal';
   app.appendChild($(`<header>
-    <div><h1>Crypto Agent Dashboard: ${esc(D.label)}</h1>
+    <div><a href="index.html" style="color:var(--series-1)">Back to the overview</a><h1>${esc(D.label)}: all details</h1>
     <div class="muted small">Self-learning paper trading · Binance top-10 coins · ${esc(D.timeframe)} candles · virtual money only</div></div>
     <div style="text-align:right"><span class="badge"><span class="dot" style="background:${D.positions.length ? 'var(--series-1)' : 'var(--good)'}"></span>${holding}</span>
     <div class="muted small" style="margin-top:6px">Updated ${esc(D.updated_ist)} IST · next candle closes ${esc(D.next_ist)} IST</div></div></header>`));

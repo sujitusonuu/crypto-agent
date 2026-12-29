@@ -37,7 +37,7 @@ def agents(cfg, price):
         eq = st["cash"] + sum(position_value(p, price.get(s, p["entry"])) for s, p in st["positions"].items()) if st else cap
         wins = sum(float(r["pnl_pct"]) > 0 for r in rows)
         out.append({"name": label(name), "profile": name,
-                    "page": f"{name}.html" if name else "index.html", "return": eq / cap - 1,
+                    "page": f"{name or 'main'}.html", "return": eq / cap - 1,
                     "after_tax": ledger.after_tax([float(r["pnl_usd"]) for r in rows]) / cap, "trades": len(rows),
                     "win_rate": wins / len(rows) if rows else None,
                     "avg_pct": sum(float(r["pnl_pct"]) for r in rows) / len(rows) if rows else None,
@@ -116,14 +116,33 @@ def collect(cfg, ds=None):
     }
 
 
-def build(cfg, ds=None):
-    data = collect(cfg, ds)
-    os.makedirs(SITE, exist_ok=True)
-    with open(os.path.join(ROOT, "dashboard_template.html"), encoding="utf-8") as f:
+def _write(template, page, data):
+    with open(os.path.join(ROOT, template), encoding="utf-8") as f:
         tpl = f.read()
     blob = json.dumps(data, default=float).replace("</", "<\\/")
-    out = os.path.join(SITE, PAGE)
+    out = os.path.join(SITE, page)
     with open(out, "w", encoding="utf-8") as f:
         f.write(tpl.replace("/*__DATA__*/null", blob))
+    return out
+
+
+def build(cfg, ds=None):
+    """Writes this agent's detail page and refreshes index.html, the simple overview of all agents."""
+    ds = ds or load_dataset(cfg)
+    data = collect(cfg, ds)
+    os.makedirs(SITE, exist_ok=True)
+    out = _write("dashboard_template.html", PAGE, data)
+    part = {k: data[k] for k in ("label", "profile", "equity", "start_capital", "positions", "overall", "equity_curve", "why", "reality")}
+    part.update(page=PAGE, signals=data["signals"][-30:])
+    with open(os.path.join(SITE, f"overview_{PROFILE or 'main'}.json"), "w") as f:
+        json.dump(part, f, default=float)
+    parts = [load_json(os.path.join(SITE, f"overview_{n or 'main'}.json"), None) for n in ["", *cfg.get("profiles", {})]]
+    trend = []
+    for s in ds.symbols:
+        c, e = float(ds.c[s][-1]), float(ds.ind(s, "ema", 240)[-1])
+        if c == c and e == e:
+            trend.append({"coin": s, "gap": c / e - 1})
+    _write("overview_template.html", "index.html", {"agents": [p for p in parts if p], "trend": trend,
+                                                    "updated": int(datetime.now(timezone.utc).timestamp() * 1000)})
     open(os.path.join(SITE, ".nojekyll"), "w").close()
     return out

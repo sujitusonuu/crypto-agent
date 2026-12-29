@@ -160,6 +160,12 @@ def agent_cycle(cfg, ex=None, offline_ds=None):
             ast["telegram_hello"] = True
             save_json(AGENT_STATE, ast)
 
+    if notify.enabled() and not PROFILE and not ast.get("dashboard_link"):
+        if notify.send("📊 <b>Your new dashboard is ready</b>\nBoth agents on one simple page, updated after every 4-hour check:\n"
+                       f"{cfg.get('dashboard_url', '')}\n\n<i>If you still see the old page, reload it in two minutes.</i>"):
+            ast["dashboard_link"] = True
+            save_json(AGENT_STATE, ast)
+
     prices = live_prices(ex, ds.symbols) if ex else {}
     res = step(ds, cfg, prices)
     if res["status"] == "ok":

@@ -1,6 +1,6 @@
 """Lets several paper agents share the same code and price data but keep separate portfolios and records.
 
-AGENT_PROFILE unset    -> main agent:     models/, logs/, PERFORMANCE.md, site/index.html
+AGENT_PROFILE unset    -> main agent:     models/, logs/, PERFORMANCE.md, site/main.html
 AGENT_PROFILE=twoway   -> two-way agent:  models/twoway/, logs/twoway/, PERFORMANCE_TWOWAY.md, site/twoway.html
 Settings for a profile live in config.json under "profiles" and override the main ones.
 """
@@ -22,7 +22,7 @@ LABEL = label(PROFILE)
 MODEL_DIR = os.path.join(ROOT, "models", PROFILE) if PROFILE else os.path.join(ROOT, "models")
 LOG_DIR = os.path.join(ROOT, "logs", PROFILE) if PROFILE else os.path.join(ROOT, "logs")
 PERF = os.path.join(ROOT, f"PERFORMANCE_{PROFILE.upper()}.md" if PROFILE else "PERFORMANCE.md")
-PAGE = f"{PROFILE}.html" if PROFILE else "index.html"
+PAGE = f"{PROFILE or 'main'}.html"          # details of one agent; index.html is the overview of all
 REALITY = os.path.join(ROOT, f"reality_check_{PROFILE}.json" if PROFILE else "reality_check.json")
 
 
