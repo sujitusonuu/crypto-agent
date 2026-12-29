@@ -1,12 +1,14 @@
-# Crypto agent - performance
+# Crypto agent - performance (Main agent)
 
-_Updated 2026-12-29 11:40 UTC (last candle 2026-12-29 04:00 UTC). Paper trading with virtual money - not financial advice._
+_Updated 2026-12-29 15:01 UTC (last candle 2026-12-29 08:00 UTC). Paper trading with virtual money - not financial advice._
 
 ## Overall
 
-| Portfolio value | Total return | Closed trades | Wins | Losses | Win rate | Average per trade | Average win | Average loss | Realised P&L | Profit factor | TP hits | SL hits | Other exits |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| $10,000.00 | +0.00% | 0 | 0 | 0 | 0% | +0.00% | +0.00% | +0.00% | +$0.00 | 0.00 | 0 | 0 | 0 |
+| Portfolio value | Total return | Closed trades after tax* | Closed trades | Wins | Losses | Win rate | Average per trade | Average win | Average loss | Realised P&L | Profit factor | TP hits | SL hits | Other exits |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| $10,000.00 | +0.00% | +0.00% | 0 | 0 | 0 | 0% | +0.00% | +0.00% | +0.00% | +$0.00 | 0.00 | 0 | 0 | 0 |
+
+_* Indian tax rule for crypto: 31.2% on every winning trade, losses cannot be deducted._
 
 ## By coin
 

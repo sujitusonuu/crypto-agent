@@ -3,6 +3,8 @@ Champion strategy (promoted 2026-12-28 20:47 UTC):
    unseen-data test: return +2.3%, sharpe 1.86, win 59%, PF 2.88, trades 17
    strategies replaced so far: 2
 
+[Main agent]
+
 Paper portfolio: cash 10000.00, positions: none
 
 Recent learning decisions:
@@ -10,3 +12,15 @@ Recent learning decisions:
   2026-12-14 06:21 UTC  kept      champion still better/equal (unseen data 0.67 vs 0.57, training 1.13 vs 1.92)
   2026-12-21 17:51 UTC  kept      champion still better/equal (unseen data 1.04 vs 0.46, training 1.45 vs 1.99)
   2026-12-28 20:47 UTC  PROMOTED  challenger beat champion on unseen data (score 2.04 vs 1.55)
+
+Champion strategy (promoted 2026-12-29 13:51 UTC):
+   TREND: buy when EMA5 > EMA245 and 22-bar momentum > 0.8%; volume > 2.0x its 43-bar average; skip if volatility > 2.0%; only while >= 77% of coins are above EMA245; only while Fear & Greed is 46-90; the same rules upside down to SHORT falling coins; stop 6.0 ATR trailing; target 10.5 ATR; max hold 36 bars; no limit on coins held (10% of the portfolio each)
+   unseen-data test: return +28.8%, sharpe 4.43, win 61%, PF 4.31, trades 57
+   strategies replaced so far: 0
+
+[Two-way agent]
+
+Paper portfolio: cash 10000.00, positions: none
+
+Recent learning decisions:
+  2026-12-29 13:51 UTC  PROMOTED  first strategy

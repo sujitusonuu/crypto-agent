@@ -11,6 +11,7 @@
     "fng_filter": false,
     "fng_min": 0,
     "fng_max": 68,
+    "short": false,
     "mode": "breakout",
     "ema_fast": 11,
     "ema_slow": 208,

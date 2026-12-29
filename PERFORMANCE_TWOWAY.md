@@ -1,0 +1,29 @@
+# Crypto agent - performance (Two-way agent)
+
+_Updated 2026-12-29 15:01 UTC (last candle 2026-12-29 08:00 UTC). Paper trading with virtual money - not financial advice._
+
+## Overall
+
+| Portfolio value | Total return | Closed trades after tax* | Closed trades | Wins | Losses | Win rate | Average per trade | Average win | Average loss | Realised P&L | Profit factor | TP hits | SL hits | Other exits |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| $10,000.00 | +0.00% | +0.00% | 0 | 0 | 0 | 0% | +0.00% | +0.00% | +0.00% | +$0.00 | 0.00 | 0 | 0 | 0 |
+
+_* Indian tax rule for crypto: 31.2% on every winning trade, losses cannot be deducted._
+
+## By coin
+
+No closed trades yet.
+
+## Open positions
+
+None - holding $10,000.00 cash.
+
+## Current strategy
+
+TREND: buy when EMA5 > EMA245 and 22-bar momentum > 0.8%; volume > 2.0x its 43-bar average; skip if volatility > 2.0%; only while >= 77% of coins are above EMA245; only while Fear & Greed is 46-90; the same rules upside down to SHORT falling coins; stop 6.0 ATR trailing; target 10.5 ATR; max hold 36 bars; no limit on coins held (10% of the portfolio each)
+
+## Last 25 signals
+
+No signals yet.
+
+Full record: [logs/twoway/signals.csv](logs/twoway/signals.csv)
