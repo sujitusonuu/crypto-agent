@@ -1,0 +1,40 @@
+name: candle-timer
+
+# GitHub starts only a small part of the scheduled runs, so the agent keeps its own clock (see due.py).
+# The job below is held by the wait timer of its environment - no machine is used while it waits - and then starts
+# the agent. Set up once under Settings > Environments:  wait-long = 225 minutes,  wait-short = 20 minutes.
+on:
+  workflow_dispatch:
+    inputs:
+      wait:
+        description: "Which wait timer to use"
+        type: choice
+        options: [wait-short, wait-long]
+        default: wait-short
+
+permissions:
+  actions: write                 # only to start the crypto-agent workflow
+
+concurrency:
+  group: candle-timer
+  cancel-in-progress: true       # a newer timer replaces an older one, so there is never more than one
+
+jobs:
+  wake-agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: ${{ inputs.wait }}
+    steps:
+      - name: Start the agent
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TIMER_NAME: ${{ inputs.wait }}
+        run: |
+          created=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
+          waited=$(( ($(date +%s) - $(date -d "$created" +%s)) / 60 ))
+          echo "waited $waited minutes"
+          if [ "$waited" -lt 10 ]; then     # never loop without a real pause
+            echo "::error::Environment $TIMER_NAME has no wait timer (Settings > Environments). The clock stops here; the normal schedule still runs."
+            exit 1
+          fi
+          gh workflow run agent.yml -R "$GITHUB_REPOSITORY" --ref main -f timer=true

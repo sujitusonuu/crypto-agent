@@ -201,6 +201,8 @@ class Dataset:
             v = (vol / vol.rolling(n, min_periods=n).mean().replace(0, np.nan)).to_numpy()
         elif name == "donhi":  # highest high of the PREVIOUS n bars
             v = pd.Series(self.h[sym]).rolling(n).max().shift(1).to_numpy()
+        elif name == "donlo":  # lowest low of the PREVIOUS n bars
+            v = pd.Series(self.l[sym]).rolling(n).min().shift(1).to_numpy()
         else:
             raise ValueError(name)
         self._cache[key] = v

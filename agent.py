@@ -22,8 +22,9 @@ sys.path.insert(0, ROOT)
 
 from data import load_dataset, make_exchange, tf_to_ms, update_all  # noqa: E402
 from learner import CHAMPION, JOURNAL, MODEL_DIR, learn, load_json, save_json, upgrade_champion  # noqa: E402
-from strategy import backtest, describe  # noqa: E402
+from strategy import backtest, describe, position_value  # noqa: E402
 import notify  # noqa: E402
+from profile_paths import LABEL, PROFILE, apply_profile  # noqa: E402
 from html import escape as notify_esc  # noqa: E402
 
 AGENT_STATE = os.path.join(MODEL_DIR, "agent_state.json")
@@ -31,7 +32,7 @@ AGENT_STATE = os.path.join(MODEL_DIR, "agent_state.json")
 
 def load_cfg():
     with open(os.path.join(ROOT, "config.json")) as f:
-        return json.load(f)
+        return apply_profile(json.load(f))
 
 
 def fmt(m):
@@ -86,13 +87,14 @@ def weekly_summary(ds, cfg, ast):
         return False
     st = load_state(cfg)
     px = {s: float(ds.c[s][-1]) for s in ds.symbols}
-    eq = st["cash"] + sum(p["qty"] * px.get(s, p["entry"]) for s, p in st["positions"].items())
+    eq = st["cash"] + sum(position_value(p, px.get(s, p["entry"])) for s, p in st["positions"].items())
     o, _ = ledger.stats()
     now_ms = int(time.time() * 1000)
     pu = explain.punctuality(now_ms, tf_to_ms(cfg["timeframe"]))
     health = f"\nChecks this week: {pu['checked']} of {pu['total']} candles, typical delay {pu['delay_min']} min" if pu and pu["checked"] else ""
     ok = notify.send(f"📊 <b>Weekly summary</b>\nTotal profit: <b>{eq / cfg['starting_capital'] - 1:+.2%}</b> since start\n"
-                     f"Holding: {', '.join(st['positions']) or 'cash'}\n"
+                     f"Closed trades after Indian tax: <b>{o['pnl_after_tax'] / cfg['starting_capital']:+.2%}</b>\n"
+                     f"Holding: {', '.join(s + (' (short)' if p.get('side', 1) < 0 else '') for s, p in st['positions'].items()) or 'cash'}\n"
                      f"Win rate: <b>{o['win_rate']:.0%}</b> ({o['wins']}W/{o['losses']}L), average per trade {o['avg_pct']:+.2f}%\n\n"
                      f"{notify_esc(explain.headline(explain.explain(champ['genome'], ds)))}{health}\n\n"
                      f"{cfg.get('dashboard_url', '')}\n<i>Paper trading - not financial advice.</i>")
@@ -108,13 +110,24 @@ def agent_cycle(cfg, ex=None, offline_ds=None):
     ast = load_json(AGENT_STATE, {"last_learn": 0})
     if offline_ds is None:
         print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M')}] updating market data")
-        update_all(cfg, verbose=False)
         import market
-        news = market.update_news()
+        news = market.load_news() if PROFILE else market.update_news()   # the main agent just fetched it
         flagged = [n for n in news if n["risk"] and n["coins"]]
         print(f"  news: {len(news)} recent headlines, {len(flagged)} flagged as risk for a coin")
-        ds = load_dataset(cfg)
-        check_fresh(ds, cfg, load_state(cfg)["positions"])
+        for left in (2, 1, 0):         # just after the close a coin can be a few seconds late: look again before skipping it
+            update_all(cfg, verbose=False)
+            ds = load_dataset(cfg)
+            late = [s for s in ds.symbols if ds.c[s][-1] != ds.c[s][-1]]
+            try:
+                check_fresh(ds, cfg, load_state(cfg)["positions"])
+                if not late or not left:
+                    break
+            except RuntimeError as e:
+                if not left:
+                    raise
+                late = [str(e)]
+            print("  waiting for prices:", ", ".join(late))
+            time.sleep(30)
     else:
         ds = offline_ds
 
@@ -128,7 +141,7 @@ def agent_cycle(cfg, ex=None, offline_ds=None):
         reason = "scheduled re-learning"
     else:
         r = live_review(cfg)
-        if r and time.time() - ast["last_learn"] > 86400:
+        if r and time.time() - ast["last_learn"] > cfg["paper"].get("degrade_wait_days", 3) * 86400:
             reason = r
     if reason:
         entry = learn(ds, cfg, reason=reason)
@@ -142,7 +155,7 @@ def agent_cycle(cfg, ex=None, offline_ds=None):
 
     if notify.enabled() and not ast.get("telegram_hello"):
         champ = load_json(CHAMPION, None)
-        if notify.send("✅ <b>Crypto agent connected</b>\nYou will get a message for every buy, sell and strategy change.\n\n"
+        if notify.send(f"✅ <b>{LABEL} connected</b>\nYou will get a message for every trade and strategy change.\n\n"
                        f"Current strategy: {notify_esc(champ['rules']) if champ else 'none yet'}"):
             ast["telegram_hello"] = True
             save_json(AGENT_STATE, ast)
@@ -194,6 +207,7 @@ def cmd_status(cfg):
         print(f"   strategies replaced so far: {len(champ.get('history', []))}")
     else:
         print("No champion yet.")
+    print(f"\n[{LABEL}]")
     st = load_state(cfg)
     print(f"\nPaper portfolio: cash {st['cash']:.2f}, positions: {', '.join(st['positions']) or 'none'}")
     if os.path.exists(JOURNAL):
@@ -207,9 +221,12 @@ def cmd_status(cfg):
 def cmd_demo(cfg):
     """Full offline rehearsal on synthetic data: learn -> backtest -> several paper steps."""
     import shutil
+    from profile_paths import LOG_DIR
     from synthetic import synthetic_dataset
-    for d in ("models", "logs"):
-        shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True)
+    if PROFILE != "demo":
+        raise SystemExit("The demo starts from an empty memory, so it only runs as its own agent: set AGENT_PROFILE=demo first.")
+    for d in (MODEL_DIR, LOG_DIR):
+        shutil.rmtree(d, ignore_errors=True)
     cfg["learning"].update(population=24, generations=6, seed=7)
     ds_full = synthetic_dataset(cfg)
     print(f"Synthetic market: {len(ds_full.symbols)} coins, {ds_full.n} candles\n")

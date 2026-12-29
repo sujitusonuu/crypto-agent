@@ -12,7 +12,7 @@ import tempfile
 import textwrap
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-FILES = [f for f in os.listdir(ROOT) if f.endswith(".py") or f in ("config.json", "dashboard_template.html", "reality_check.json")]
+FILES = [f for f in os.listdir(ROOT) if f.endswith(".py") or f in ("config.json", "dashboard_template.html") or f.startswith("reality_check")]
 
 
 def run_isolated(code):
@@ -20,7 +20,7 @@ def run_isolated(code):
     try:
         for f in FILES:
             shutil.copy(os.path.join(ROOT, f), d)
-        env = {k: v for k, v in os.environ.items() if not k.startswith("TELEGRAM")}
+        env = {k: v for k, v in os.environ.items() if not k.startswith("TELEGRAM") and k != "AGENT_PROFILE"}
         r = subprocess.run([sys.executable, "-c", textwrap.dedent(code)], cwd=d, env=env,
                            capture_output=True, text=True, timeout=600)
         return r.returncode, (r.stdout + r.stderr).strip()
@@ -39,6 +39,24 @@ cfg = json.load(open('config.json'))
 """
 
 TESTS = {
+"fast backtest rules equal the one-candle rules the paper trader uses": PRELUDE + """
+from strategy import Signals
+ds = synthetic_dataset(cfg); rng = random.Random(6); n = yes = 0
+for i in range(60):
+    g = random_genome(rng); g['short'] = i % 3 > 0
+    if i % 2: g.update(vol_filter=False, htf_filter=False, max_atr_pct=1.0)
+    sig = Signals(g, ds)
+    for side in sig.sides:
+        score, out, ok = sig.arrays(1500, ds.n, side)
+        for t in range(1500 + i, ds.n, 157):
+            assert bool(ok[t - 1500]) == bool(sig.regime_ok(t, side))
+            for s in ds.symbols:
+                a, b = sig.entry_score(s, t, side), score[s][t - 1500]
+                assert (a is None) == (b != b) and (a is None or abs(a - b) < 1e-12), (g['mode'], side, s, t)
+                assert bool(out[s][t - 1500]) == bool(sig.exit_signal(s, t, side)); n += 1; yes += a is not None
+assert n > 10000 and yes > 500, (n, yes)
+""",
+
 "no look-ahead: changing future prices never changes past results": PRELUDE + """
 ds = synthetic_dataset(cfg); ds2 = copy.deepcopy(ds); ds2._cache = {}
 end = ds.n - 1500; r = np.random.default_rng(0)
@@ -51,6 +69,7 @@ for i in range(40):
     g = random_genome(rng)
     for k in ('vol_filter', 'htf_filter', 'breadth_filter', 'fng_filter'):
         if k in g: g[k] = (i + len(k)) % 2 == 0
+    g['short'] = i % 2 == 0
     bad += abs(backtest(g, ds, 400, end)['final_equity'] - backtest(g, ds2, 400, end)['final_equity']) > 1e-6
 assert bad == 0, f"{bad}/40 strategies changed"
 """,
@@ -87,37 +106,62 @@ expected = (1 - 0.001) ** 2 * (1 - 0.0005) / (1 + 0.0005) - 1
 assert abs(t[6] - expected) < 1e-6, f"round trip {t[6]:.6f} vs expected {expected:.6f}"
 """,
 
-"paper trader makes the same trades as the backtest": PRELUDE + """
-import paper, ledger, learner
-ds = synthetic_dataset(cfg)
-g = normalize(random_genome(random.Random(11))); g.update(mode='breakout', don_len=30, mom_thresh=0.0, regime_filter=False, max_positions=3,
-    trail=True, use_tp=True, tp_atr=4.0, sl_atr=2.0, max_hold=40, vol_filter=False, htf_filter=False, breadth_filter=False, max_atr_pct=1.0, rsi_max=95)
-learner.save_json(learner.CHAMPION, {'genome': g, 'rules': 'test', 'promoted_at': 'T'})
-start = ds.n - 700
-st = paper.load_state(cfg)
-st['last_bar_ts'] = int(ds.ts[start - 1]); learner.save_json(paper.STATE, st)
-for k in range(start, ds.n):
-    paper.step(truncated(ds, k + 1), cfg)
-bt = backtest(g, ds, start, ds.n, cfg['starting_capital'], cfg['fee_rate'], cfg['slippage'], record=True)
-pt = [r for r in ledger._read() if r['status'] == 'CLOSED']
-st = paper.load_state(cfg)
-peq = st['cash'] + sum(p['qty'] * float(ds.c[s][-1]) for s, p in st['positions'].items())
-btn = len([t for t in bt['trade_list'] if t[7] != 'end'])
-diff = abs(peq / bt['final_equity'] - 1)
-assert abs(len(pt) - btn) <= max(2, 0.1 * btn), f"paper {len(pt)} trades vs backtest {btn}"
-assert diff < 0.03, f"paper equity {peq:.0f} vs backtest {bt['final_equity']:.0f} ({diff:.1%} apart)"
-print(f"paper {len(pt)} trades / equity {peq:.0f}; backtest {btn} trades / equity {bt['final_equity']:.0f}")
+"paper trader makes the same trades as the backtest, buying and shorting": PRELUDE + """
+import paper, ledger, learner, shutil
+ds = synthetic_dataset(cfg); done = []
+for i, (mode, short, trail) in enumerate([('breakout', False, True), ('breakout', True, True), ('trend', True, False), ('mean_reversion', True, True)]):
+    for d in ('models', 'logs'): shutil.rmtree(d, ignore_errors=True)
+    g = normalize(random_genome(random.Random(11))); g.update(mode=mode, short=short, trail=trail, don_len=30, mom_thresh=0.0, regime_filter=False,
+        use_tp=True, tp_atr=4.0, sl_atr=2.0, max_hold=40, vol_filter=False, htf_filter=False, breadth_filter=False, fng_filter=False, max_atr_pct=1.0, rsi_max=95, rsi_entry=30)
+    learner.save_json(learner.CHAMPION, {'genome': g, 'rules': 'test', 'promoted_at': 'T'})
+    start = ds.n - 500
+    st = paper.load_state(cfg); st['last_bar_ts'] = int(ds.ts[start - 1]); learner.save_json(paper.STATE, st)
+    for k in range(start, ds.n):
+        paper.step(truncated(ds, k + 1), cfg)
+    bt = backtest(g, ds, start, ds.n, cfg['starting_capital'], cfg['fee_rate'], cfg['slippage'], record=True)
+    pt = [r for r in ledger._read() if r['status'] == 'CLOSED']; st = paper.load_state(cfg)
+    peq = st['cash'] + sum(paper.position_value(p, float(ds.c[s][-1])) for s, p in st['positions'].items())
+    old = [t for t in bt['trade_list'] if t[7] != 'end']
+    diff = abs(peq / bt['final_equity'] - 1); shorts = sum(r['side'] == 'SHORT' for r in pt)
+    assert abs(len(pt) - len(old)) <= max(2, 0.1 * len(old)), f"{mode}: paper {len(pt)} trades vs backtest {len(old)}"
+    assert abs(shorts - sum(t[8] < 0 for t in old)) <= max(2, 0.1 * len(old)) and (shorts > 5) == short, (mode, shorts)
+    assert diff < 0.03, f"{mode}: paper equity {peq:.0f} vs backtest {bt['final_equity']:.0f} ({diff:.1%} apart)"
+    done.append(f"{mode} {len(pt)}/{len(old)} trades, {shorts} short, {diff:.2%} apart")
+print('paper vs backtest: ' + '; '.join(done))
 """,
 
-"a missed 4-hour run does not skip a stop-loss": PRELUDE + """
+"a short earns when the price falls, loses when it rises, and pays every cost": PRELUDE + """
+from strategy import SHORT_COST_PER_DAY, position_value, closing_value
+def run(path, **kw):
+    n = 400; c = np.full(n, 100.0); c[300:] = 90.0; c[301:] = path       # falls through the low at bar 300: short from bar 301
+    o = np.r_[c[0], c[:-1]]; o[301] = 90.0
+    d = Dataset({'BTC/USDT': pd.DataFrame({'ts': np.arange(n) * 14400000, 'open': o, 'high': np.maximum(o, c), 'low': np.minimum(o, c), 'close': c, 'volume': 1.0})}, '4h')
+    g = normalize(random_genome(random.Random(0))); g.update(mode='breakout', don_len=10, mom_len=6, mom_thresh=-0.05, rsi_max=101, regime_filter=False,
+        use_tp=False, trail=False, max_hold=5, sl_atr=50.0, vol_filter=False, htf_filter=False, breadth_filter=False, fng_filter=False, max_atr_pct=1.0, ema_slow=250, short=True)
+    g.update(kw)
+    return [t for t in backtest(g, d, 280, n, 10000, 0.001, 0.0005, record=True)['trade_list'] if t[8] < 0][0]
+def expected(exit_px, bars):
+    e, x = 90 * (1 - 0.0005), exit_px * (1 + 0.0005)
+    q = (1 - 0.001) / e
+    return q * (2 * e - x) - q * exit_px * SHORT_COST_PER_DAY / 6 * bars - q * x * 0.001 - 1
+down, flat, up = run(81.0), run(90.0), run(99.0)
+assert abs(down[6] - expected(81, 5)) < 1e-6 and 0.095 < down[6] < 0.1, down
+assert abs(flat[6] - expected(90, 5)) < 1e-6 and -0.0035 < flat[6] < -0.003, flat
+assert abs(up[6] - expected(99, 5)) < 1e-6 and -0.105 < up[6] < -0.1, up
+stopped = run(99.0, sl_atr=1.0); assert stopped[7] == 'stop' and stopped[6] < 0, stopped
+p = {'side': -1, 'qty': 1, 'entry': 100, 'held_cost': 0}
+assert position_value(p, 250) == 0 and closing_value(p, 250, 0.001) == 0      # can never lose more than its stake
+""",
+
+"a missed 4-hour run does not skip a stop-loss, long or short": PRELUDE + """
 import paper, ledger, learner
 ds = synthetic_dataset(cfg)
-g = normalize(random_genome(random.Random(11))); g.update(mode='breakout', don_len=30, mom_thresh=0.0, regime_filter=False, max_positions=3,
+g = normalize(random_genome(random.Random(11))); g.update(mode='breakout', short=True, don_len=30, mom_thresh=0.0, regime_filter=False, max_positions=3,
     trail=True, use_tp=False, sl_atr=1.5, max_hold=60, vol_filter=False, htf_filter=False, breadth_filter=False, max_atr_pct=1.0, rsi_max=95)
 learner.save_json(learner.CHAMPION, {'genome': g, 'rules': 'test', 'promoted_at': 'T'})
 start = ds.n - 700
 st = paper.load_state(cfg); st['last_bar_ts'] = int(ds.ts[start - 1]); learner.save_json(paper.STATE, st)
-k = start; missed = 0
+k = start; missed = 0; checked = {1: 0, -1: 0}
 while k < ds.n:                     # run only every 3rd candle, like a scheduler that skipped two runs
     before = {s: dict(p) for s, p in paper.load_state(cfg)['positions'].items()}
     prev_t = int(np.searchsorted(ds.ts, paper.load_state(cfg)['last_bar_ts']))
@@ -125,10 +169,13 @@ while k < ds.n:                     # run only every 3rd candle, like a schedule
     after = paper.load_state(cfg)['positions']
     for s, p in before.items():
         if s in after and after[s].get('opened_ts') == p.get('opened_ts'):
-            lows = ds.l[s][prev_t + 1:k + 1]
-            missed += int(len(lows) and np.nanmin(lows) <= p['stop'] * 0.9999)
+            lows, highs = ds.l[s][prev_t + 1:k + 1], ds.h[s][prev_t + 1:k + 1]
+            if len(lows) and prev_t > np.searchsorted(ds.ts, p['opened_ts']):
+                checked[p['side']] += 1
+                missed += int(np.nanmin(lows) <= p['stop'] * 0.9999 if p['side'] > 0 else np.nanmax(highs) >= p['stop'] * 1.0001)
     k += 3
 assert missed == 0, f"{missed} positions should already have been stopped out"
+assert min(checked.values()) > 20, checked
 """,
 
 "old saved strategies still load and behave the same": PRELUDE + """
@@ -147,6 +194,7 @@ ledger.open_signal('BBB/USDT', 10, 9, None, 100, 's'); ledger.close_signal('BBB/
 o, per = ledger.stats()
 assert o['trades'] == 3 and o['wins'] == 2 and abs(o['win_rate'] - 2/3) < 1e-9 and abs(o['pnl'] - 20) < 1e-9
 assert o['tp_hits'] == 1 and o['sl_hits'] == 1 and o['other_exits'] == 1
+assert abs(o['pnl_after_tax'] - (20 - 0.312 * 30)) < 1e-9 and ledger.after_tax([-5, -5]) == -10, 'wins are taxed, losses give nothing back'
 assert abs(o['avg_pct'] - 20/3) < 0.01 and abs(o['sum_pct'] - 20) < 1e-9 and o['avg_win_pct'] == 15 and o['avg_loss_pct'] == -10
 assert per['AAA/USDT']['win_rate'] == 0.5 and per['BBB/USDT']['pnl'] == 20
 """,
@@ -197,11 +245,15 @@ for i in range(60):
     if i % 2: g.update(vol_filter=False, htf_filter=False, max_atr_pct=1.0)
     sig = Signals(g, ds)
     for t in range(1700 + i, ds.n, 97):
-        ex = explain.explain(g, ds, t, sig)
-        assert all(m['ok'] for m in ex['market']) == bool(sig.regime_ok(t)), (g['mode'], t, ex['market'])
+        ex = explain.explain(g, ds, t, sig); explain.headline(ex)
+        ok = {side: bool(sig.regime_ok(t, side)) for side in sig.sides}
+        for side in sig.sides:
+            assert all(m['ok'] for m in ex['market'] if m['side'] == side) == ok[side], (g['mode'], t, ex['market'])
         for c in ex['coins']:
-            a = all(k['ok'] for k in c['checks']); b = sig.entry_score(c['coin'], t) is not None
+            a = all(k['ok'] for k in c['checks']); b = sig.entry_score(c['coin'], t, c['side']) is not None
             assert a == b, (g['mode'], c); yes += b
+            trade = any(ok[x] and sig.entry_score(c['coin'], t, x) is not None for x in sig.sides)
+            assert trade == (ok[c['side']] and a), ('a possible trade is not shown', g['mode'], c)
 assert yes > 200, yes
 """,
 
@@ -219,12 +271,57 @@ assert fails(ds, cfg, ['ETH/USDT'], now), 'missing price for a held coin accepte
 assert not fails(ds, cfg, [], now), 'a coin that is not held should not block the run'
 """,
 
+"a coin whose candle is seconds late is waited for, not skipped": PRELUDE + """
+import agent, data, market, paper, time
+full = synthetic_dataset(cfg); naps = []; tries = []
+time.sleep = naps.append; now = int(full.ts[-1]) + 4 * 3_600_000 + 61_000; time.time = lambda: now / 1000
+def load(c):
+    d = truncated(full, full.n); d.c = {s: v.copy() for s, v in d.c.items()}
+    if len(tries) == 1: d.c['SOL/USDT'][-1] = np.nan
+    if len(tries) == 2: d.ts = d.ts - 14_400_000
+    return d
+agent.update_all = lambda *a, **k: tries.append(1); agent.load_dataset = load; market.update_news = lambda: []
+agent.upgrade_champion = lambda *a: None; agent.learn = lambda *a, **k: {}; agent.weekly_summary = lambda *a: None
+seen = []; paper.step = lambda ds, c, p: seen.append(ds) or {'status': 'x', 'msg': 'ok'}
+agent.agent_cycle(cfg)
+assert len(tries) == 3 and naps == [30, 30] and seen[0].c['SOL/USDT'][-1] == seen[0].c['SOL/USDT'][-1], (tries, naps)
+""",
+
+"a trade is announced only after it is saved": PRELUDE + """
+import paper, ledger, learner, notify
+ds = synthetic_dataset(cfg); sent = []
+g = normalize(random_genome(random.Random(11))); g.update(mode='breakout', short=True, don_len=10, mom_thresh=-0.05, rsi_max=101, regime_filter=False,
+    vol_filter=False, htf_filter=False, breadth_filter=False, fng_filter=False, max_atr_pct=1.0)
+learner.save_json(learner.CHAMPION, {'genome': g, 'rules': 'r', 'promoted_at': 'T'})
+notify.send = lambda t: sent.append((t, len(paper.load_state(cfg)['positions'])))
+real = paper.save_json; paper.save_json = lambda *a: (_ for _ in ()).throw(OSError('disk full'))
+for k in range(ds.n - 60, ds.n):
+    try: paper.step(truncated(ds, k + 1), cfg)
+    except OSError: pass
+assert not sent, 'announced a trade that was never saved'
+paper.save_json = real
+for k in range(ds.n - 60, ds.n): paper.step(truncated(ds, k + 1), cfg)
+opened = [(t, n) for t, n in sent if 'BUY' in t or '>SHORT' in t]
+assert len(opened) > 3 and all(n > 0 for t, n in opened), len(opened)
+""",
+
 "a crash in the cloud fails the run instead of looking green": PRELUDE + """
 import agent
 agent.agent_cycle = lambda *a, **k: (_ for _ in ()).throw(ConnectionError('Binance down'))
 try: agent.cmd_paper(cfg, once=True)
 except ConnectionError: pass
 else: raise AssertionError('crash was hidden')
+""",
+
+"alerts: slowed down by Telegram means sent again, not lost": PRELUDE + """
+import io, time, urllib.error, notify
+os.environ.update(TELEGRAM_BOT_TOKEN='x', TELEGRAM_CHAT_ID='1'); calls = []; naps = []; time.sleep = naps.append
+def fake(chat, text):
+    calls.append(text)
+    if len(calls) == 1: raise urllib.error.HTTPError('u', 429, 'slow', {}, io.BytesIO(b'{"description": "Too Many Requests", "parameters": {"retry_after": 7}}'))
+    return True
+notify._send_to = fake
+assert notify.send('hello') and calls == ['hello', 'hello'] and naps == [8], (calls, naps)
 """,
 
 "weekly summary is sent once a week": PRELUDE + """
@@ -253,6 +350,90 @@ for k in range(ds.n - 200, ds.n):
     paper.step(truncated(ds, k + 1), cfg); st = paper.load_state(cfg); most = max(most, len(st['positions']))
     assert st['cash'] > -1e-6
 assert most >= 6, f'never held more than {most}'
+""",
+
+"the two agents never touch each other's portfolio or records": PRELUDE + """
+import subprocess, hashlib, glob, learner
+code = '''
+import json, os, random, sys
+import paper, learner, agent, dashboard
+from strategy import normalize, random_genome
+from synthetic import synthetic_dataset, truncated
+cfg = agent.load_cfg(); ds = synthetic_dataset(cfg)
+g = normalize(random_genome(random.Random(11))); g.update(mode='breakout', don_len=10, mom_thresh=-0.05, rsi_max=101, regime_filter=False,
+    vol_filter=False, htf_filter=False, breadth_filter=False, fng_filter=False, max_atr_pct=1.0)
+learner.save_json(learner.CHAMPION, {'genome': g, 'rules': 'r', 'promoted_at': 'T'})
+for k in range(ds.n - 60, ds.n): paper.step(truncated(ds, k + 1), cfg)
+dashboard.build(cfg, ds)
+'''
+snap = lambda: {f: hashlib.md5(open(f, 'rb').read()).hexdigest() for f in glob.glob('**/*', recursive=True) if os.path.isfile(f) and '__pycache__' not in f}
+def go(p): subprocess.run([sys.executable, '-c', code], env={**os.environ, 'AGENT_PROFILE': p}, check=True)
+go(''); a = snap(); go('twoway'); b = snap()
+assert all(b[f] == h for f, h in a.items()), [f for f, h in a.items() if b.get(f) != h]
+new = [f for f in b if f not in a]
+assert new and all('twoway' in f.lower() for f in new), new
+go(''); c = snap()
+assert all(c[f] == b[f] for f in new), 'main agent changed the two-way agent'
+assert 'Two-way agent' in open('site/index.html').read() and 'Main agent' in open('site/twoway.html').read()
+""",
+
+"each agent keeps its direction: only the two-way agent may short": PRELUDE + """
+import learner
+base = copy.deepcopy(cfg); ds = synthetic_dataset(cfg)
+for name, want in (('', False), ('twoway', True)):
+    c = copy.deepcopy(base)
+    if name: c['learning'].update(c['profiles'][name]['learning'])
+    c['learning'].update(population=16, generations=3, seed=1, workers=1, always_trade=True)
+    if os.path.exists(learner.CHAMPION): os.remove(learner.CHAMPION); os.remove(learner.HOF)
+    learner.learn(ds, c, verbose=False)
+    gs = [learner.load_json(learner.CHAMPION, None)['genome']] + [h['genome'] for h in learner.load_json(learner.HOF, [])]
+    assert len(gs) > 3 and all(g['short'] == want for g in gs), name
+""",
+
+"activity rule: long silent spells are measured and penalised": PRELUDE + """
+from strategy import fitness, metrics
+ds = synthetic_dataset(cfg); wk = 42
+tr = lambda t: ('X', t, t + 1, 1, 1, 1.0, 0.01, 'x')
+m = metrics(np.linspace(1e4, 1.1e4, wk * 10), [tr(500 + wk * i) for i in range(5)], ds, 1e4, start=500)
+assert m['active_weeks'] == 0.5, m['active_weeks']
+assert abs(fitness(m, 1, 1, .3) - fitness(m, 1, 1, .3, 0.9) - 2.0) < 1e-9
+""",
+
+"clock: checks every candle within minutes, even with late timers, slow runs, crashes and lost timers": PRELUDE + """
+import due
+from due import is_due, last_closed_open, next_timer, oldest_bar, until_ready, wait_ms
+M = 60_000; step = 240 * M; base = 1796515200000
+assert wait_ms(base + step - 10 * M, base - step, step) == 11 * M          # closes soon: wait for it
+assert wait_ms(base + step - 60 * M, base - step, step) == 0               # too far away
+assert next_timer(base + 3 * M, base - step, step) == 'wait-long' and next_timer(base + 3 * M, base - 2 * step, step) == 'wait-short'
+for name, bar, want in (('', 9, 0), ('twoway', 5, 5)):
+    os.makedirs(f'models/{name}', exist_ok=True); json.dump({'last_bar_ts': bar}, open(f'models/{name}/paper_state.json', 'w')); assert oldest_bar(cfg, '.') == want
+
+rng = random.Random(4); late = []; runs = 0
+for world in range(40):
+    now = base + rng.randrange(step); last = base - 2 * step; timer = now; end = base + 60 * step
+    cron = now + rng.randrange(2, 9) * 60 * M; first = True
+    while now < end:
+        now = max(now, min(timer, cron)); by_cron = cron <= timer                # whichever starts the agent next
+        if by_cron: cron = now + rng.randrange(2, 9) * 60 * M                    # GitHub starts the schedule every few hours
+        runs += 1
+        w = wait_ms(now, last, step); worked = is_due(now, last, step) or w > 0
+        if worked:
+            now += max(w, 2 * M)                                                 # packages and checks run while it waits
+            if rng.random() < 0.03: now += M                                     # this run crashed: nothing saved
+            else:
+                bar = last_closed_open(now, step); assert bar > last
+                if not first: late.append((now - bar - step) / M)
+                last = bar; first = False
+                now += rng.choice([1, 1, 1, 2, 9, 16]) * M                       # a learning run takes longer
+        if worked or timer <= now or by_cron and timer < now:
+            wait = {'wait-long': due.LONG_MS, 'wait-short': due.SHORT_MS}[next_timer(now, last, step)]
+            timer = now + wait + rng.choice([0, 0, 1, 2, 5]) * M                 # timers can fire a little late
+            if rng.random() < 0.01: timer = end                                  # lost: the backup must restart the clock
+late.sort()
+on_time = sum(x <= 5 for x in late) / len(late)
+assert len(late) > 40 * 55 and on_time > 0.9 and late[len(late) // 2] <= 2, (len(late), on_time, late[len(late) // 2])
+print(f"paper clock: {len(late)} candles, {on_time:.0%} checked within 5 min of closing, typically {late[len(late) // 2]:.0f} min")
 """,
 
 "dashboard builds without errors": PRELUDE + """

@@ -19,6 +19,7 @@
   "starting_capital": 10000,
   "fee_rate": 0.001,
   "slippage": 0.0005,
+  "tax_on_wins": 0.312,
   "learning": {
     "population": 80,
     "generations": 40,
@@ -32,7 +33,10 @@
     "relearn_every_days": 7,
     "workers": 0,
     "seed": null,
-    "min_holdout_trades": 12
+    "min_holdout_trades": 12,
+    "locked": {
+      "short": false
+    }
   },
   "paper": {
     "poll_buffer_seconds": 90,
@@ -40,5 +44,22 @@
     "degrade_profit_factor": 0.9
   },
   "news_veto": true,
-  "dashboard_url": "https://sujitusonuu.github.io/crypto-agent/"
+  "dashboard_url": "https://sujitusonuu.github.io/crypto-agent/",
+  "profiles": {
+    "twoway": {
+      "dashboard_url": "https://sujitusonuu.github.io/crypto-agent/twoway.html",
+      "learning": {
+        "min_trades": 200,
+        "min_active_weeks": 0.6,
+        "min_holdout_trades": 25,
+        "always_trade": true,
+        "locked": {
+          "short": true
+        }
+      },
+      "paper": {
+        "degrade_min_trades": 30
+      }
+    }
+  }
 }

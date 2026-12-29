@@ -5,13 +5,17 @@ PERFORMANCE.md    - overall and per-coin win rate and P&L, open positions, recen
 """
 import csv
 import html
+import json
 import os
 from datetime import datetime, timezone
 
+from profile_paths import LABEL, LOG_DIR, PERF, PROFILE
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
-LEDGER = os.path.join(ROOT, "logs", "signals.csv")
-PERF = os.path.join(ROOT, "PERFORMANCE.md")
-FIELDS = ["id", "status", "coin", "opened_utc", "entry", "stop_loss", "take_profit", "size_usd",
+LEDGER = os.path.join(LOG_DIR, "signals.csv")
+with open(os.path.join(ROOT, "config.json")) as f:
+    TAX = json.load(f).get("tax_on_wins", 0.0)      # India: 30% + 4% cess on every winning trade, nothing back for losses
+FIELDS = ["id", "status", "coin", "side", "opened_utc", "entry", "stop_loss", "take_profit", "size_usd",
           "closed_utc", "exit", "result", "pnl_usd", "pnl_pct", "hours_held", "strategy"]
 RESULT = {"stop": "SL HIT", "target": "TP HIT", "signal": "EXIT - trend reversal",
           "max_hold": "EXIT - time limit"}
@@ -48,10 +52,10 @@ def _fmt_px(x):
     return f"{x:,.2f}" if x >= 100 else f"{x:.4g}" if x >= 1 else f"{x:.5g}"
 
 
-def open_signal(coin, entry, stop, tp, size, strategy):
+def open_signal(coin, entry, stop, tp, size, strategy, side="LONG"):
     rows = _read()
     sid = str(len(rows) + 1)
-    rows.append({"id": sid, "status": "OPEN", "coin": coin, "opened_utc": now_utc(),
+    rows.append({"id": sid, "status": "OPEN", "coin": coin, "side": side, "opened_utc": now_utc(),
                  "entry": f"{entry:.8g}", "stop_loss": f"{stop:.8g}", "take_profit": f"{tp:.8g}" if tp else "",
                  "size_usd": f"{size:.2f}", "closed_utc": "", "exit": "", "result": "", "pnl_usd": "",
                  "pnl_pct": "", "hours_held": "", "strategy": strategy})
@@ -76,6 +80,11 @@ def close_signal(coin, exit_px, reason, pnl, pnl_pct, hours):
     return row
 
 
+def after_tax(pnls):
+    """Profit left if every winning trade is taxed and losing trades cannot be deducted."""
+    return sum(pnls) - TAX * sum(p for p in pnls if p > 0)
+
+
 def stats():
     """Overall and per-coin statistics from closed signals."""
     closed = [r for r in _read() if r["status"] == "CLOSED" and r["pnl_usd"] != ""]
@@ -92,7 +101,7 @@ def stats():
                 "avg_win_pct": sum(p for p in pc if p > 0) / wins if wins else 0.0,
                 "avg_loss_pct": sum(p for p in pc if p <= 0) / (n - wins) if n > wins else 0.0,
                 "best_pct": max(pc) if pc else 0.0, "worst_pct": min(pc) if pc else 0.0,
-                "pnl": sum(pnl), "tp_hits": sum(r["result"] == "TP HIT" for r in rows),
+                "pnl": sum(pnl), "pnl_after_tax": after_tax(pnl), "tp_hits": sum(r["result"] == "TP HIT" for r in rows),
                 "sl_hits": sum(r["result"] == "SL HIT" for r in rows),
                 "other_exits": sum(r["result"] not in ("TP HIT", "SL HIT") for r in rows),
                 "profit_factor": gains / losses if losses > 0 else (float("inf") if gains else 0.0),
@@ -114,18 +123,18 @@ def coin_line(coin):
 
 
 def write_performance(cash, equity, start_capital, open_positions, champ_rules, last_bar):
-    """open_positions: list of dicts coin, entry, stop, tp, qty, cost, price."""
+    """open_positions: list of dicts coin, side, entry, stop, tp, cost, price, value."""
     o, per = stats()
     rows = _read()
     pf = lambda x: "∞" if x == float("inf") else f"{x:.2f}"
-    L = ["# Crypto agent - performance", "",
+    L = [f"# Crypto agent - performance ({LABEL})", "",
          f"_Updated {now_utc()} UTC (last candle {last_bar} UTC). Paper trading with virtual money - not financial advice._", "",
          "## Overall", "",
-         "| Portfolio value | Total return | Closed trades | Wins | Losses | Win rate | Average per trade | Average win | Average loss | Realised P&L | Profit factor | TP hits | SL hits | Other exits |",
-         "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
-         f"| ${equity:,.2f} | {equity / start_capital - 1:+.2%} | {o['trades']} | {o['wins']} | {o['losses']} | "
+         "| Portfolio value | Total return | Closed trades after tax* | Closed trades | Wins | Losses | Win rate | Average per trade | Average win | Average loss | Realised P&L | Profit factor | TP hits | SL hits | Other exits |",
+         "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+         f"| ${equity:,.2f} | {equity / start_capital - 1:+.2%} | {o['pnl_after_tax'] / start_capital:+.2%} | {o['trades']} | {o['wins']} | {o['losses']} | "
          f"{o['win_rate']:.0%} | {o['avg_pct']:+.2f}% | {o['avg_win_pct']:+.2f}% | {o['avg_loss_pct']:+.2f}% | {money(o['pnl'])} | {pf(o['profit_factor'])} | {o['tp_hits']} | {o['sl_hits']} | {o['other_exits']} |",
-         "", "## By coin", ""]
+         "", f"_* Indian tax rule for crypto: {TAX:.1%} on every winning trade, losses cannot be deducted._", "", "## By coin", ""]
     if per:
         L += ["| Coin | Trades | Wins | Losses | Win rate | Average per trade | Sum of trades | Best | Worst | TP hits | SL hits |",
               "|---|---|---|---|---|---|---|---|---|---|---|"]
@@ -136,26 +145,26 @@ def write_performance(cash, equity, start_capital, open_positions, champ_rules, 
         L.append("No closed trades yet.")
     L += ["", "## Open positions", ""]
     if open_positions:
-        L += ["| Coin | Entry | Stop-loss | Take-profit | Now | Unrealised P&L |", "|---|---|---|---|---|---|"]
+        L += ["| Coin | Side | Entry | Stop-loss | Take-profit | Now | Unrealised P&L |", "|---|---|---|---|---|---|---|"]
         for p in open_positions:
-            u = p["qty"] * p["price"] - p["cost"]
-            L.append(f"| {p['coin']} | {_fmt_px(p['entry'])} | {_fmt_px(p['stop'])} | "
+            u = p["value"] - p["cost"]
+            L.append(f"| {p['coin']} | {'LONG' if p.get('side', 1) > 0 else 'SHORT'} | {_fmt_px(p['entry'])} | {_fmt_px(p['stop'])} | "
                      f"{_fmt_px(p['tp']) if p['tp'] else '-'} | {_fmt_px(p['price'])} | {money(u)} ({u / p['cost']:+.1%}) |")
     else:
         L.append(f"None - holding ${cash:,.2f} cash.")
     L += ["", "## Current strategy", "", champ_rules, "", "## Last 25 signals", ""]
     if rows:
-        L += ["| # | Coin | Opened (UTC) | Entry | SL | TP | Closed (UTC) | Exit | Result | P&L |",
-              "|---|---|---|---|---|---|---|---|---|---|"]
+        L += ["| # | Coin | Side | Opened (UTC) | Entry | SL | TP | Closed (UTC) | Exit | Result | P&L |",
+              "|---|---|---|---|---|---|---|---|---|---|---|"]
         for r in reversed(rows[-25:]):
             res = r["result"] or "OPEN"
             pnl = f"{money(float(r['pnl_usd']))} ({float(r['pnl_pct']):+.1f}%)" if r["pnl_usd"] else ""
-            L.append(f"| {r['id']} | {r['coin']} | {r['opened_utc']} | {_fmt_px(r['entry']) if r['entry'] else ''} | "
+            L.append(f"| {r['id']} | {r['coin']} | {r.get('side') or 'LONG'} | {r['opened_utc']} | {_fmt_px(r['entry']) if r['entry'] else ''} | "
                      f"{_fmt_px(r['stop_loss']) if r['stop_loss'] else ''} | {_fmt_px(r['take_profit']) if r['take_profit'] else '-'} | "
                      f"{r['closed_utc']} | {_fmt_px(r['exit']) if r['exit'] else ''} | {res} | {pnl} |")
     else:
         L.append("No signals yet.")
-    L += ["", "Full record: [logs/signals.csv](logs/signals.csv)", ""]
+    L += ["", f"Full record: [logs/{PROFILE + '/' if PROFILE else ''}signals.csv](logs/{PROFILE + '/' if PROFILE else ''}signals.csv)", ""]
     with open(PERF, "w", encoding="utf-8") as f:
         f.write("\n".join(L))
 

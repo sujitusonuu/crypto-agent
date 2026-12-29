@@ -10,10 +10,11 @@ import numpy as np
 import explain
 import ledger
 import market
+from profile_paths import LABEL, PAGE, PROFILE, REALITY, label
 from data import load_dataset, tf_to_ms
 from learner import CHAMPION, JOURNAL, ROOT, load_json
 from paper import EQUITY, STATE
-from strategy import backtest, normalize
+from strategy import backtest, normalize, position_value
 
 SITE = os.path.join(ROOT, "site")
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -24,6 +25,24 @@ def _csv(path):
         return []
     with open(path, newline="") as f:
         return list(csv.DictReader(f))
+
+
+def agents(cfg, price):
+    """One line per agent, so either page can compare them."""
+    out = []
+    for name in ["", *cfg.get("profiles", {})]:
+        st = load_json(os.path.join(ROOT, "models", name, "paper_state.json"), None)
+        cap = cfg.get("profiles", {}).get(name, {}).get("starting_capital", cfg["starting_capital"])
+        rows = [r for r in _csv(os.path.join(ROOT, "logs", name, "signals.csv")) if r["status"] == "CLOSED" and r["pnl_pct"]]
+        eq = st["cash"] + sum(position_value(p, price.get(s, p["entry"])) for s, p in st["positions"].items()) if st else cap
+        wins = sum(float(r["pnl_pct"]) > 0 for r in rows)
+        out.append({"name": label(name), "profile": name,
+                    "page": f"{name}.html" if name else "index.html", "return": eq / cap - 1,
+                    "after_tax": ledger.after_tax([float(r["pnl_usd"]) for r in rows]) / cap, "trades": len(rows),
+                    "win_rate": wins / len(rows) if rows else None,
+                    "avg_pct": sum(float(r["pnl_pct"]) for r in rows) / len(rows) if rows else None,
+                    "open": len(st["positions"]) if st else 0})
+    return out
 
 
 def collect(cfg, ds=None):
@@ -37,9 +56,10 @@ def collect(cfg, ds=None):
     positions = []
     for s, p in st.get("positions", {}).items():
         px = price.get(s, p["entry"])
-        positions.append({"coin": s, "opened": p.get("opened", ""), "entry": p["entry"], "price": px,
+        value = position_value(p, px)
+        positions.append({"coin": s, "side": "LONG" if p.get("side", 1) > 0 else "SHORT", "opened": p.get("opened", ""), "entry": p["entry"], "price": px,
                           "stop": p["stop"], "tp": p["tp"] if g and g["use_tp"] else None,
-                          "cost": p["cost"], "value": p["qty"] * px, "pnl": p["qty"] * px - p["cost"]})
+                          "cost": p["cost"], "value": value, "pnl": value - p["cost"]})
     equity = st["cash"] + sum(p["value"] for p in positions)
 
     overall, per = ledger.stats()
@@ -77,12 +97,13 @@ def collect(cfg, ds=None):
     nxt = datetime.fromtimestamp(((int(now.timestamp() * 1000) // step_ms) + 1) * step_ms / 1000, tz=timezone.utc)
     why = explain.explain(champ["genome"], ds) if champ else None
     return {
+        "label": LABEL, "profile": PROFILE, "agents": agents(cfg, price),
         "why": why, "why_text": explain.headline(why) if why else "",
         "health": explain.punctuality(int(now.timestamp() * 1000), step_ms),
-        "reality": load_json(os.path.join(ROOT, "reality_check.json"), None),
+        "reality": load_json(REALITY, None),
         "updated_utc": now.strftime("%Y-%m-%d %H:%M"), "updated_ist": now.astimezone(IST).strftime("%d %b %Y, %H:%M"),
         "next_ist": nxt.astimezone(IST).strftime("%d %b, %H:%M"), "last_candle": ds.date(t),
-        "start_capital": cfg["starting_capital"], "cash": st["cash"], "equity": equity,
+        "tax": ledger.TAX, "start_capital": cfg["starting_capital"], "cash": st["cash"], "equity": equity,
         "paper_started": st.get("started", ""), "positions": positions,
         "overall": fix(overall), "per_coin": {c: fix(v) for c, v in per.items()},
         "signals": signals, "equity_curve": [{"t": r["bar"], "v": float(r["equity"])} for r in eq_rows],
@@ -101,7 +122,7 @@ def build(cfg, ds=None):
     with open(os.path.join(ROOT, "dashboard_template.html"), encoding="utf-8") as f:
         tpl = f.read()
     blob = json.dumps(data, default=float).replace("</", "<\\/")
-    out = os.path.join(SITE, "index.html")
+    out = os.path.join(SITE, PAGE)
     with open(out, "w", encoding="utf-8") as f:
         f.write(tpl.replace("/*__DATA__*/null", blob))
     open(os.path.join(SITE, ".nojekyll"), "w").close()

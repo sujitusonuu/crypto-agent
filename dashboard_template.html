@@ -77,6 +77,8 @@ const money = (x) => (x < 0 ? '-' : '+') + '$' + Math.abs(x).toLocaleString('en-
 const usd = (x) => '$' + Number(x).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
 const pct = (x, d = 1) => (x >= 0 ? '+' : '') + (x * 100).toFixed(d) + '%';
 const px = (x) => { x = Number(x); if (!isFinite(x)) return '-'; return x >= 100 ? x.toLocaleString('en-US', {maximumFractionDigits: 2}) : x >= 1 ? x.toPrecision(5) : x.toPrecision(4); };
+const sideTag = (s) => s === 'SHORT' || s === -1 ? '<span class="badge" title="Earns if the price falls">▼ Short</span>' : '<span class="badge" title="Earns if the price rises">▲ Buy</span>';
+const ist = (s) => /^\d{4}-\d\d-\d\d \d\d:\d\d/.test(s || '') ? new Date(s.slice(0, 16).replace(' ', 'T') + ':00Z').toLocaleString('en-GB', {day: 'numeric', month: 'short', year: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata'}) : esc(s);
 const signCls = (x) => x > 0 ? 'color:var(--good-text)' : x < 0 ? 'color:var(--critical)' : '';
 
 function resultBadge(r) {
@@ -169,20 +171,26 @@ function render() {
   const app = document.getElementById('app'), o = D.overall, ret = D.equity / D.start_capital - 1;
   const holding = D.positions.length ? `Holding ${D.positions.map(p => esc(p.coin)).join(', ')}` : 'In cash - waiting for a signal';
   app.appendChild($(`<header>
-    <div><h1>Crypto Agent Dashboard</h1>
-    <div class="muted small">Self-learning paper-trading agent · Binance top-10 coins · ${esc(D.timeframe)} candles · virtual money only</div></div>
+    <div><h1>Crypto Agent Dashboard: ${esc(D.label)}</h1>
+    <div class="muted small">Self-learning paper trading · Binance top-10 coins · ${esc(D.timeframe)} candles · virtual money only</div></div>
     <div style="text-align:right"><span class="badge"><span class="dot" style="background:${D.positions.length ? 'var(--series-1)' : 'var(--good)'}"></span>${holding}</span>
     <div class="muted small" style="margin-top:6px">Updated ${esc(D.updated_ist)} IST · next candle closes ${esc(D.next_ist)} IST</div></div></header>`));
 
   const p1 = x => (x >= 0 ? '+' : '') + x.toFixed(1) + '%';
+  if (D.agents && D.agents.length > 1) app.appendChild($(`<section class="card"><h2>Compare the agents</h2><div class="scroll"><table>
+    <thead><tr><th>Agent</th><th class="num">Total profit</th><th class="num">After tax</th><th class="num">Closed trades</th><th class="num">Win rate</th><th class="num">Average per trade</th><th class="num">Open now</th></tr></thead><tbody>
+    ${D.agents.map(a => `<tr><td>${a.profile === D.profile ? `<b>${esc(a.name)}</b> <span class="muted small">(this page)</span>` : `<a href="${esc(a.page)}" style="color:var(--series-1);font-weight:600">${esc(a.name)}</a>`}</td>
+      <td class="num" style="${signCls(a.return)}">${pct(a.return, 2)}</td><td class="num" style="${signCls(a.after_tax)}">${pct(a.after_tax, 2)}</td><td class="num">${a.trades}</td><td class="num">${a.win_rate == null ? '-' : Math.round(a.win_rate * 100) + '%'}</td>
+      <td class="num">${a.avg_pct == null ? '-' : p1(a.avg_pct)}</td><td class="num">${a.open}</td></tr>`).join('')}</tbody></table></div>
+    <div class="muted small" style="margin-top:8px">Each agent has its own virtual $10,000. Main: only buys, very selective. Two-way: trades more often and also shorts falling coins, so it can trade in a falling market.</div></section>`));
   const k = (label, value, sub, style = '') => `<div class="card kpi"><div class="label">${label}</div><div class="value" style="${style}">${value}</div><div class="sub">${sub}</div></div>`;
   app.appendChild($(`<div class="grid kpis">
     ${k('Total profit', pct(ret, 2), 'whole portfolio, incl. open trades', signCls(ret))}
+    ${k('After Indian tax', pct(o.pnl_after_tax / D.start_capital, 2), `closed trades, ${(D.tax * 100).toFixed(1)}% on every win, losses not deductible`, signCls(o.pnl_after_tax))}
     ${k('Average per trade', o.trades ? p1(o.avg_pct) : '-', o.trades + ' closed trades', signCls(o.avg_pct))}
-    ${k('Average win / loss', o.trades ? `<span style="font-size:18px;white-space:nowrap"><span style="color:var(--good-text)">${p1(o.avg_win_pct)}</span> / <span style="color:var(--critical)">${p1(o.avg_loss_pct)}</span></span>` : '-', 'wins should be larger')}
+    ${k('Average win / loss', o.trades ? `<span style="font-size:18px;white-space:nowrap"><span style="color:var(--good-text)">${p1(o.avg_win_pct)}</span> / <span style="color:var(--critical)">${p1(o.avg_loss_pct)}</span></span>` : '-', o.trades ? 'profit factor ' + (o.profit_factor == null ? '∞' : o.profit_factor.toFixed(2)) + ' (above 1 = profit)' : 'wins should be larger')}
     ${k('Win rate', o.trades ? Math.round(o.win_rate * 100) + '%' : '-', o.wins + ' wins · ' + o.losses + ' losses')}
     ${k('TP / SL hits', `<span style="color:var(--good-text)">${o.tp_hits}</span> / <span style="color:var(--critical)">${o.sl_hits}</span>`, o.other_exits + ' other exits (trend / time)')}
-    ${k('Profit factor', o.trades ? (o.profit_factor == null ? '∞' : o.profit_factor.toFixed(2)) : '-', 'gross profit ÷ gross loss')}
   </div>`));
 
   // why is it (not) buying
@@ -190,13 +198,13 @@ function render() {
     const tick = k => k.ok ? '<span style="color:var(--good-text);font-weight:600">✔</span>' : '<span style="color:var(--critical);font-weight:600">✖</span>';
     const h = D.health, names = D.why.coins.length ? D.why.coins.reduce((a, c) => c.checks.length > a.length ? c.checks : a, []).map(k => k.name) : [];
     const rows = D.why.coins.slice().sort((a, b) => b.checks.filter(k => k.ok).length / b.checks.length - a.checks.filter(k => k.ok).length / a.checks.length);
-    app.appendChild($(`<section class="card"><h2>Why it is ${D.positions.length ? 'holding' : 'waiting'}: the buy checklist</h2>
+    app.appendChild($(`<section class="card"><h2>${D.positions.length ? 'What it is looking for next' : 'Why it is waiting'}: the trade checklist</h2>
       <p class="rules">${esc(D.why_text)}</p>
       <div style="margin:0 0 10px">${D.why.market.map(k => `<div>${tick(k)} <b>${esc(k.name)}</b> <span class="muted">${esc(k.detail)}</span></div>`).join('')}</div>
-      <div class="scroll"><table><thead><tr><th>Coin</th>${names.map(n => `<th>${esc(n)}</th>`).join('')}<th class="num">Rules met</th></tr></thead><tbody>
-      ${rows.map(c => `<tr><td><b>${esc(c.coin.replace('/USDT', ''))}</b></td>${names.map(n => { const k = c.checks.find(x => x.name === n); return k ? `<td>${tick(k)} <span class="muted small">${esc(k.detail)}</span></td>` : '<td>-</td>'; }).join('')}<td class="num">${c.checks.filter(k => k.ok).length} / ${c.checks.length}</td></tr>`).join('')}
+      <div class="scroll"><table><thead><tr><th>Coin</th>${D.why.both ? '<th>Closest to</th>' : ''}${names.map(n => `<th>${esc(n)}</th>`).join('')}<th class="num">Rules met</th></tr></thead><tbody>
+      ${rows.map(c => `<tr><td><b>${esc(c.coin.replace('/USDT', ''))}</b></td>${D.why.both ? '<td>' + sideTag(c.side) + '</td>' : ''}${names.map(n => { const k = c.checks.find(x => x.name === n); return k ? `<td>${tick(k)} <span class="muted small">${esc(k.detail)}</span></td>` : '<td>-</td>'; }).join('')}<td class="num">${c.checks.filter(k => k.ok).length} / ${c.checks.length}</td></tr>`).join('')}
       </tbody></table></div>
-      <div class="muted small" style="margin-top:8px">A coin is bought only when every market rule and all of its own rules are met.${h && h.checked ? ` Punctuality, last 7 days: ${h.checked} of ${h.total} candles checked, typical delay ${h.delay_min} min.` : ''}</div></section>`));
+      <div class="muted small" style="margin-top:8px">${D.why.both ? 'A coin is traded only when every market rule for that direction and all of its own rules are met.' : 'A coin is bought only when every market rule and all of its own rules are met.'}${h && h.checked ? ` Punctuality, last 7 days: ${h.checked} of ${h.total} candles checked, typical delay ${h.delay_min} min.` : ''}</div></section>`));
   }
 
   // market mood & news
@@ -221,8 +229,8 @@ function render() {
     : '<div class="empty">Headlines appear after the next run.</div>';
 
   // open positions
-  const op = D.positions.length ? `<div class="scroll"><table><thead><tr><th>Coin</th><th>Opened (UTC)</th><th class="num">Entry</th><th class="num">Now</th><th class="num">Stop-loss</th><th class="num">Take-profit</th><th class="num">Size</th><th class="num">Unrealised P&L</th></tr></thead><tbody>` +
-    D.positions.map(p => `<tr><td><b>${esc(p.coin)}</b></td><td>${esc(String(p.opened).replace(' UTC', ''))}</td><td class="num">${px(p.entry)}</td><td class="num">${px(p.price)}</td>
+  const op = D.positions.length ? `<div class="scroll"><table><thead><tr><th>Coin</th><th>Side</th><th>Opened (IST)</th><th class="num">Entry</th><th class="num">Now</th><th class="num">Stop-loss</th><th class="num">Take-profit</th><th class="num">Size</th><th class="num">Unrealised P&L</th></tr></thead><tbody>` +
+    D.positions.map(p => `<tr><td><b>${esc(p.coin)}</b></td><td>${sideTag(p.side)}</td><td>${ist(p.opened)}</td><td class="num">${px(p.entry)}</td><td class="num">${px(p.price)}</td>
       <td class="num">${px(p.stop)} <span class="muted small">(${pct(p.stop / p.entry - 1)})</span></td><td class="num">${p.tp ? px(p.tp) + ` <span class="muted small">(${pct(p.tp / p.entry - 1)})</span>` : '<span class="muted">none</span>'}</td>
       <td class="num">${usd(p.cost)}</td><td class="num" style="${signCls(p.pnl)}">${money(p.pnl)} (${pct(p.pnl / p.cost)})</td></tr>`).join('') + '</tbody></table></div>'
     : `<div class="empty">No open positions. Holding ${usd(D.cash)} in cash.</div>`;
@@ -254,7 +262,7 @@ function render() {
   app.appendChild($(`<section class="card"><h2>Win rate and profit by coin</h2>${ctab}</section>`));
 
   // all signals with filters
-  const sec = $(`<section class="card"><h2>Every buy / sell recommendation and its result</h2>
+  const sec = $(`<section class="card"><h2>Every trade signal and its result</h2>
     <div class="filters"><select id="fc"><option value="">All coins</option></select>
     <select id="fr"><option value="">All results</option><option>OPEN</option><option>TP HIT</option><option>SL HIT</option><option value="EXIT">Other exits</option></select>
     <span class="muted small" id="fn" style="align-self:center"></span></div><div class="scroll" id="sigs"></div></section>`);
@@ -264,12 +272,12 @@ function render() {
     const fc = sec.querySelector('#fc').value, fr = sec.querySelector('#fr').value;
     const rows = D.signals.filter(s => (!fc || s.coin === fc) && (!fr || (fr === 'OPEN' ? s.status === 'OPEN' : fr === 'EXIT' ? (s.result || '').startsWith('EXIT') : s.result === fr))).slice().reverse();
     sec.querySelector('#fn').textContent = rows.length + ' of ' + D.signals.length + ' signals';
-    sec.querySelector('#sigs').innerHTML = D.signals.length ? `<table><thead><tr><th>#</th><th>Coin</th><th>Bought (UTC)</th><th class="num">Entry</th><th class="num">Stop-loss</th><th class="num">Take-profit</th><th>Sold (UTC)</th><th class="num">Exit</th><th>Result</th><th class="num">P&L</th><th class="num">Held</th></tr></thead><tbody>` +
-      rows.map(s => `<tr><td>${esc(s.id)}</td><td><b>${esc(s.coin)}</b></td><td>${esc(s.opened_utc)}</td><td class="num">${px(s.entry)}</td><td class="num">${px(s.stop_loss)}</td>
-        <td class="num">${s.take_profit ? px(s.take_profit) : '<span class="muted">none</span>'}</td><td>${esc(s.closed_utc)}</td><td class="num">${s.exit ? px(s.exit) : ''}</td>
+    sec.querySelector('#sigs').innerHTML = D.signals.length ? `<table><thead><tr><th>#</th><th>Coin</th><th>Side</th><th>Opened (IST)</th><th class="num">Entry</th><th class="num">Stop-loss</th><th class="num">Take-profit</th><th>Closed (IST)</th><th class="num">Exit</th><th>Result</th><th class="num">P&L</th><th class="num">Held</th></tr></thead><tbody>` +
+      rows.map(s => `<tr><td>${esc(s.id)}</td><td><b>${esc(s.coin)}</b></td><td>${sideTag(s.side)}</td><td>${ist(s.opened_utc)}</td><td class="num">${px(s.entry)}</td><td class="num">${px(s.stop_loss)}</td>
+        <td class="num">${s.take_profit ? px(s.take_profit) : '<span class="muted">none</span>'}</td><td>${ist(s.closed_utc)}</td><td class="num">${s.exit ? px(s.exit) : ''}</td>
         <td>${resultBadge(s.result)}</td><td class="num" style="${signCls(+s.pnl_usd)}">${s.pnl_usd ? '<b>' + (+s.pnl_pct >= 0 ? '+' : '') + (+s.pnl_pct).toFixed(1) + '%</b> (' + money(+s.pnl_usd) + ')' : ''}</td>
         <td class="num">${s.hours_held ? s.hours_held + 'h' : ''}</td></tr>`).join('') + '</tbody></table>'
-      : '<div class="empty">No signals yet. The first BUY appears here, and on Telegram, as soon as the strategy fires.</div>';
+      : '<div class="empty">No signals yet. The first trade appears here, and on Telegram, as soon as the strategy fires.</div>';
   };
   sec.querySelector('#fc').onchange = drawSig; sec.querySelector('#fr').onchange = drawSig; drawSig();
 
@@ -277,9 +285,9 @@ function render() {
   const c = D.champion;
   if (c) {
     const h = c.holdout || {};
-    const hist = (c.history || []).slice().reverse().map(x => `<li><span class="muted small">${esc(x.promoted_at)}</span> - ${esc(x.rules)}</li>`).join('');
+    const hist = (c.history || []).slice().reverse().map(x => `<li><span class="muted small">${ist(x.promoted_at)}</span> - ${esc(x.rules)}</li>`).join('');
     app.appendChild($(`<section class="card"><h2>Current strategy</h2><p class="rules">${esc(c.rules)}</p>
-      <div class="muted small">Adopted ${esc(c.promoted_at)} · test on unseen data: return ${pct(h.total_return || 0)}, win rate ${Math.round((h.win_rate || 0) * 100)}%, profit factor ${(h.profit_factor || 0).toFixed(2)}, max drawdown ${Math.round((h.max_drawdown || 0) * 100)}%, ${h.trades || 0} trades</div>
+      <div class="muted small">Adopted ${ist(c.promoted_at)} IST · test on unseen data: return ${pct(h.total_return || 0)}, win rate ${Math.round((h.win_rate || 0) * 100)}%, profit factor ${(h.profit_factor || 0).toFixed(2)}, max drawdown ${Math.round((h.max_drawdown || 0) * 100)}%, ${h.trades || 0} trades</div>
       ${hist ? `<h2 style="margin-top:14px">Strategies it replaced</h2><ul class="small" style="margin:0;padding-left:18px">${hist}</ul>` : ''}</section>`));
   }
 
@@ -303,11 +311,11 @@ function render() {
 
   // learning journal
   const j = D.journal.slice().reverse();
-  app.appendChild($(`<section class="card"><h2>Learning log</h2>${j.length ? `<div class="scroll"><table><thead><tr><th>When (UTC)</th><th>Why it learned</th><th>Result</th><th>Decision</th></tr></thead><tbody>` +
-    j.map(e => `<tr><td>${esc(e.time)}</td><td>${esc(e.reason)}</td><td>${e.promoted ? '<span class="res" style="color:var(--good-text)">✔ New strategy</span>' : '<span class="res muted">● Kept current</span>'}</td><td style="white-space:normal">${esc(e.decision)}</td></tr>`).join('') + '</tbody></table></div>'
+  app.appendChild($(`<section class="card"><h2>Learning log</h2>${j.length ? `<div class="scroll"><table><thead><tr><th>When (IST)</th><th>Why it learned</th><th>Result</th><th>Decision</th></tr></thead><tbody>` +
+    j.map(e => `<tr><td>${ist(e.time)}</td><td>${esc(e.reason)}</td><td>${e.promoted ? '<span class="res" style="color:var(--good-text)">✔ New strategy</span>' : '<span class="res muted">● Kept current</span>'}</td><td style="white-space:normal">${esc(e.decision)}</td></tr>`).join('') + '</tbody></table></div>'
     : '<div class="empty">The next learning cycle will appear here (every 7 days, or sooner if live results get worse).</div>'}</section>`));
 
-  app.appendChild($(`<footer>Paper trading with virtual money · ${D.fee * 100}% fee per trade included · not financial advice · coins: ${D.universe.map(esc).join(', ')} · last candle ${esc(D.last_candle)} UTC</footer>`));
+  app.appendChild($(`<footer>Paper trading with virtual money · ${D.fee * 100}% fee per trade included · not financial advice · coins: ${D.universe.map(esc).join(', ')} · last candle opened ${ist(D.last_candle)} IST</footer>`));
 }
 render();
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { document.getElementById('app').innerHTML = ''; render(); }, 250); });

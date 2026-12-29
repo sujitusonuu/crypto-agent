@@ -5,9 +5,12 @@ that messaged the bot, remembers it in models/telegram_chat.json and uses that i
 A failed alert never stops the agent."""
 import json
 import os
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
+
+from profile_paths import LABEL, PROFILE
 
 SAVED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models", "telegram_chat.json")
 
@@ -53,14 +56,24 @@ def _send_to(chat, text):
 def send(text):
     if not enabled():
         return False
+    if PROFILE:                      # say which agent is talking
+        text = f"⚡ <b>[{LABEL}]</b>\n{text}"
+    return _deliver(text)
+
+
+def _deliver(text, retry=True):
     try:
         return _send_to(_chat_id(), text)
     except urllib.error.HTTPError as e:
         # Telegram explains the problem in the response body (never contains the token)
         try:
-            why = json.loads(e.read().decode()).get("description", "")
+            body = json.loads(e.read().decode())
         except Exception:
-            why = ""
+            body = {}
+        why = body.get("description", "")
+        if e.code == 429 and retry:      # many trades at once: Telegram asks to slow down
+            time.sleep(min(60, int(body.get("parameters", {}).get("retry_after", 5))) + 1)
+            return _deliver(text, retry=False)
         print(f"  telegram: send failed: HTTP {e.code} {why}")
         if e.code in (400, 403) and ("bot" in why or "chat not found" in why):
             cid = _discover_chat()

@@ -4,7 +4,9 @@ Rules that keep the backtest honest:
   * signals are computed on a CLOSED bar and filled at the NEXT bar's open
   * fees and slippage are charged on every fill
   * stop-loss / take-profit are checked intrabar; if both could hit in one bar, the stop is assumed first
-  * spot, long-only (no leverage, no shorting)
+  * no leverage: a position is never larger than its share of the portfolio
+  * strategies with short=False only buy. With short=True the same rules are also used upside down, to profit from
+    falling prices (paper only; in real life this needs a futures account). Shorts pay an assumed holding cost.
 """
 import math
 import random
@@ -47,15 +49,18 @@ GENE_SPACE = {
     "fng_filter":     [True, False],     # only buy while the index is inside [fng_min, fng_max]
     "fng_min":        (0, 60, int),
     "fng_max":        (40, 100, int),
+    # --- direction (v4): also trade falling prices with the same rules mirrored. Fixed per agent in config.json ---
+    "short":          [False, True],
 }
 
 # Values that reproduce the original (v1) behaviour, used to upgrade older saved strategies.
 DEFAULTS = {"vol_filter": False, "vol_len": 20, "vol_mult": 1.0, "htf_filter": False, "htf_days": 50,
             "breadth_filter": False, "breadth_min": 0.5, "max_atr_pct": 1.0,
-            "fng_filter": False, "fng_min": 0, "fng_max": 100}
+            "fng_filter": False, "fng_min": 0, "fng_max": 100, "short": False}
 
 
 MAX_COINS = GENE_SPACE["max_positions"][1]
+SHORT_COST_PER_DAY = 0.0003      # assumed futures funding paid while short (often it is received instead)
 
 
 def normalize(g):
@@ -135,6 +140,8 @@ def describe(g):
         parts.append(f"only while >= {g['breadth_min']:.0%} of coins are above EMA{g['ema_slow']}")
     if g["fng_filter"]:
         parts.append(f"only while Fear & Greed is {g['fng_min']}-{g['fng_max']}")
+    if g["short"]:
+        parts.append("the same rules upside down to SHORT falling coins")
     parts.append(f"stop {g['sl_atr']:.1f} ATR{' trailing' if g['trail'] else ''}")
     if g["use_tp"]:
         parts.append(f"target {g['tp_atr']:.1f} ATR")
@@ -164,6 +171,7 @@ class Signals:
             }
             if g["mode"] == "breakout":
                 d["donhi"] = ds.ind(s, "donhi", g["don_len"])
+                d["donlo"] = ds.ind(s, "donlo", g["don_len"])
             if g["vol_filter"]:
                 d["volr"] = ds.ind(s, "volratio", g["vol_len"])
             if g["htf_filter"]:
@@ -175,158 +183,247 @@ class Signals:
         self.breadth = ds.breadth(g["ema_slow"]) if g["breadth_filter"] else None
         self.fng = getattr(ds, "ext", {}).get("fng") if g["fng_filter"] else None
 
-    def regime_ok(self, t):
-        if self.breadth is not None and not (self.breadth[t] >= self.g["breadth_min"]):
-            return False
+        self.sides = (1, -1) if g["short"] else (1,)
+
+    # side = 1: buy and profit from rising prices.  side = -1: short, every rule mirrored.
+    def regime_ok(self, t, side=1):
+        if self.breadth is not None:
+            b = self.breadth[t] if side > 0 else 1 - self.breadth[t]
+            if not (b >= self.g["breadth_min"]):
+                return False
         if self.fng is not None:
-            v = self.fng[t]
+            v = self.fng[t] if side > 0 else 100 - self.fng[t]
             if v == v and not (self.g["fng_min"] <= v <= self.g["fng_max"]):   # missing data = no filter
                 return False
         if not self.g["regime_filter"]:
             return True
         c, e = self.reg_c[t], self.reg_e[t]
-        return not (math.isnan(c) or math.isnan(e)) and c > e
+        return not (math.isnan(c) or math.isnan(e)) and (c > e if side > 0 else c < e)
 
-    def entry_score(self, s, t):
-        """Return a ranking score if symbol s is a buy at close of bar t, else None."""
+    def entry_score(self, s, t, side=1):
+        """Return a ranking score if symbol s should be bought (side 1) or shorted (side -1) at close of bar t, else None."""
         g, d, c = self.g, self.I[s], self.ds.c[s][t]
         rsi, roc = d["rsi"][t], d["roc"][t]
         if math.isnan(c) or math.isnan(rsi) or math.isnan(roc) or math.isnan(d["atr"][t]):
             return None
+        if side < 0:
+            rsi, roc = 100 - rsi, -roc
+        above = (lambda a, b: a > b) if side > 0 else (lambda a, b: a < b)     # False if either is missing
         # extra filters shared by every style
         if d["atr"][t] / c > g["max_atr_pct"]:
             return None
         if g["vol_filter"] and not (d["volr"][t] >= g["vol_mult"]):
             return None
-        if g["htf_filter"] and not (c > d["htf"][t]):
+        if g["htf_filter"] and not above(c, d["htf"][t]):
             return None
         m = g["mode"]
         if m == "trend":
-            ef, es = d["ema_f"][t], d["ema_s"][t]
-            if math.isnan(es) or not (ef > es and roc > g["mom_thresh"] and rsi < g["rsi_max"]):
-                return None
-            return roc
+            return roc if above(d["ema_f"][t], d["ema_s"][t]) and roc > g["mom_thresh"] and rsi < g["rsi_max"] else None
         if m == "breakout":
-            dh = d["donhi"][t]
-            if math.isnan(dh) or not (c > dh and roc > g["mom_thresh"] and rsi < g["rsi_max"]):
-                return None
-            return roc
+            edge = d["donhi"][t] if side > 0 else d["donlo"][t]
+            return roc if above(c, edge) and roc > g["mom_thresh"] and rsi < g["rsi_max"] else None
         if m == "pullback":
-            ef, es = d["ema_f"][t], d["ema_s"][t]
-            if math.isnan(es) or not (ef > es and rsi < g["rsi_entry"]):
-                return None
-            return roc
-        # mean reversion
-        if rsi < g["rsi_entry"]:
-            return -rsi
-        return None
+            return roc if above(d["ema_f"][t], d["ema_s"][t]) and rsi < g["rsi_entry"] else None
+        return -rsi if rsi < g["rsi_entry"] else None      # mean reversion
 
-    def exit_signal(self, s, t):
+    def exit_signal(self, s, t, side=1):
         g, d, c = self.g, self.I[s], self.ds.c[s][t]
         if math.isnan(c):
             return False
+        below = (lambda a, b: a < b) if side > 0 else (lambda a, b: a > b)
+        rsi = d["rsi"][t] if side > 0 else 100 - d["rsi"][t]
         m = g["mode"]
         if m == "trend":
-            return d["ema_f"][t] < d["ema_s"][t]
+            return below(d["ema_f"][t], d["ema_s"][t])
         if m == "breakout":
-            return c < d["ema_s"][t]
+            return below(c, d["ema_s"][t])
         if m == "pullback":
-            return d["rsi"][t] > g["rsi_exit"] or d["ema_f"][t] < d["ema_s"][t]
-        return d["rsi"][t] > g["rsi_exit"]
+            return rsi > g["rsi_exit"] or below(d["ema_f"][t], d["ema_s"][t])
+        return rsi > g["rsi_exit"]
+
+    def arrays(self, start, end, side=1):
+        """entry_score, exit_signal and regime_ok for every bar at once (NaN score = no entry).
+        Used by the backtester for speed; tests.py checks it against the one-bar versions the paper trader uses."""
+        g, ds = self.g, self.ds
+        cut = slice(start, end)
+        m = g["mode"]
+        above, below = (np.greater, np.less) if side > 0 else (np.less, np.greater)
+        score, exits = {}, {}
+        with np.errstate(invalid="ignore", divide="ignore"):
+            for s in ds.symbols:
+                d, c = {k: v[cut] for k, v in self.I[s].items()}, ds.c[s][cut]
+                rsi, roc, atr = d["rsi"], d["roc"], d["atr"]
+                if side < 0:
+                    rsi, roc = 100 - rsi, -roc
+                ok = ~(np.isnan(c) | np.isnan(rsi) | np.isnan(roc) | np.isnan(atr)) & ~(atr / c > g["max_atr_pct"])
+                if g["vol_filter"]:
+                    ok &= d["volr"] >= g["vol_mult"]
+                if g["htf_filter"]:
+                    ok &= above(c, d["htf"])
+                rank = roc
+                if m == "trend":
+                    ok &= above(d["ema_f"], d["ema_s"]) & (roc > g["mom_thresh"]) & (rsi < g["rsi_max"])
+                    out = below(d["ema_f"], d["ema_s"])
+                elif m == "breakout":
+                    ok &= above(c, d["donhi" if side > 0 else "donlo"]) & (roc > g["mom_thresh"]) & (rsi < g["rsi_max"])
+                    out = below(c, d["ema_s"])
+                elif m == "pullback":
+                    ok &= above(d["ema_f"], d["ema_s"]) & (rsi < g["rsi_entry"])
+                    out = (rsi > g["rsi_exit"]) | below(d["ema_f"], d["ema_s"])
+                else:
+                    ok &= rsi < g["rsi_entry"]
+                    out, rank = rsi > g["rsi_exit"], -rsi
+                score[s] = np.where(ok, rank, np.nan)
+                exits[s] = out & ~np.isnan(c)
+            good = np.ones(end - start, bool)
+            if self.breadth is not None:
+                b = self.breadth[cut]
+                good &= (b if side > 0 else 1 - b) >= g["breadth_min"]
+            if self.fng is not None:
+                v = self.fng[cut] if side > 0 else 100 - self.fng[cut]
+                good &= np.isnan(v) | ((v >= g["fng_min"]) & (v <= g["fng_max"]))
+            if g["regime_filter"]:
+                good &= above(self.reg_c[cut], self.reg_e[cut])
+        return score, exits, good
+
+
+def position_value(p, price):
+    """What a position is worth at this price, before the closing fee."""
+    if p.get("side", 1) > 0:
+        return p["qty"] * price
+    return max(0.0, p["qty"] * (2 * p["entry"] - price) - p.get("held_cost", 0.0))
+
+
+def closing_value(p, price, fee):
+    """Cash received when a position is closed at this price."""
+    return max(0.0, position_value(p, price) - p["qty"] * price * fee)
 
 
 # ---------------------------------------------------------------------------
 # Backtester
 # ---------------------------------------------------------------------------
+def _lists(ds):
+    """Price arrays as plain lists (much faster to read one value at a time than numpy)."""
+    v = ds._cache.get("*lists")
+    if v is None:
+        v = tuple({s: a[s].tolist() for s in ds.symbols} for a in (ds.o, ds.h, ds.l, ds.c))
+        ds._cache["*lists"] = v
+    return v
+
+
 def backtest(g, ds, start, end, capital=10_000.0, fee=0.001, slip=0.0005, record=False, sig=None):
+    from data import bars_per_day
     g = normalize(g)
     sig = sig or Signals(g, ds)
     syms = ds.symbols
-    O, H, L, C = ds.o, ds.h, ds.l, ds.c
+    O, H, L, C = _lists(ds)
+    short_cost = SHORT_COST_PER_DAY / bars_per_day(ds.timeframe)
+    entries = np.zeros(end - start, bool)
+    score, exits = {}, {}                                      # (side, coin) -> value for every bar
+    for side in sig.sides:
+        sc, ex, market_ok = sig.arrays(start, end, side)       # same rules as entry_score / exit_signal / regime_ok
+        for s in syms:
+            v = np.where(market_ok, sc[s], np.nan)
+            entries |= ~np.isnan(v)
+            score[side, s], exits[side, s] = v.tolist(), ex[s].tolist()
+    entries = entries.tolist()
+    atr_of = {s: sig.I[s]["atr"][start - 1:end].tolist() if start else [math.nan] + sig.I[s]["atr"][:end].tolist() for s in syms}
+    max_pos, max_hold, sl_atr, tp_atr, use_tp, trail = (g[k] for k in ("max_positions", "max_hold", "sl_atr", "tp_atr", "use_tp", "trail"))
     cash = capital
-    pos = {}                 # sym -> dict(qty, entry, stop, tp, held, cost, t_in)
+    pos = {}                 # sym -> dict(side, qty, entry, stop, tp, held, cost, held_cost, t_in)
     pend_in, pend_out = [], set()
     eq = np.empty(end - start)
-    trades = []              # (sym, t_in, t_out, entry_px, exit_px, pnl, ret, reason)
+    trades = []              # (sym, t_in, t_out, entry_px, exit_px, pnl, ret, reason, side)
     last_px = {}
 
     def close_pos(s, px, t, reason):
         nonlocal cash
         p = pos.pop(s)
-        proceeds = p["qty"] * px * (1 - fee)
+        px *= 1 - slip * p["side"]
+        proceeds = closing_value(p, px, fee)
         cash += proceeds
         pnl = proceeds - p["cost"]
-        trades.append((s, p["t_in"], t, p["entry"], px, pnl, pnl / p["cost"], reason))
+        trades.append((s, p["t_in"], t, p["entry"], px, pnl, pnl / p["cost"], reason, p["side"]))
 
     for k, t in enumerate(range(start, end)):
-        # 1) fill orders decided at previous close, at this bar's open
-        for s in list(pend_out):
-            if s in pos and not math.isnan(O[s][t]):
-                close_pos(s, O[s][t] * (1 - slip), t, "signal")
-        pend_out.clear()
-        for s, alloc in pend_in:
-            o = O[s][t]
-            if s in pos or math.isnan(o):
+        if not pos and not pend_in:          # nothing held and nothing ordered: only look for entries
+            value = eq[k] = cash
+            if not entries[k] or t >= end - 1:
                 continue
-            alloc = min(alloc, cash)
-            if alloc < 10:
-                continue
-            px = o * (1 + slip)
-            atr = sig.I[s]["atr"][t - 1]
-            cash -= alloc
-            pos[s] = dict(qty=alloc * (1 - fee) / px, entry=px, cost=alloc, held=0, t_in=t,
-                          stop=px - g["sl_atr"] * atr, tp=px + g["tp_atr"] * atr)
-        pend_in = []
-
-        # 2) intrabar stop-loss / take-profit
-        for s in list(pos):
-            p, o, h, l = pos[s], O[s][t], H[s][t], L[s][t]
-            if math.isnan(l):
-                continue
-            if l <= p["stop"]:
-                close_pos(s, min(o, p["stop"]) * (1 - slip), t, "stop")
-            elif g["use_tp"] and h >= p["tp"]:
-                close_pos(s, max(o, p["tp"]) * (1 - slip), t, "target")
-
-        # 3) trailing stop, holding time, mark-to-market
-        value = cash
-        for s, p in pos.items():
-            c = C[s][t]
-            if not math.isnan(c):
-                last_px[s] = c
-                if g["trail"]:
-                    p["stop"] = max(p["stop"], c - g["sl_atr"] * sig.I[s]["atr"][t])
-            p["held"] += 1
-            value += p["qty"] * last_px.get(s, p["entry"])
-        eq[k] = value
-
-        # 4) decide orders at this close (to be filled next bar)
-        if t >= end - 1:
-            continue
-        for s, p in pos.items():
-            if p["held"] >= g["max_hold"] or sig.exit_signal(s, t):
-                pend_out.add(s)
-        slots = g["max_positions"] - (len(pos) - len(pend_out))
-        if slots > 0 and sig.regime_ok(t):
-            cands = []
-            for s in syms:
-                if s in pos:
+        else:
+            # 1) fill orders decided at previous close, at this bar's open
+            for s in list(pend_out):
+                if s in pos and O[s][t] == O[s][t]:
+                    close_pos(s, O[s][t], t, "signal")
+            pend_out.clear()
+            for s, side, alloc in pend_in:
+                o = O[s][t]
+                if s in pos or o != o:
                     continue
-                sc = sig.entry_score(s, t)
-                if sc is not None:
-                    cands.append((sc, s))
+                alloc = min(alloc, cash)
+                if alloc < 10:
+                    continue
+                px = o * (1 + slip * side)
+                atr = atr_of[s][k]           # ATR of the previous bar
+                cash -= alloc
+                pos[s] = dict(side=side, qty=alloc * (1 - fee) / px, entry=px, cost=alloc, held=0, held_cost=0.0, t_in=t,
+                              stop=px - side * sl_atr * atr, tp=px + side * tp_atr * atr)
+            pend_in = []
+
+            # 2) intrabar stop-loss / take-profit
+            for s in list(pos):
+                p, o, h, l = pos[s], O[s][t], H[s][t], L[s][t]
+                if l != l:
+                    continue
+                if p["side"] > 0:
+                    if l <= p["stop"]:
+                        close_pos(s, min(o, p["stop"]), t, "stop")
+                    elif use_tp and h >= p["tp"]:
+                        close_pos(s, max(o, p["tp"]), t, "target")
+                else:
+                    if h >= p["stop"]:
+                        close_pos(s, max(o, p["stop"]), t, "stop")
+                    elif use_tp and l <= p["tp"]:
+                        close_pos(s, min(o, p["tp"]), t, "target")
+
+            # 3) trailing stop, holding time, mark-to-market
+            value = cash
+            for s, p in pos.items():
+                c = C[s][t]
+                if c == c:
+                    last_px[s] = c
+                    if trail:
+                        away = sl_atr * atr_of[s][k + 1]
+                        p["stop"] = max(p["stop"], c - away) if p["side"] > 0 else min(p["stop"], c + away)
+                p["held"] += 1
+                now = last_px.get(s, p["entry"])
+                if p["side"] < 0:
+                    p["held_cost"] += p["qty"] * now * short_cost
+                value += position_value(p, now)
+            eq[k] = value
+
+            # 4) decide orders at this close (to be filled next bar)
+            if t >= end - 1:
+                continue
+            for s, p in pos.items():
+                if p["held"] >= max_hold or exits[p["side"], s][k]:
+                    pend_out.add(s)
+        slots = max_pos - (len(pos) - len(pend_out))
+        if slots > 0 and entries[k]:
+            cands = [(score[side, s][k], s, side) for side in sig.sides for s in syms
+                     if s not in pos and score[side, s][k] == score[side, s][k]]
             cands.sort(reverse=True)
-            alloc = value / g["max_positions"]
-            pend_in = [(s, alloc) for _, s in cands[:slots]]
+            alloc = value / max_pos
+            pend_in = [(s, side, alloc) for _, s, side in cands[:slots]]
 
     # liquidate at the end so every trade is counted
     for s in list(pos):
-        close_pos(s, last_px.get(s, pos[s]["entry"]) * (1 - slip), end - 1, "end")
+        close_pos(s, last_px.get(s, pos[s]["entry"]), end - 1, "end")
     eq[-1] = cash
-    return metrics(eq, trades, ds, capital, record)
+    return metrics(eq, trades, ds, capital, record, start)
 
 
-def metrics(eq, trades, ds, capital, record=False):
+def metrics(eq, trades, ds, capital, record=False, start=0):
     from data import bars_per_day
     bpy = bars_per_day(ds.timeframe) * 365
     rets = np.diff(eq) / eq[:-1] if len(eq) > 1 else np.array([0.0])
@@ -350,13 +447,17 @@ def metrics(eq, trades, ds, capital, record=False):
         "avg_loss": float(np.mean([t[6] for t in trades if t[5] <= 0])) if losses else 0.0,
         "final_equity": float(eq[-1]),
     }
+    # share of 7-day windows with at least one buy: high = trades steadily, not only in bull markets
+    wk = max(1, int(bars_per_day(ds.timeframe) * 7))
+    weeks = max(1, len(eq) // wk)
+    m["active_weeks"] = len({min((t[1] - start) // wk, weeks - 1) for t in trades}) / weeks
     if record:
         m["equity"] = eq
         m["trade_list"] = trades
     return m
 
 
-def fitness(m, min_trades, win_w, dd_cap):
+def fitness(m, min_trades, win_w, dd_cap, min_active_weeks=0):
     """What the learner maximises. Rewards risk-adjusted profit AND win rate,
     but a high win rate cannot hide losses: losing strategies are penalised hard."""
     if m["trades"] < min_trades:
@@ -367,4 +468,6 @@ def fitness(m, min_trades, win_w, dd_cap):
         score -= 1.0 + (1.0 - m["profit_factor"]) * 3
     if m["max_drawdown"] > dd_cap:
         score -= 5 * (m["max_drawdown"] - dd_cap)
+    if m.get("active_weeks", 1) < min_active_weeks:      # long silent spells are penalised
+        score -= 5 * (min_active_weeks - m["active_weeks"])
     return float(score)

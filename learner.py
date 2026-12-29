@@ -20,11 +20,10 @@ from datetime import datetime, timezone
 
 import numpy as np
 
-from strategy import GENE_SPACE, backtest, crossover, describe, fitness, mutate, normalize, random_genome
+from profile_paths import LOG_DIR, MODEL_DIR
+from strategy import GENE_SPACE, backtest, crossover, describe, fitness, mutate, normalize, random_genome, repair
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-MODEL_DIR = os.path.join(ROOT, "models")
-LOG_DIR = os.path.join(ROOT, "logs")
 CHAMPION = os.path.join(MODEL_DIR, "champion.json")
 HOF = os.path.join(MODEL_DIR, "hall_of_fame.json")
 JOURNAL = os.path.join(LOG_DIR, "learning_journal.jsonl")
@@ -43,7 +42,7 @@ def _eval(g):
     scores, ms = [], []
     for a, b in folds:
         m = backtest(g, ds, a, b, cfg["starting_capital"], cfg["fee_rate"], cfg["slippage"])
-        scores.append(fitness(m, per_fold_min, L["win_rate_weight"], L["max_drawdown_cap"]))
+        scores.append(fitness(m, per_fold_min, L["win_rate_weight"], L["max_drawdown_cap"], L.get("min_active_weeks", 0)))
         ms.append(m)
     fit = float(np.mean(scores) - 0.5 * np.std(scores))
     agg = {k: float(np.mean([min(m[k], 10.0) for m in ms])) for k in ("sharpe", "win_rate", "profit_factor", "max_drawdown", "total_return")}
@@ -99,7 +98,7 @@ def holdout_eval(g, ds, hold, cfg):
     L = cfg["learning"]
     m = backtest(g, ds, hold[0], hold[1], cfg["starting_capital"], cfg["fee_rate"], cfg["slippage"])
     min_tr = max(L.get("min_holdout_trades", 12), int(L["min_trades"] * L["holdout_days"] / L["train_days"]))
-    m["score"] = fitness(m, min_tr, L["win_rate_weight"], L["max_drawdown_cap"])
+    m["score"] = fitness(m, min_tr, L["win_rate_weight"], L["max_drawdown_cap"], L.get("min_active_weeks", 0))
     return m
 
 
@@ -143,6 +142,10 @@ def learn(ds, cfg, reason="scheduled", verbose=True):
     while len(pop) < L["population"]:
         pop.append(random_genome(rng))
 
+    # rules this agent may not change, e.g. whether it may short (config.json)
+    locked = L.get("locked", {})
+    pop = [repair({**normalize(g), **locked}) for g in pop]
+
     workers = L.get("workers") or max(1, (os.cpu_count() or 2) - 1)
     t0 = time.time()
     scored = {}
@@ -172,7 +175,7 @@ def learn(ds, cfg, reason="scheduled", verbose=True):
             while len(nxt) < L["population"] - 4:
                 nxt.append(mutate(crossover(pick(), pick(), rng), 0.2, rng))
             nxt += [random_genome(rng) for _ in range(4)]   # keep exploring
-            pop = nxt
+            pop = [repair({**g, **locked}) for g in nxt]
     finally:
         if ex:
             ex.shutdown()
@@ -200,6 +203,8 @@ def learn(ds, cfg, reason="scheduled", verbose=True):
     if champ is None:
         promote = hm["total_return"] > -0.05 and hm["profit_factor"] >= 0.9 and hm["trades"] >= L.get("min_holdout_trades", 12)
         why = "first strategy" if promote else "no candidate was acceptable on unseen data"
+        if not promote and L.get("always_trade"):      # this agent exists to collect paper trades
+            promote, why = True, "first strategy, adopted to collect paper trades although it did NOT pass the unseen-data test"
     else:
         champ_train = scored.get(json.dumps(champ["genome"], sort_keys=True), (float("-inf"),))[0]
         beats = hm["score"] > champ_hold["score"] + margin and train_fit >= champ_train

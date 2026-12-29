@@ -1,28 +1,39 @@
 name: crypto-agent
 
-# GitHub starts scheduled jobs late and drops many of them, so the job is offered twice an hour.
-# The first step checks whether a new 4h candle has closed; if not, the run ends within seconds.
+# Punctual starts come from candle-timer (timer.yml), which every run sets for the next candle.
+# GitHub starts scheduled jobs late and drops most of them, so the schedule below is only the backup.
+# The first step checks whether a 4h candle has closed or is about to; if not, the run ends within seconds.
 on:
   schedule:
     - cron: "7,37 * * * *"
-  workflow_dispatch: {}          # "Run workflow" button for a manual run
+  workflow_dispatch:             # "Run workflow" button, and candle-timer
+    inputs:
+      timer:
+        description: "Leave unticked (candle-timer uses this)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write                # lets the agent save its memory (models/, logs/, data/) back to the repo
+  actions: write                 # lets it start candle-timer
 
 concurrency:
   group: crypto-agent
   cancel-in-progress: false
 
+env:
+  TIMER: ${{ inputs.timer }}
+  AGENTS: twoway                 # the second agent; its settings are in config.json under "profiles"
+
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     outputs:
-      due: ${{ steps.due.outputs.due }}
+      page: ${{ steps.page.outcome }}
     steps:
       - uses: actions/checkout@v6
-      - name: Is there a new candle to check?
+      - name: Is there a candle to check, or one about to close?
         id: due
         run: python3 due.py
       - uses: actions/setup-python@v6
@@ -33,22 +44,48 @@ jobs:
       - name: Install packages
         if: steps.due.outputs.due == 'true'
         run: pip install -r requirements.txt
-      - name: Quality checks (the agent does not trade if any check fails)
+      - name: Quality checks (the agents do not trade if any check fails)
         if: steps.due.outputs.due == 'true'
         run: python tests.py
-      - name: Agent cycle (update data, re-learn if due, paper trade)
+      - name: Wait for the candle to close
+        if: steps.due.outputs.due == 'true'
+        run: python3 due.py --wait
+      - name: Main agent (update data, re-learn if due, paper trade)
         id: cycle
         if: steps.due.outputs.due == 'true'
         run: python agent.py paper --once
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - name: Two-way agent (second paper portfolio - trades more often and also shorts falling coins)
+        id: extra
+        if: steps.due.outputs.due == 'true'
+        continue-on-error: true      # a problem here must not stop the main agent; it is reported at the end
+        run: |
+          failed=0
+          for name in $AGENTS; do
+            echo "== $name"
+            if ! AGENT_PROFILE=$name python agent.py paper --once; then
+              failed=1
+              echo "::error::The $name agent failed - its half-finished files are undone"
+              for p in "models/$name" "logs/$name" "PERFORMANCE_${name^^}.md"; do git checkout -- "$p" 2>/dev/null || true; done
+              git clean -fdq "models/$name" "logs/$name"
+            fi
+          done
+          exit $failed
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       - name: Report
         if: steps.due.outputs.due == 'true'
-        run: python agent.py report && python agent.py status | tee status.txt
+        run: |
+          python agent.py report
+          (python agent.py status; for name in $AGENTS; do echo; AGENT_PROFILE=$name python agent.py status; done) | tee status.txt
       - name: Dashboard
         if: steps.due.outputs.due == 'true'
-        run: python agent.py dashboard
+        run: |
+          python agent.py dashboard
+          for name in $AGENTS; do AGENT_PROFILE=$name python agent.py dashboard; done
       - name: Save agent memory
         # also when a report step fails, so a trade is never forgotten and announced twice
         if: ${{ !cancelled() && steps.cycle.outcome == 'success' }}
@@ -60,14 +97,36 @@ jobs:
           git pull --rebase --autostash || true
           git push
       - name: Package dashboard
+        id: page
         uses: actions/upload-pages-artifact@v5
         if: steps.due.outputs.due == 'true'
         with:
           path: site
+      - name: Set the timer for the next candle
+        if: ${{ !cancelled() }}
+        continue-on-error: true      # if the clock cannot be set, the backup schedule still runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WORKED: ${{ steps.due.outputs.due }}
+        run: |
+          waiting=$(gh run list -R "$GITHUB_REPOSITORY" --workflow timer.yml --status waiting --json databaseId --jq length || echo 0)
+          if [ "$WORKED" != "true" ] && [ "${waiting:-0}" -gt 0 ]; then echo "a timer is already running"; exit 0; fi
+          next=$(python3 due.py --next)
+          echo "starting timer $next"
+          gh workflow run timer.yml -R "$GITHUB_REPOSITORY" --ref main -f wait="$next"
+      - name: Report a problem with the second agent
+        if: steps.extra.outcome == 'failure'
+        run: echo "The second agent failed - see its step above" && exit 1
+      - name: Tell me on Telegram if this run failed
+        if: failure()
+        run: python3 due.py --alert
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
 
   deploy:
     needs: run
-    if: needs.run.outputs.due == 'true'
+    if: ${{ !cancelled() && needs.run.outputs.page == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       pages: write
