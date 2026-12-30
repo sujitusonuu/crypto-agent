@@ -1,6 +1,150 @@
 {
- "updated": 1798574461,
+ "updated": 1798588861,
  "items": [
+  {
+   "time": "2026-12-29 23:02",
+   "ts": 1798585360,
+   "title": "21Shares to shutter 9 US crypto ETFs in January",
+   "link": "https://cointelegraph.com/news/21shares-to-shutter-9-us-crypto-etfs-in-january?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-29 22:50",
+   "ts": 1798584620,
+   "title": "Coinbase attacker generated $178 million in apparent deposits using the same USDC",
+   "link": "https://cryptoslate.com/coinbase-attacker-generated-178-million-in-apparent-deposits-using-the-same-usdc/",
+   "source": "cryptoslate.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-29 22:19",
+   "ts": 1798582786,
+   "title": "Here\u2019s what happened in crypto today",
+   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-29 22:12",
+   "ts": 1798582363,
+   "title": "Strategy adds 2,500 BTC, but Bitcoin holdings per share fall 5%",
+   "link": "https://cointelegraph.com/news/strategy-bought-2500-bitcoin-but-btc-per-share-fell-5?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-29 22:09",
+   "ts": 1798582194,
+   "title": "Polygon\u2019s $1T stablecoin year follows shift toward payments",
+   "link": "https://cointelegraph.com/news/polygons-1-trillion-stablecoin-year-follows-shift-toward-payments?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-29 21:59",
+   "ts": 1798581585,
+   "title": "Solana lender Save to shut down after exploit, citing AI security risks",
+   "link": "https://cointelegraph.com/news/solana-lender-save-shut-down-exploit-ai-security-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "SOL/USDT"
+   ],
+   "risk": [
+    "exploit"
+   ],
+   "good": []
+  },
+  {
+   "time": "2026-12-29 21:40",
+   "ts": 1798580452,
+   "title": "Ethereum upgrade could leave some Lido validators without rewards for 73 days",
+   "link": "https://cryptoslate.com/ethereum-upgrade-could-leave-some-lido-validators-without-rewards-for-73-days/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "ETH/USDT"
+   ],
+   "risk": [],
+   "good": [
+    "upgrade"
+   ]
+  },
+  {
+   "time": "2026-12-29 21:36",
+   "ts": 1798580163,
+   "title": "Coinbase Hacker Prepped for 19 Months, Stole $87 Million, Analysts Say",
+   "link": "https://decrypt.co/385765/coinbase-hacker-19-months-preparations-estimates-loss",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-29 21:25",
+   "ts": 1798579513,
+   "title": "BitMart liquidators, founder clash over unauthorized crypto transfers",
+   "link": "https://cointelegraph.com/news/bitmart-linked-assets-moved-after-liquidators-flag-unauthorized-transfers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-29 20:35",
+   "ts": 1798576554,
+   "title": "Ethereum to pause attester slashing amid AI security concerns",
+   "link": "https://cointelegraph.com/news/ethereum-to-pause-attester-slashing-over-ai-security-concerns?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "ETH/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-29 20:34",
+   "ts": 1798576497,
+   "title": "FBI Investigates Hack That Stole Code From Google\u2019s Most Powerful AI Model",
+   "link": "https://decrypt.co/385781/fbi-investigates-hack-stole-code-google-most-powerful-ai-model",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [
+    "hack"
+   ],
+   "good": []
+  },
+  {
+   "time": "2026-12-29 20:30",
+   "ts": 1798576231,
+   "title": "Google traces Gemini 4 code theft to an employee credential vulnerability",
+   "link": "https://cryptoslate.com/google-traces-gemini-4-code-theft-to-an-employee-credential-vulnerability/",
+   "source": "cryptoslate.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-29 20:08",
+   "ts": 1798574890,
+   "title": "CFTC Overstepped in Approving Stock Perps, Judge Rules, Halting Kalshi and Coinbase Bets",
+   "link": "https://decrypt.co/385762/cftc-overstepped-approving-stock-perps-kalshi-coinbase",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2026-12-29 19:16",
    "ts": 1798571763,
@@ -191,16 +335,6 @@
    "good": []
   },
   {
-   "time": "2026-12-29 13:28",
-   "ts": 1798550908,
-   "title": "Here\u2019s what happened in crypto today",
-   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-29 12:51",
    "ts": 1798548706,
    "title": "South Korea\u2019s FTC backs plan to let crypto exchanges hire market makers",
@@ -297,18 +431,6 @@
    "good": []
   },
   {
-   "time": "2026-12-29 10:10",
-   "ts": 1798539038,
-   "title": "Bitcoin\u2019s latest AI security fears rest on findings independent researchers cannot verify",
-   "link": "https://cryptoslate.com/bitcoins-latest-ai-security-fears-rest-on-findings-independent-researchers-cannot-verify/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-29 09:42",
    "ts": 1798537338,
    "title": "Lido plans January governance vote for post-quantum staking transition",
@@ -325,18 +447,6 @@
    "link": "https://www.theblock.co/news/business/2026-12-29-artemis-shuts-down-crypto-business-457964",
    "source": "theblock.co",
    "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-29 08:50",
-   "ts": 1798534215,
-   "title": "Strategy boosts net Bitcoin per share by 77 sats without buying any BTC",
-   "link": "https://cryptoslate.com/strategy-boosts-net-bitcoin-per-share-by-77-sats-without-buying-any-btc/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "BTC/USDT"
-   ],
    "risk": [],
    "good": []
   },
@@ -365,16 +475,6 @@
    "good": [
     "adoption"
    ]
-  },
-  {
-   "time": "2026-12-29 07:30",
-   "ts": 1798529422,
-   "title": "Vietnam gives crypto investors six months before unlicensed trading could trigger fines",
-   "link": "https://cryptoslate.com/vietnam-gives-crypto-investors-six-months-before-unlicensed-trading-could-trigger-fines/",
-   "source": "cryptoslate.com",
-   "coins": [],
-   "risk": [],
-   "good": []
   },
   {
    "time": "2026-12-29 04:57",
@@ -625,58 +725,6 @@
    "good": []
   },
   {
-   "time": "2026-12-28 12:00",
-   "ts": 1798459200,
-   "title": "Can crypto self-custody survive the next decade?",
-   "link": "https://cointelegraph.com/magazine/self-custody-hardware-wallets-next-decade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-28 11:56",
-   "ts": 1798458991,
-   "title": "UK clarifies when 0.5% transfer tax applies to tokenized funds",
-   "link": "https://cointelegraph.com/news/uk-tokenized-fund-tax-rules-05-transfer-tax?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-28 11:39",
-   "ts": 1798457987,
-   "title": "Nomura agrees to sell crypto subsidiary Laser Digital to Marex",
-   "link": "https://cointelegraph.com/news/nomura-sell-crypto-subsidiary-laser-digital-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-28 10:36",
-   "ts": 1798454195,
-   "title": "Cuba strike clouds $50K BTC price outlook: Three things to know in Bitcoin this week",
-   "link": "https://cointelegraph.com/markets/cuba-strike-btc-price-three-things-bitcoin-this-week?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-28 10:02",
-   "ts": 1798452134,
-   "title": "GOPAX partially resumes crypto deposits and withdrawals after 52-day halt",
-   "link": "https://cointelegraph.com/news/gopax-resumes-crypto-deposits-withdrawals-52-day?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-28 09:51",
    "ts": 1798451483,
    "title": "South Korea unveils post-quantum cryptography plans for financial and crypto sectors",
@@ -692,16 +740,6 @@
    "title": "Nomura to sell crypto subsidiary Laser Digital to UK firm due to low profitability",
    "link": "https://www.theblock.co/news/business/2026-12-28-nomura-to-sell-crypto-subsidiary-laser-digital-457905",
    "source": "theblock.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-28 08:33",
-   "ts": 1798446825,
-   "title": "China warns of crypto mining malware targeting AI developers",
-   "link": "https://cointelegraph.com/news/china-ai-malware-mine-30-cryptocurrencies?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
    "coins": [],
    "risk": [],
    "good": []
@@ -725,18 +763,6 @@
    "link": "https://www.theblock.co/news/regulation/2026-12-27-israeli-officer-polymarket-bets-457888",
    "source": "theblock.co",
    "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-27 21:20",
-   "ts": 1798406435,
-   "title": "Bitcoin mining difficulty drops 5.9%, making 2026 its first down year ever",
-   "link": "https://www.theblock.co/news/ecosystems/2026-12-27-bitcoin-mining-difficulty-drops-5-9-making-2026-its-first-down-year-ever-457880",
-   "source": "theblock.co",
-   "coins": [
-    "BTC/USDT"
-   ],
    "risk": [],
    "good": []
   }
