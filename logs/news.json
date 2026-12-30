@@ -1,6 +1,120 @@
 {
- "updated": 1798617661,
+ "updated": 1798632061,
  "items": [
+  {
+   "time": "2026-12-30 11:44",
+   "ts": 1798631063,
+   "title": "Coinbase exec links another $1B in Bitcoin to Satoshi Nakamoto",
+   "link": "https://cointelegraph.com/news/satoshi-nakamoto-extra-20800-bitcoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 11:31",
+   "ts": 1798630263,
+   "title": "Brazilian crypto exchange hack exposes the limits of proof of reserves",
+   "link": "https://cryptoslate.com/brazilian-crypto-exchange-hack-exposes-the-limits-of-proof-of-reserves/",
+   "source": "cryptoslate.com",
+   "coins": [],
+   "risk": [
+    "hack"
+   ],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 11:01",
+   "ts": 1798628463,
+   "title": "The Year in Crypto ETFs 2026: Wall Street Built More Doors as Investors Headed for the Exits",
+   "link": "https://decrypt.co/385785/year-crypto-etfs-2026-wall-street-built-more-doors-investors-head-exits",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 11:00",
+   "ts": 1798628400,
+   "title": "Three ways crypto could deepen its ties with Wall Street in 2027",
+   "link": "https://cointelegraph.com/magazine/three-ways-crypto-deepen-ties-wall-street-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 10:31",
+   "ts": 1798626661,
+   "title": "US judge freezes stock perpetuals approvals but leaves Kalshi\u2019s Bitcoin contract untouched",
+   "link": "https://cryptoslate.com/us-judge-freezes-stock-perpetuals-approvals-but-leaves-kalshis-bitcoin-contract-untouched/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 10:25",
+   "ts": 1798626356,
+   "title": "Bitcoin buyers on Coinbase, Binance in focus as $50K breakout stays play",
+   "link": "https://cointelegraph.com/markets/bitcoin-buyers-coinbase-binance-focus-50k-breakout-in-play?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 10:01",
+   "ts": 1798624866,
+   "title": "Bittensor stops producing blocks amid suspected crypto exploit",
+   "link": "https://cointelegraph.com/news/bittensor-halts-block-production-suspected-12m-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [
+    "exploit"
+   ],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 09:31",
+   "ts": 1798623119,
+   "title": "Ethereum validators can stay online and still miss a block reward starting Jan. 7",
+   "link": "https://cryptoslate.com/ethereum-validators-can-stay-online-and-still-miss-a-block-reward-starting-jan-7/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "ETH/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 09:01",
+   "ts": 1798621262,
+   "title": "Crypto hack losses hit a record $9 billion in 2026, more than tripling 2025 levels: DefiLlama",
+   "link": "https://www.theblock.co/news/web3/2026-12-30-record-crypto-hack-in-2026-defillama-454701",
+   "source": "theblock.co",
+   "coins": [],
+   "risk": [
+    "hack"
+   ],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 08:09",
+   "ts": 1798618175,
+   "title": "What EU crypto users need to know about the Jan. 1 tax deadline",
+   "link": "https://cointelegraph.com/news/eu-crypto-user-jan-1-dac8-tax-deadline?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2026-12-30 07:44",
    "ts": 1798616657,
@@ -251,18 +365,6 @@
    "good": []
   },
   {
-   "time": "2026-12-29 19:15",
-   "ts": 1798571739,
-   "title": "One French bank breach accounts for 92% of $254 million in tracked bank thefts",
-   "link": "https://cryptoslate.com/one-french-bank-accounts-for-92-of-batcoinzs-254-1-million-breach-tally/",
-   "source": "cryptoslate.com",
-   "coins": [],
-   "risk": [
-    "breach"
-   ],
-   "good": []
-  },
-  {
    "time": "2026-12-29 19:07",
    "ts": 1798571230,
    "title": "Argentina rules out crypto payments for citizenship amid economic recession",
@@ -320,18 +422,6 @@
    "good": []
   },
   {
-   "time": "2026-12-29 17:25",
-   "ts": 1798565118,
-   "title": "Solana could double from today\u2019s price and still leave a 2025 year-end buyer underwater",
-   "link": "https://cryptoslate.com/solana-could-double-from-todays-price-and-still-leave-a-2025-year-end-buyer-underwater/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "SOL/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-29 16:52",
    "ts": 1798563151,
    "title": "Bitcoin faces $45K downside risk as US Treasury yields climb",
@@ -354,20 +444,6 @@
    ],
    "risk": [],
    "good": []
-  },
-  {
-   "time": "2026-12-29 16:25",
-   "ts": 1798561557,
-   "title": "Bitcoin ETFs drew $449 million in three trading days, but only two funds saw inflows every day",
-   "link": "https://cryptoslate.com/bitcoin-etfs-drew-449-million-in-three-trading-days-but-only-two-funds-saw-inflows-every-day/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": [
-    "inflows"
-   ]
   },
   {
    "time": "2026-12-29 16:17",
@@ -578,52 +654,12 @@
    "good": []
   },
   {
-   "time": "2026-12-28 20:56",
-   "ts": 1798491372,
-   "title": "Aave approves up to $63M to settle Kelp exploit debt on Ethereum",
-   "link": "https://cointelegraph.com/news/aave-approves-up-to-63m-settle-kelp-exploit-debt-ethereum?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "ETH/USDT"
-   ],
-   "risk": [
-    "exploit"
-   ],
-   "good": [
-    "approves"
-   ]
-  },
-  {
    "time": "2026-12-28 20:29",
    "ts": 1798489792,
    "title": "China Takes First Step Toward Sweeping AI Law With New Safety and Liability Rules",
    "link": "https://decrypt.co/385708/china-ai-law-safety-liability-rules",
    "source": "decrypt.co",
    "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-28 19:40",
-   "ts": 1798486806,
-   "title": "Ethereum L2 HPP to shut down mainnet, migrate to Base",
-   "link": "https://cointelegraph.com/news/ethereum-l2-hpp-shut-down-mainnet-migrate-base?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "ETH/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-28 19:17",
-   "ts": 1798485430,
-   "title": "Gold faces worst year since 2013, Bitcoin braces for back-to-back annual losses",
-   "link": "https://cointelegraph.com/news/gold-worst-year-since-2013-bitcoin-braces-back-to-back-annual-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
    "risk": [],
    "good": []
   },
@@ -672,18 +708,6 @@
    "good": []
   },
   {
-   "time": "2026-12-28 16:43",
-   "ts": 1798476209,
-   "title": "Bitcoin holds near $48.5K as US strikes on Cuba weigh on stocks",
-   "link": "https://cointelegraph.com/markets/bitcoin-holds-48k-us-strikes-cuba-weigh-stocks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-28 16:22",
    "ts": 1798474935,
    "title": "Michael Saylor\u2019s Strategy Raises $300 Million, Buys Zero Bitcoin",
@@ -718,43 +742,11 @@
    "good": []
   },
   {
-   "time": "2026-12-28 14:17",
-   "ts": 1798467423,
-   "title": "Strategy pauses Bitcoin purchases, buys back $243M in STRC shares",
-   "link": "https://cointelegraph.com/news/strategy-skips-bitcoin-buy-243m-strc-repurchase?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-28 12:01",
    "ts": 1798459263,
    "title": "The Year in Stablecoins 2026: Wall Street Moves In as Supply Shrinks",
    "link": "https://decrypt.co/385639/the-year-in-stablecoins-2026-wall-street-moves-in-as-supply-shrinks",
    "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-28 09:51",
-   "ts": 1798451483,
-   "title": "South Korea unveils post-quantum cryptography plans for financial and crypto sectors",
-   "link": "https://www.theblock.co/news/regulation/2026-12-28-south-korea-post-quantum-cryptography-plans-457910",
-   "source": "theblock.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-28 09:45",
-   "ts": 1798451158,
-   "title": "Nomura to sell crypto subsidiary Laser Digital to UK firm due to low profitability",
-   "link": "https://www.theblock.co/news/business/2026-12-28-nomura-to-sell-crypto-subsidiary-laser-digital-457905",
-   "source": "theblock.co",
    "coins": [],
    "risk": [],
    "good": []
