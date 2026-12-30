@@ -1,6 +1,106 @@
 {
- "updated": 1798632061,
+ "updated": 1798646461,
  "items": [
+  {
+   "time": "2026-12-30 15:40",
+   "ts": 1798645248,
+   "title": "Ethereum researcher says AI-assisted method beats standard attack on two elliptic curves, withholds details",
+   "link": "https://www.theblock.co/news/ecosystems/2026-12-30-ethereum-researcher-says-ai-assisted-method-beats-standard-attack-on-two-elliptic-curves-withholds-details-458042",
+   "source": "theblock.co",
+   "coins": [
+    "ETH/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 15:00",
+   "ts": 1798642800,
+   "title": "Kraken struggles to restore bank transfers across Brazil, Mexico and Argentina",
+   "link": "https://cryptoslate.com/kraken-struggles-to-restore-bank-transfers-across-brazil-mexico-and-argentina/",
+   "source": "cryptoslate.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 14:46",
+   "ts": 1798641971,
+   "title": "Satoshi\u2019s estimated Bitcoin fortune exceeds public trackers by $1 billion, Coinbase director says",
+   "link": "https://www.theblock.co/news/ecosystems/2026-12-30-satoshis-estimated-bitcoin-fortune-exceeds-public-trackers-by-1-billion-coinbase-director-says-458033",
+   "source": "theblock.co",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 13:48",
+   "ts": 1798638537,
+   "title": "Zcash co-founder aims to make privacy proofs quantum-resistant within weeks",
+   "link": "https://cointelegraph.com/news/zcash-co-founder-quantum-proof-private-transactions-weeks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 13:40",
+   "ts": 1798638058,
+   "title": "21Shares shuts down Solana ETF after $100 million in net outflows",
+   "link": "https://cryptoslate.com/21shares-shuts-down-solana-etf-after-100-million-in-net-outflows/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "SOL/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 13:20",
+   "ts": 1798636830,
+   "title": "Here\u2019s what happened in crypto today",
+   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 13:07",
+   "ts": 1798636072,
+   "title": "US judge freezes approvals for stock perps on Coinbase and Kalshi",
+   "link": "https://cointelegraph.com/news/us-judge-cftc-stock-perpetual-coinbase-bitnomial-kalshi?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 13:03",
+   "ts": 1798635780,
+   "title": "Would Bitcoin survive a zombie apocalypse? Big Questions",
+   "link": "https://cointelegraph.com/magazine/would-bitcoin-survive-a-zombie-apocalypse-big-questions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 12:31",
+   "ts": 1798633894,
+   "title": "Bittensor stopped producing blocks, but one wallet kept selling Wrapped TAO on Ethereum",
+   "link": "https://cryptoslate.com/bittensor-stopped-producing-blocks-but-one-wallet-kept-selling-wrapped-tao-on-ethereum/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "ETH/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2026-12-30 11:44",
    "ts": 1798631063,
@@ -126,16 +226,6 @@
    "good": []
   },
   {
-   "time": "2026-12-30 06:00",
-   "ts": 1798610400,
-   "title": "Here\u2019s what happened in crypto today",
-   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-30 04:50",
    "ts": 1798606254,
    "title": "Strategy\u2019s 12% dividend stock lost investors 12% in just four weeks",
@@ -229,16 +319,6 @@
    "good": []
   },
   {
-   "time": "2026-12-29 22:50",
-   "ts": 1798584620,
-   "title": "Coinbase attacker generated $178 million in apparent deposits using the same USDC",
-   "link": "https://cryptoslate.com/coinbase-attacker-generated-178-million-in-apparent-deposits-using-the-same-usdc/",
-   "source": "cryptoslate.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-29 22:12",
    "ts": 1798582363,
    "title": "Strategy adds 2,500 BTC, but Bitcoin holdings per share fall 5%",
@@ -273,20 +353,6 @@
     "exploit"
    ],
    "good": []
-  },
-  {
-   "time": "2026-12-29 21:40",
-   "ts": 1798580452,
-   "title": "Ethereum upgrade could leave some Lido validators without rewards for 73 days",
-   "link": "https://cryptoslate.com/ethereum-upgrade-could-leave-some-lido-validators-without-rewards-for-73-days/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "ETH/USDT"
-   ],
-   "risk": [],
-   "good": [
-    "upgrade"
-   ]
   },
   {
    "time": "2026-12-29 21:36",
@@ -330,16 +396,6 @@
    "risk": [
     "hack"
    ],
-   "good": []
-  },
-  {
-   "time": "2026-12-29 20:30",
-   "ts": 1798576231,
-   "title": "Google traces Gemini 4 code theft to an employee credential vulnerability",
-   "link": "https://cryptoslate.com/google-traces-gemini-4-code-theft-to-an-employee-credential-vulnerability/",
-   "source": "cryptoslate.com",
-   "coins": [],
-   "risk": [],
    "good": []
   },
   {
@@ -600,34 +656,12 @@
    ]
   },
   {
-   "time": "2026-12-29 04:57",
-   "ts": 1798520250,
-   "title": "Coinbase hacker began prepping 19 months before attack: BitOK",
-   "link": "https://cointelegraph.com/news/coinbase-hacker-probed-crypto-exchanges-for-19-months-before-attack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-29 04:36",
    "ts": 1798519012,
    "title": "Putin signs law imposing up to five years in prison for illegal crypto mining",
    "link": "https://www.theblock.co/news/regulation/2026-12-28-putin-signs-law-illegal-crypto-mining-457944",
    "source": "theblock.co",
    "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-29 00:20",
-   "ts": 1798503645,
-   "title": "Aave proposal seeks to accelerate $477M leveraged ETH unwind",
-   "link": "https://cointelegraph.com/news/aave-proposal-seeks-to-accelerate-477m-leveraged-eth-unwind?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "ETH/USDT"
-   ],
    "risk": [],
    "good": []
   },
@@ -639,18 +673,6 @@
    "source": "decrypt.co",
    "coins": [],
    "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-28 21:14",
-   "ts": 1798492485,
-   "title": "Bitget Wallet denies breach after discovery of fake AI agent tools",
-   "link": "https://cointelegraph.com/news/bitget-wallet-denies-breach-discovery-fake-ai-agent-tools?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [
-    "breach"
-   ],
    "good": []
   },
   {
@@ -716,38 +738,6 @@
    "coins": [
     "BTC/USDT"
    ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-28 15:58",
-   "ts": 1798473508,
-   "title": "Strategy skips bitcoin purchases, spends $243 million on STRC buyback as Strive adds 94 BTC",
-   "link": "https://www.theblock.co/news/markets/2026-12-28-strategy-skips-bitcoin-purchases-spends-243-million-strc-buyback-strive-adds-94-btc-457923",
-   "source": "theblock.co",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-28 15:01",
-   "ts": 1798470063,
-   "title": "The Year in Quantum Computing 2026: Forcing Crypto's Hand",
-   "link": "https://decrypt.co/385036/the-year-in-quantum-computing-2026-forcing-cryptos-hand",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-28 12:01",
-   "ts": 1798459263,
-   "title": "The Year in Stablecoins 2026: Wall Street Moves In as Supply Shrinks",
-   "link": "https://decrypt.co/385639/the-year-in-stablecoins-2026-wall-street-moves-in-as-supply-shrinks",
-   "source": "decrypt.co",
-   "coins": [],
    "risk": [],
    "good": []
   }
