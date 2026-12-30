@@ -1,6 +1,67 @@
 {
- "updated": 1798588861,
+ "updated": 1798603261,
  "items": [
+  {
+   "time": "2026-12-30 03:10",
+   "ts": 1798600235,
+   "title": "Aave restricts Chainlink deposits while expanding capacity for Coinbase\u2019s wrapped Bitcoin",
+   "link": "https://cryptoslate.com/aave-restricts-chainlink-deposits-while-expanding-capacity-for-coinbases-wrapped-bitcoin/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "BTC/USDT",
+    "LINK/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 01:54",
+   "ts": 1798595658,
+   "title": "Microsoft AI CEO calls for \u2018outright ban\u2019 on self-sustaining AI agents",
+   "link": "https://cointelegraph.com/news/microsoft-ai-ceo-calls-for-outright-ban-on-self-sustaining-ai-agents?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [
+    "ban"
+   ],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 01:40",
+   "ts": 1798594817,
+   "title": "Claude collected hardware serial numbers and VPN information in fraud detection tests",
+   "link": "https://cryptoslate.com/claude-collected-hardware-serial-numbers-and-vpn-information-in-fraud-detection-tests/",
+   "source": "cryptoslate.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 01:07",
+   "ts": 1798592859,
+   "title": "Massachusetts judge holds firm, denies Kalshi\u2019s bid to dismiss state\u2019s sports betting lawsuit",
+   "link": "https://www.theblock.co/news/regulation/2026-12-29-massachusetts-judge-firm-denies-kalshis-bid-dismiss-states-sports-betting-lawsuit-458013",
+   "source": "theblock.co",
+   "coins": [],
+   "risk": [
+    "lawsuit"
+   ],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 00:10",
+   "ts": 1798589412,
+   "title": "Aave proposal could expose $139.6 million Ethereum staking strategy to premature liquidations",
+   "link": "https://cryptoslate.com/aave-proposal-could-expose-139-6-million-ethereum-staking-strategy-to-premature-liquidations/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "ETH/USDT"
+   ],
+   "risk": [
+    "liquidations"
+   ],
+   "good": []
+  },
   {
    "time": "2026-12-29 23:02",
    "ts": 1798585360,
@@ -311,18 +372,6 @@
    "good": []
   },
   {
-   "time": "2026-12-29 14:00",
-   "ts": 1798552803,
-   "title": "How a one-cent move in BlackRock\u2019s Bitcoin ETF could cost JPMorgan investors $300",
-   "link": "https://cryptoslate.com/how-a-one-cent-move-in-blackrocks-bitcoin-etf-could-cost-jpmorgan-investors-300/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-29 13:46",
    "ts": 1798552005,
    "title": "Metaplanet invests in Japanese fintech Nudge, plans Bitcoin rewards card",
@@ -340,16 +389,6 @@
    "title": "South Korea\u2019s FTC backs plan to let crypto exchanges hire market makers",
    "link": "https://cointelegraph.com/news/south-koreas-ftc-plan-crypto-exchanges-hire-market-makers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-29 12:50",
-   "ts": 1798548646,
-   "title": "Crypto lending\u2019s $53 billion market is creating new ways for projects to finance development",
-   "link": "https://cryptoslate.com/crypto-lendings-53-billion-market-is-creating-new-ways-for-projects-to-finance-development/",
-   "source": "cryptoslate.com",
    "coins": [],
    "risk": [],
    "good": []
@@ -383,18 +422,6 @@
    "link": "https://decrypt.co/resources/who-are-lazarus-group-and-tradertraitor-inside-north-koreas-hacking-groups",
    "source": "decrypt.co",
    "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-29 11:30",
-   "ts": 1798543816,
-   "title": "Bitcoin buyers returned over Christmas but one crucial warning signal got worse",
-   "link": "https://cryptoslate.com/bitcoin-buyers-returned-over-christmas-but-one-crucial-warning-signal-got-worse/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "BTC/USDT"
-   ],
    "risk": [],
    "good": []
   },
@@ -703,18 +730,6 @@
    "good": []
   },
   {
-   "time": "2026-12-28 12:16",
-   "ts": 1798460169,
-   "title": "eCash warns Cashtab breach may have exposed users\u2019 seed phrases",
-   "link": "https://cointelegraph.com/news/ecash-warns-malicious-wallet-exposed-users-seed-phrases?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [
-    "breach"
-   ],
-   "good": []
-  },
-  {
    "time": "2026-12-28 12:01",
    "ts": 1798459263,
    "title": "The Year in Stablecoins 2026: Wall Street Moves In as Supply Shrinks",
@@ -753,16 +768,6 @@
    "coins": [
     "BTC/USDT"
    ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-28 02:09",
-   "ts": 1798423749,
-   "title": "Israeli officer indicted for Iran strike Polymarket bets also wagered on Yemen strike 23 minutes before public warning",
-   "link": "https://www.theblock.co/news/regulation/2026-12-27-israeli-officer-polymarket-bets-457888",
-   "source": "theblock.co",
-   "coins": [],
    "risk": [],
    "good": []
   }
