@@ -1,6 +1,188 @@
 {
- "updated": 1798646461,
+ "updated": 1798660861,
  "items": [
+  {
+   "time": "2026-12-30 19:38",
+   "ts": 1798659507,
+   "title": "New York overhauls stablecoin rules ahead of GENIUS Act rollout",
+   "link": "https://cointelegraph.com/news/new-york-overhauls-stablecoin-rules-genius-act-rollout?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 19:13",
+   "ts": 1798658030,
+   "title": "Trump signs DEATH BETS Act, banning prediction market bets on war and assassination",
+   "link": "https://www.theblock.co/news/regulation/2026-12-30-trump-signs-death-bets-act-banning-prediction-market-bets-on-war-and-assassination-458058",
+   "source": "theblock.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 19:09",
+   "ts": 1798657785,
+   "title": "Ethereum researcher claims AI advance that could weaken crypto wallet security",
+   "link": "https://cointelegraph.com/news/ethereum-foundation-researcher-claims-unverified-advance-in-elliptic-curve-cryptography?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "ETH/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 19:00",
+   "ts": 1798657236,
+   "title": "Ledger CTO calls out AI researchers for \u201cnever showing the evidence\u201d behind cryptography claims",
+   "link": "https://cryptoslate.com/ledger-cto-calls-out-ai-researchers-for-never-showing-the-evidence-behind-cryptography-claims/",
+   "source": "cryptoslate.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 18:46",
+   "ts": 1798656364,
+   "title": "An Anonymous GitHub User May Have Solved One of Math\u2019s Biggest Problems With Claude",
+   "link": "https://decrypt.co/385827/anonymous-github-user-solved-math-biggest-problems-claude",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 18:25",
+   "ts": 1798655150,
+   "title": "Bittensor co-founder pledges to repay users after $39M hack",
+   "link": "https://cointelegraph.com/news/bittensor-co-founder-pledges-reimburse-users-following-39m-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [
+    "hack"
+   ],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 18:00",
+   "ts": 1798653606,
+   "title": "How an AI assistant can give you the right hotel dates and still miss the cancellation deadline",
+   "link": "https://cryptoslate.com/how-an-ai-assistant-can-give-you-the-right-hotel-dates-and-still-miss-the-cancellation-deadline/",
+   "source": "cryptoslate.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 17:46",
+   "ts": 1798652792,
+   "title": "SpaceX Stock Sinks After Musk\u2019s Engineers Get Caught Secretly Using Claude to Train Grok",
+   "link": "https://decrypt.co/385814/spacex-stock-sinks-musk-engineers-secretly-using-claude-train-grok",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 17:35",
+   "ts": 1798652100,
+   "title": "The Trillion-Dollar Haircut",
+   "link": "https://www.theblock.co/newsletters/data-and-insights/2026-12-30-the-trillion-dollar-haircut-etf-carnage-456572",
+   "source": "theblock.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 17:22",
+   "ts": 1798651338,
+   "title": "New York regulator aligns stablecoin rules with GENIUS Act ahead of January rollout",
+   "link": "https://www.theblock.co/news/regulation/2026-12-30-new-york-regulator-aligns-stablecoin-rules-with-genius-act-ahead-of-january-rollout-458052",
+   "source": "theblock.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 17:01",
+   "ts": 1798650062,
+   "title": "21Shares Is Closing Its Dogecoin, Ethereum and Solana ETFs",
+   "link": "https://decrypt.co/385812/21shares-closing-dogecoin-ethereum-solana-etfs",
+   "source": "decrypt.co",
+   "coins": [
+    "ETH/USDT",
+    "SOL/USDT",
+    "DOGE/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 17:00",
+   "ts": 1798650050,
+   "title": "Why a Bitcoin block with 10 fewer transactions took up over twice the space",
+   "link": "https://cryptoslate.com/why-a-bitcoin-block-with-10-fewer-transactions-took-up-over-twice-the-space/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 16:36",
+   "ts": 1798648618,
+   "title": "Coinbase Confirms Christmas Day Hack Cost It $87.5 Million, Blames It on Solana Deposit Bug in Its Software",
+   "link": "https://decrypt.co/385809/coinbase-hack-cost-87-5-million-solana-bug",
+   "source": "decrypt.co",
+   "coins": [
+    "SOL/USDT"
+   ],
+   "risk": [
+    "hack"
+   ],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 16:21",
+   "ts": 1798647692,
+   "title": "Why Coinbase may need a new clearinghouse for Bitcoin perpetuals",
+   "link": "https://cointelegraph.com/news/why-coinbase-may-need-new-clearinghouse-bitcoin-perpetuals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 16:00",
+   "ts": 1798646451,
+   "title": "Bitcoin\u2019s 30-minute rally beat every two-hour net move after Fed minutes this year",
+   "link": "https://cryptoslate.com/bitcoins-30-minute-rally-beat-every-two-hour-net-move-after-fed-minutes-this-year/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": [
+    "rally"
+   ]
+  },
+  {
+   "time": "2026-12-30 15:59",
+   "ts": 1798646341,
+   "title": "Bitcoin price tests $49K as markets brace for Fed minutes",
+   "link": "https://cointelegraph.com/markets/bitcoin-price-tests-49k-as-markets-brace-for-fed-minutes?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2026-12-30 15:40",
    "ts": 1798645248,
@@ -226,16 +408,6 @@
    "good": []
   },
   {
-   "time": "2026-12-30 04:50",
-   "ts": 1798606254,
-   "title": "Strategy\u2019s 12% dividend stock lost investors 12% in just four weeks",
-   "link": "https://cryptoslate.com/strategys-12-dividend-stock-lost-investors-12-in-just-four-weeks/",
-   "source": "cryptoslate.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-30 03:58",
    "ts": 1798603096,
    "title": "Coinbase confirms $87.5M loss from Christmas Day exploit",
@@ -245,19 +417,6 @@
    "risk": [
     "exploit"
    ],
-   "good": []
-  },
-  {
-   "time": "2026-12-30 03:10",
-   "ts": 1798600235,
-   "title": "Aave restricts Chainlink deposits while expanding capacity for Coinbase\u2019s wrapped Bitcoin",
-   "link": "https://cryptoslate.com/aave-restricts-chainlink-deposits-while-expanding-capacity-for-coinbases-wrapped-bitcoin/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "BTC/USDT",
-    "LINK/USDT"
-   ],
-   "risk": [],
    "good": []
   },
   {
@@ -273,16 +432,6 @@
    "good": []
   },
   {
-   "time": "2026-12-30 01:40",
-   "ts": 1798594817,
-   "title": "Claude collected hardware serial numbers and VPN information in fraud detection tests",
-   "link": "https://cryptoslate.com/claude-collected-hardware-serial-numbers-and-vpn-information-in-fraud-detection-tests/",
-   "source": "cryptoslate.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-30 01:07",
    "ts": 1798592859,
    "title": "Massachusetts judge holds firm, denies Kalshi\u2019s bid to dismiss state\u2019s sports betting lawsuit",
@@ -291,20 +440,6 @@
    "coins": [],
    "risk": [
     "lawsuit"
-   ],
-   "good": []
-  },
-  {
-   "time": "2026-12-30 00:10",
-   "ts": 1798589412,
-   "title": "Aave proposal could expose $139.6 million Ethereum staking strategy to premature liquidations",
-   "link": "https://cryptoslate.com/aave-proposal-could-expose-139-6-million-ethereum-staking-strategy-to-premature-liquidations/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "ETH/USDT"
-   ],
-   "risk": [
-    "liquidations"
    ],
    "good": []
   },
@@ -578,48 +713,6 @@
    "good": []
   },
   {
-   "time": "2026-12-29 11:00",
-   "ts": 1798542020,
-   "title": "Bitcoin capital outflows hit \u2018record\u2019 pace as realized cap falls 6.6%",
-   "link": "https://cointelegraph.com/markets/bitcoin-record-capital-outflows-continue-realized-cap-contracts?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-29 11:00",
-   "ts": 1798542000,
-   "title": "Crypto\u2019s biggest market winners and losers of 2026",
-   "link": "https://cointelegraph.com/magazine/cryptos-biggest-market-winners-losers-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-29 10:35",
-   "ts": 1798540556,
-   "title": "Putin signs law requiring crypto exchanges to withhold investor taxes",
-   "link": "https://cointelegraph.com/news/putin-law-require-exchanges-withhold-taxes?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-29 09:42",
-   "ts": 1798537338,
-   "title": "Lido plans January governance vote for post-quantum staking transition",
-   "link": "https://cointelegraph.com/news/lido-january-vote-post-quantum-staking-transition?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-29 09:17",
    "ts": 1798535877,
    "title": "Artemis shuts down crypto business following acquisition by Token Terminal",
@@ -628,20 +721,6 @@
    "coins": [],
    "risk": [],
    "good": []
-  },
-  {
-   "time": "2026-12-29 08:29",
-   "ts": 1798532949,
-   "title": "Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows",
-   "link": "https://cointelegraph.com/markets/bitcoin-etf-inflow-streak-449-million-three-day?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": [
-    "inflows"
-   ]
   },
   {
    "time": "2026-12-29 08:12",
@@ -682,62 +761,6 @@
    "link": "https://decrypt.co/385708/china-ai-law-safety-liability-rules",
    "source": "decrypt.co",
    "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-28 18:56",
-   "ts": 1798484190,
-   "title": "Users Find 'Spyware' in Claude Desktop. Anthropic Calls It a Test",
-   "link": "https://decrypt.co/385700/claude-desktop-spyware-keystrokes-scan-pc-anthropic",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-28 18:45",
-   "ts": 1798483516,
-   "title": "Vietnam grants SCEX its first crypto exchange license as regulated market takes shape",
-   "link": "https://www.theblock.co/news/regulation/2026-12-28-vietnam-grants-scex-first-crypto-exchange-license-regulated-market-takes-shape-457936",
-   "source": "theblock.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-28 17:50",
-   "ts": 1798480247,
-   "title": "Trump Drops Bombs on Cuba, Bitcoin Drops Below $48,000",
-   "link": "https://decrypt.co/385682/trump-drops-bombs-cuba-bitcoin-drops-below",
-   "source": "decrypt.co",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-28 16:58",
-   "ts": 1798477081,
-   "title": "Mt. Gox Wallets Move $1.66 Billion in Bitcoin, Nearly Emptying the Defunct Exchange's Stash",
-   "link": "https://decrypt.co/385679/mt-gox-wallets-move-billion-bitcoin-nearly-emptying-stash",
-   "source": "decrypt.co",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-28 16:22",
-   "ts": 1798474935,
-   "title": "Michael Saylor\u2019s Strategy Raises $300 Million, Buys Zero Bitcoin",
-   "link": "https://decrypt.co/385676/michael-saylor-strategy-raises-300-million-buys-zero-bitcoin",
-   "source": "decrypt.co",
-   "coins": [
-    "BTC/USDT"
-   ],
    "risk": [],
    "good": []
   }
