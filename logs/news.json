@@ -1,6 +1,48 @@
 {
- "updated": 1798603261,
+ "updated": 1798617661,
  "items": [
+  {
+   "time": "2026-12-30 07:44",
+   "ts": 1798616657,
+   "title": "South Korea blocks Naver Financial\u2019s bid for Upbit operator Dunamu",
+   "link": "https://cointelegraph.com/news/south-koreas-ftc-blocks-naver-acquisition-upbit-dunamu?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 06:00",
+   "ts": 1798610400,
+   "title": "Here\u2019s what happened in crypto today",
+   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 04:50",
+   "ts": 1798606254,
+   "title": "Strategy\u2019s 12% dividend stock lost investors 12% in just four weeks",
+   "link": "https://cryptoslate.com/strategys-12-dividend-stock-lost-investors-12-in-just-four-weeks/",
+   "source": "cryptoslate.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 03:58",
+   "ts": 1798603096,
+   "title": "Coinbase confirms $87.5M loss from Christmas Day exploit",
+   "link": "https://cointelegraph.com/news/coinbase-confirms-875m-loss-from-christmas-day-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [
+    "exploit"
+   ],
+   "good": []
+  },
   {
    "time": "2026-12-30 03:10",
    "ts": 1798600235,
@@ -78,16 +120,6 @@
    "title": "Coinbase attacker generated $178 million in apparent deposits using the same USDC",
    "link": "https://cryptoslate.com/coinbase-attacker-generated-178-million-in-apparent-deposits-using-the-same-usdc/",
    "source": "cryptoslate.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-29 22:19",
-   "ts": 1798582786,
-   "title": "Here\u2019s what happened in crypto today",
-   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
    "coins": [],
    "risk": [],
    "good": []
@@ -345,18 +377,6 @@
    "source": "theblock.co",
    "coins": [
     "ETH/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-29 15:25",
-   "ts": 1798557932,
-   "title": "Bitcoin bears could predict the selloff correctly and still lose money",
-   "link": "https://cryptoslate.com/bitcoin-bears-could-predict-the-selloff-correctly-and-still-lose-money/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "BTC/USDT"
    ],
    "risk": [],
    "good": []
@@ -710,26 +730,6 @@
    "good": []
   },
   {
-   "time": "2026-12-28 13:48",
-   "ts": 1798465721,
-   "title": "Vietnam grants first crypto exchange license to SCEX",
-   "link": "https://cointelegraph.com/news/vietnam-first-crypto-exchange-license-scex?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-28 13:02",
-   "ts": 1798462944,
-   "title": "South Korea plans quantum-risk checks for crypto listings in H2 2027",
-   "link": "https://cointelegraph.com/news/south-korea-quantum-risk-checks-crypto-listings-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-28 12:01",
    "ts": 1798459263,
    "title": "The Year in Stablecoins 2026: Wall Street Moves In as Supply Shrinks",
@@ -756,18 +756,6 @@
    "link": "https://www.theblock.co/news/business/2026-12-28-nomura-to-sell-crypto-subsidiary-laser-digital-457905",
    "source": "theblock.co",
    "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-28 07:01",
-   "ts": 1798441302,
-   "title": "Mt. Gox moves $1.66 billion worth of bitcoin to fresh wallets after six-month pause",
-   "link": "https://www.theblock.co/news/business/2026-12-28-mt-gox-moves-bitcoin-to-fresh-wallets-457896",
-   "source": "theblock.co",
-   "coins": [
-    "BTC/USDT"
-   ],
    "risk": [],
    "good": []
   }
