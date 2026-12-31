@@ -1,6 +1,58 @@
 {
- "updated": 1798704061,
+ "updated": 1798718461,
  "items": [
+  {
+   "time": "2026-12-31 11:35",
+   "ts": 1798716904,
+   "title": "Why Bitcoin longs can still pay shorts when Binance perpetuals trade below spot",
+   "link": "https://cryptoslate.com/why-bitcoin-longs-can-still-pay-shorts-when-binance-perpetuals-trade-below-spot/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-31 10:25",
+   "ts": 1798712750,
+   "title": "Bitcoin active addresses fall 11% in a week to lowest since 2019",
+   "link": "https://cointelegraph.com/markets/bitcoin-active-addresses-fall-2019-levels-return?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-31 09:13",
+   "ts": 1798708415,
+   "title": "Cambodia detains North Korean man over fraud, money laundering charges linked to $1.2 billion in bitcoin transfers: report",
+   "link": "https://www.theblock.co/news/regulation/2026-12-31-cambodia-detains-north-korean-man-bitcoin-458079",
+   "source": "theblock.co",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [
+    "charges"
+   ],
+   "good": []
+  },
+  {
+   "time": "2026-12-31 08:38",
+   "ts": 1798706309,
+   "title": "Bitcoin ETFs draw $53M in inflows on penultimate trading day of 2026",
+   "link": "https://cointelegraph.com/news/bitcoin-etfs-53m-inflows-final-trading-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": [
+    "inflows"
+   ]
+  },
   {
    "time": "2026-12-31 07:42",
    "ts": 1798702979,
@@ -276,16 +328,6 @@
    "good": []
   },
   {
-   "time": "2026-12-30 18:00",
-   "ts": 1798653606,
-   "title": "How an AI assistant can give you the right hotel dates and still miss the cancellation deadline",
-   "link": "https://cryptoslate.com/how-an-ai-assistant-can-give-you-the-right-hotel-dates-and-still-miss-the-cancellation-deadline/",
-   "source": "cryptoslate.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-30 17:46",
    "ts": 1798652792,
    "title": "SpaceX Stock Sinks After Musk\u2019s Engineers Get Caught Secretly Using Claude to Train Grok",
@@ -458,7 +500,7 @@
   {
    "time": "2026-12-30 10:25",
    "ts": 1798626356,
-   "title": "Bitcoin buyers on Coinbase, Binance in focus as $50K breakout stays play",
+   "title": "Bitcoin buyers on Coinbase, Binance in focus as $50K breakout stays in play",
    "link": "https://cointelegraph.com/markets/bitcoin-buyers-coinbase-binance-focus-50k-breakout-in-play?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "source": "cointelegraph.com",
    "coins": [
@@ -614,18 +656,6 @@
    "good": []
   },
   {
-   "time": "2026-12-29 20:35",
-   "ts": 1798576554,
-   "title": "Ethereum to pause attester slashing amid AI security concerns",
-   "link": "https://cointelegraph.com/news/ethereum-to-pause-attester-slashing-over-ai-security-concerns?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "ETH/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-29 20:34",
    "ts": 1798576497,
    "title": "FBI Investigates Hack That Stole Code From Google\u2019s Most Powerful AI Model",
@@ -656,16 +686,6 @@
    "coins": [
     "BTC/USDT"
    ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-29 19:07",
-   "ts": 1798571230,
-   "title": "Argentina rules out crypto payments for citizenship amid economic recession",
-   "link": "https://cointelegraph.com/news/argentina-rules-out-crypto-payments-citizenship-economic-recession?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
    "risk": [],
    "good": []
   },
@@ -744,28 +764,6 @@
    "coins": [],
    "risk": [],
    "good": []
-  },
-  {
-   "time": "2026-12-29 09:17",
-   "ts": 1798535877,
-   "title": "Artemis shuts down crypto business following acquisition by Token Terminal",
-   "link": "https://www.theblock.co/news/business/2026-12-29-artemis-shuts-down-crypto-business-457964",
-   "source": "theblock.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-29 08:12",
-   "ts": 1798531951,
-   "title": "South Korea to ease restrictions to promote blockchain adoption among financial institutions",
-   "link": "https://www.theblock.co/news/regulation/2026-12-29-south-korea-ease-regulations-promote-blockchain-457955",
-   "source": "theblock.co",
-   "coins": [],
-   "risk": [],
-   "good": [
-    "adoption"
-   ]
   }
  ]
 }

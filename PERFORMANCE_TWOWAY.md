@@ -1,12 +1,12 @@
 # Crypto agent - performance (Two-way agent)
 
-_Updated 2026-12-31 08:01 UTC (last candle 2026-12-31 04:00 UTC). Paper trading with virtual money - not financial advice._
+_Updated 2026-12-31 12:01 UTC (last candle 2026-12-31 08:00 UTC). Paper trading with virtual money - not financial advice._
 
 ## Overall
 
 | Portfolio value | Total return | Closed trades after tax* | Closed trades | Wins | Losses | Win rate | Average per trade | Average win | Average loss | Realised P&L | Profit factor | TP hits | SL hits | Other exits |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| $9,998.62 | -0.01% | +0.00% | 0 | 0 | 0 | 0% | +0.00% | +0.00% | +0.00% | +$0.00 | 0.00 | 0 | 0 | 0 |
+| $10,010.05 | +0.10% | +0.00% | 0 | 0 | 0 | 0% | +0.00% | +0.00% | +0.00% | +$0.00 | 0.00 | 0 | 0 | 0 |
 
 _* Indian tax rule for crypto: 31.2% on every winning trade, losses cannot be deducted._
 
@@ -18,7 +18,7 @@ No closed trades yet.
 
 | Coin | Side | Entry | Stop-loss | Take-profit | Now | Unrealised P&L |
 |---|---|---|---|---|---|---|
-| AVAX/USDT | SHORT | 5.744 | 6.379 | 4.61 | 5.746 | -$1.38 (-0.1%) |
+| AVAX/USDT | SHORT | 5.744 | 6.321 | 4.61 | 5.68 | +$10.05 (+1.0%) |
 
 ## Current strategy
 
