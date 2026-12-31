@@ -20,7 +20,7 @@ Champion strategy (promoted 2026-12-29 13:51 UTC):
 
 [Two-way agent]
 
-Paper portfolio: cash 10000.00, positions: none
+Paper portfolio: cash 9000.00, positions: AVAX/USDT
 
 Recent learning decisions:
   2026-12-29 13:51 UTC  PROMOTED  first strategy

@@ -1,12 +1,12 @@
 # Crypto agent - performance (Two-way agent)
 
-_Updated 2026-12-31 00:01 UTC (last candle 2026-12-30 20:00 UTC). Paper trading with virtual money - not financial advice._
+_Updated 2026-12-31 04:01 UTC (last candle 2026-12-31 00:00 UTC). Paper trading with virtual money - not financial advice._
 
 ## Overall
 
 | Portfolio value | Total return | Closed trades after tax* | Closed trades | Wins | Losses | Win rate | Average per trade | Average win | Average loss | Realised P&L | Profit factor | TP hits | SL hits | Other exits |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| $10,000.00 | +0.00% | +0.00% | 0 | 0 | 0 | 0% | +0.00% | +0.00% | +0.00% | +$0.00 | 0.00 | 0 | 0 | 0 |
+| $9,998.50 | -0.01% | +0.00% | 0 | 0 | 0 | 0% | +0.00% | +0.00% | +0.00% | +$0.00 | 0.00 | 0 | 0 | 0 |
 
 _* Indian tax rule for crypto: 31.2% on every winning trade, losses cannot be deducted._
 
@@ -16,7 +16,9 @@ No closed trades yet.
 
 ## Open positions
 
-None - holding $10,000.00 cash.
+| Coin | Side | Entry | Stop-loss | Take-profit | Now | Unrealised P&L |
+|---|---|---|---|---|---|---|
+| AVAX/USDT | SHORT | 5.744 | 6.392 | 4.61 | 5.747 | -$1.50 (-0.1%) |
 
 ## Current strategy
 
@@ -24,6 +26,8 @@ TREND: buy when EMA5 > EMA245 and 22-bar momentum > 0.8%; volume > 2.0x its 43-b
 
 ## Last 25 signals
 
-No signals yet.
+| # | Coin | Side | Opened (UTC) | Entry | SL | TP | Closed (UTC) | Exit | Result | P&L |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | AVAX/USDT | SHORT | 2026-12-31 04:01 | 5.744 | 6.392 | 4.61 |  |  | OPEN |  |
 
 Full record: [logs/twoway/signals.csv](logs/twoway/signals.csv)

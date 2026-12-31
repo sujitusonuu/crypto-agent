@@ -1,6 +1,52 @@
 {
- "updated": 1798675261,
+ "updated": 1798689661,
  "items": [
+  {
+   "time": "2026-12-31 02:40",
+   "ts": 1798684828,
+   "title": "Leveraged funds increased their net bearish XRP exposure to nearly 46 million tokens",
+   "link": "https://cryptoslate.com/leveraged-funds-increased-their-net-bearish-xrp-exposure-to-nearly-46-million-tokens/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "XRP/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-31 02:14",
+   "ts": 1798683245,
+   "title": "Bitcoin briefly tops $51K as $350M in BTC shorts liquidated",
+   "link": "https://cointelegraph.com/markets/bitcoin-briefly-tops-51k-as-350m-in-btc-shorts-liquidated?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-31 01:30",
+   "ts": 1798680631,
+   "title": "Zcash and NEAR captured 97% of December trading among 11 new US altcoin ETFs",
+   "link": "https://cryptoslate.com/zcash-and-near-captured-97-of-december-trading-among-11-new-us-altcoin-etfs/",
+   "source": "cryptoslate.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-31 00:30",
+   "ts": 1798677058,
+   "title": "Cardano\u2019s Mithril budget drops tools that could turn an hour of operator setup into five minutes",
+   "link": "https://cryptoslate.com/cardanos-mithril-budget-drops-tools-that-could-turn-an-hour-of-operator-setup-into-five-minutes/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "ADA/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2026-12-30 23:26",
    "ts": 1798673218,
@@ -316,16 +362,6 @@
    "good": []
   },
   {
-   "time": "2026-12-30 15:00",
-   "ts": 1798642800,
-   "title": "Kraken struggles to restore bank transfers across Brazil, Mexico and Argentina",
-   "link": "https://cryptoslate.com/kraken-struggles-to-restore-bank-transfers-across-brazil-mexico-and-argentina/",
-   "source": "cryptoslate.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-30 14:46",
    "ts": 1798641971,
    "title": "Satoshi\u2019s estimated Bitcoin fortune exceeds public trackers by $1 billion, Coinbase director says",
@@ -348,18 +384,6 @@
    "good": []
   },
   {
-   "time": "2026-12-30 13:40",
-   "ts": 1798638058,
-   "title": "21Shares shuts down Solana ETF after $100 million in net outflows",
-   "link": "https://cryptoslate.com/21shares-shuts-down-solana-etf-after-100-million-in-net-outflows/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "SOL/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-30 13:07",
    "ts": 1798636072,
    "title": "US judge freezes approvals for stock perps on Coinbase and Kalshi",
@@ -377,18 +401,6 @@
    "source": "cointelegraph.com",
    "coins": [
     "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-30 12:31",
-   "ts": 1798633894,
-   "title": "Bittensor stopped producing blocks, but one wallet kept selling Wrapped TAO on Ethereum",
-   "link": "https://cryptoslate.com/bittensor-stopped-producing-blocks-but-one-wallet-kept-selling-wrapped-tao-on-ethereum/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "ETH/USDT"
    ],
    "risk": [],
    "good": []
@@ -683,18 +695,6 @@
    "link": "https://decrypt.co/385755/anthropic-spyware-claude-desktop-smartphone-too",
    "source": "decrypt.co",
    "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-29 16:52",
-   "ts": 1798563151,
-   "title": "Bitcoin faces $45K downside risk as US Treasury yields climb",
-   "link": "https://cointelegraph.com/markets/bitcoin-faces-45k-downside-risk-us-treasury-yields-climb?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
    "risk": [],
    "good": []
   },
