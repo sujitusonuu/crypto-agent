@@ -1,6 +1,30 @@
 {
- "updated": 1798689661,
+ "updated": 1798696748,
  "items": [
+  {
+   "time": "2026-12-31 05:09",
+   "ts": 1798693747,
+   "title": "Bitcoin dev stands by Waystone compromise despite NSA warning",
+   "link": "https://cointelegraph.com/news/bitcoin-dev-stands-by-waystone-compromise-despite-nsa-warning?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-31 04:50",
+   "ts": 1798692647,
+   "title": "Ethereum could go quantum-resistant while your wallet keeps accepting vulnerable signatures",
+   "link": "https://cryptoslate.com/ethereum-could-go-quantum-resistant-while-your-wallet-keeps-accepting-vulnerable-signatures/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "ETH/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2026-12-31 02:40",
    "ts": 1798684828,
@@ -50,7 +74,7 @@
   {
    "time": "2026-12-30 23:26",
    "ts": 1798673218,
-   "title": "US agencies name cryptographic algorithms at risk from AI advances",
+   "title": "NSA names cryptographic algorithms at risk from AI advances",
    "link": "https://cointelegraph.com/news/us-agencies-identify-cryptography-at-risk-from-ai-advances?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "source": "cointelegraph.com",
    "coins": [],
@@ -78,16 +102,6 @@
    "coins": [
     "BTC/USDT"
    ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-30 22:19",
-   "ts": 1798669194,
-   "title": "Here\u2019s what happened in crypto today",
-   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
    "risk": [],
    "good": []
   },
@@ -322,20 +336,6 @@
    ],
    "risk": [],
    "good": []
-  },
-  {
-   "time": "2026-12-30 16:00",
-   "ts": 1798646451,
-   "title": "Bitcoin\u2019s 30-minute rally beat every two-hour net move after Fed minutes this year",
-   "link": "https://cryptoslate.com/bitcoins-30-minute-rally-beat-every-two-hour-net-move-after-fed-minutes-this-year/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": [
-    "rally"
-   ]
   },
   {
    "time": "2026-12-30 15:59",
@@ -763,16 +763,6 @@
    "good": [
     "adoption"
    ]
-  },
-  {
-   "time": "2026-12-29 04:36",
-   "ts": 1798519012,
-   "title": "Putin signs law imposing up to five years in prison for illegal crypto mining",
-   "link": "https://www.theblock.co/news/regulation/2026-12-28-putin-signs-law-illegal-crypto-mining-457944",
-   "source": "theblock.co",
-   "coins": [],
-   "risk": [],
-   "good": []
   }
  ]
 }
