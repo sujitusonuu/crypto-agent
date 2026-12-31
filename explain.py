@@ -77,7 +77,7 @@ def explain(g, ds, t=None, sig=None):
         if g["htf_filter"]:
             k.append(ck("Own long-term trend", beyond(c, d["htf"][t]), f"{c / d['htf'][t] - 1:+.1%} vs its {g['htf_days']}-day trend"))
         if g["max_atr_pct"] < 1:
-            k.append(ck("Calm enough", not atr / c > g["max_atr_pct"], f"volatility {atr / c:.1%}, limit {g['max_atr_pct']:.1%}"))
+            k.append(ck("Calm enough", not atr / c > g["max_atr_pct"], f"volatility {atr / c:.2%}, limit {g['max_atr_pct']:.2%}"))
         return k
 
     market = [m for side in sig.sides for m in market_rules(side)]
@@ -92,10 +92,10 @@ def explain(g, ds, t=None, sig=None):
     return {"market": market, "coins": coins, "both": both, "allowed": {str(k): v for k, v in allowed.items()}}
 
 
-def headline(ex):
-    """One plain sentence for Telegram and the dashboard."""
+def headline(ex, held=()):
+    """One plain sentence for Telegram and the dashboard. Coins that are already held are not announced again."""
     ok = {int(k): v for k, v in ex["allowed"].items()}
-    ready = [(c["coin"], c["side"]) for c in ex["coins"] if ok[c["side"]] and all(k["ok"] for k in c["checks"])]
+    ready = [(c["coin"], c["side"]) for c in ex["coins"] if ok[c["side"]] and c["coin"] not in held and all(k["ok"] for k in c["checks"])]
     if ready:
         return "These coins meet every rule: " + ", ".join(c + (" (short)" if d < 0 else "") for c, d in ready)
     if not any(ok.values()):

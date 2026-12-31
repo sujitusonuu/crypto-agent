@@ -436,6 +436,13 @@ assert len(late) > 40 * 55 and on_time > 0.9 and late[len(late) // 2] <= 2, (len
 print(f"paper clock: {len(late)} candles, {on_time:.0%} checked within 5 min of closing, typically {late[len(late) // 2]:.0f} min")
 """,
 
+"a run that queued behind another one starts from the newest memory": f"""
+import os, re
+p = {os.path.join(ROOT, ".github", "workflows", "agent.yml")!r}
+if os.path.exists(p):       # otherwise the same candle is checked twice, trades are announced twice and saving fails
+    assert re.search(r'uses: actions/checkout@v[0-9]+[ ]*[\\r\\n]+ +with:[ ]*[\\r\\n]+ +ref: main', open(p).read()), 'checkout needs ref: main'
+""",
+
 "dashboard builds without errors": PRELUDE + """
 import dashboard
 out = dashboard.build(cfg, synthetic_dataset(cfg))

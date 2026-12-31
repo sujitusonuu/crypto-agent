@@ -75,11 +75,11 @@ const $ = (h) => { const t = document.createElement('template'); t.innerHTML = h
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const money = (x) => (x < 0 ? '-' : '+') + '$' + Math.abs(x).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
 const usd = (x) => '$' + Number(x).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
-const pct = (x, d = 1) => (x >= 0 ? '+' : '') + (x * 100).toFixed(d) + '%';
+const pct = (x, d = 1) => { const v = Math.abs(x * 100) < 0.5 * 10 ** -d ? 0 : x * 100; return (v > 0 ? '+' : '') + v.toFixed(d) + '%'; };
 const px = (x) => { x = Number(x); if (!isFinite(x)) return '-'; return x >= 100 ? x.toLocaleString('en-US', {maximumFractionDigits: 2}) : x >= 1 ? x.toPrecision(5) : x.toPrecision(4); };
 const sideTag = (s) => s === 'SHORT' || s === -1 ? '<span class="badge" title="Earns if the price falls">▼ Short</span>' : '<span class="badge" title="Earns if the price rises">▲ Buy</span>';
 const ist = (s) => /^\d{4}-\d\d-\d\d \d\d:\d\d/.test(s || '') ? new Date(s.slice(0, 16).replace(' ', 'T') + ':00Z').toLocaleString('en-GB', {day: 'numeric', month: 'short', year: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata'}) : esc(s);
-const signCls = (x) => x > 0 ? 'color:var(--good-text)' : x < 0 ? 'color:var(--critical)' : '';
+const signCls = (x, zero = 0) => x > zero ? 'color:var(--good-text)' : x < -zero ? 'color:var(--critical)' : '';   // zero: shown as 0, so no colour
 
 function resultBadge(r) {
   if (!r) return '<span class="res"><span class="dot" style="background:var(--series-1)"></span>OPEN</span>';
@@ -99,6 +99,7 @@ function lineChart(el, series, opts = {}) {
   const f = log ? Math.log10 : (v => v);
   let y0 = f(Math.min(...all)), y1 = f(Math.max(...all));
   if (y0 === y1) { y0 -= 1; y1 += 1; }
+  if (y1 - y0 < (opts.minSpan || 0)) { const m = (y0 + y1) / 2; y0 = m - opts.minSpan / 2; y1 = m + opts.minSpan / 2; }   // a move of $1 must not look like a crash
   const pad = (y1 - y0) * 0.06; y0 -= pad; y1 += pad;
   const X = v => L + (W - L - R) * (x1 === x0 ? 0.5 : (v - x0) / (x1 - x0));
   const Y = v => T + (H - T - B) * (1 - (f(v) - y0) / (y1 - y0));
@@ -180,12 +181,12 @@ function render() {
   if (D.agents && D.agents.length > 1) app.appendChild($(`<section class="card"><h2>Compare the agents</h2><div class="scroll"><table>
     <thead><tr><th>Agent</th><th class="num">Total profit</th><th class="num">After tax</th><th class="num">Closed trades</th><th class="num">Win rate</th><th class="num">Average per trade</th><th class="num">Open now</th></tr></thead><tbody>
     ${D.agents.map(a => `<tr><td>${a.profile === D.profile ? `<b>${esc(a.name)}</b> <span class="muted small">(this page)</span>` : `<a href="${esc(a.page)}" style="color:var(--series-1);font-weight:600">${esc(a.name)}</a>`}</td>
-      <td class="num" style="${signCls(a.return)}">${pct(a.return, 2)}</td><td class="num" style="${signCls(a.after_tax)}">${pct(a.after_tax, 2)}</td><td class="num">${a.trades}</td><td class="num">${a.win_rate == null ? '-' : Math.round(a.win_rate * 100) + '%'}</td>
+      <td class="num" style="${signCls(a.return, 5e-5)}">${pct(a.return, 2)}</td><td class="num" style="${signCls(a.after_tax, 5e-5)}">${pct(a.after_tax, 2)}</td><td class="num">${a.trades}</td><td class="num">${a.win_rate == null ? '-' : Math.round(a.win_rate * 100) + '%'}</td>
       <td class="num">${a.avg_pct == null ? '-' : p1(a.avg_pct)}</td><td class="num">${a.open}</td></tr>`).join('')}</tbody></table></div>
     <div class="muted small" style="margin-top:8px">Each agent has its own virtual $10,000. Main: only buys, very selective. Two-way: trades more often and also shorts falling coins, so it can trade in a falling market.</div></section>`));
   const k = (label, value, sub, style = '') => `<div class="card kpi"><div class="label">${label}</div><div class="value" style="${style}">${value}</div><div class="sub">${sub}</div></div>`;
   app.appendChild($(`<div class="grid kpis">
-    ${k('Total profit', pct(ret, 2), 'whole portfolio, incl. open trades', signCls(ret))}
+    ${k('Total profit', pct(ret, 2), 'whole portfolio, incl. open trades', signCls(ret, 5e-5))}
     ${k('After Indian tax', pct(o.pnl_after_tax / D.start_capital, 2), `closed trades, ${(D.tax * 100).toFixed(1)}% on every win, losses not deductible`, signCls(o.pnl_after_tax))}
     ${k('Average per trade', o.trades ? p1(o.avg_pct) : '-', o.trades + ' closed trades', signCls(o.avg_pct))}
     ${k('Average win / loss', o.trades ? `<span style="font-size:18px;white-space:nowrap"><span style="color:var(--good-text)">${p1(o.avg_win_pct)}</span> / <span style="color:var(--critical)">${p1(o.avg_loss_pct)}</span></span>` : '-', o.trades ? 'profit factor ' + (o.profit_factor == null ? '∞' : o.profit_factor.toFixed(2)) + ' (above 1 = profit)' : 'wins should be larger')}
@@ -232,7 +233,7 @@ function render() {
   const op = D.positions.length ? `<div class="scroll"><table><thead><tr><th>Coin</th><th>Side</th><th>Opened (IST)</th><th class="num">Entry</th><th class="num">Now</th><th class="num">Stop-loss</th><th class="num">Take-profit</th><th class="num">Size</th><th class="num">Unrealised P&L</th></tr></thead><tbody>` +
     D.positions.map(p => `<tr><td><b>${esc(p.coin)}</b></td><td>${sideTag(p.side)}</td><td>${ist(p.opened)}</td><td class="num">${px(p.entry)}</td><td class="num">${px(p.price)}</td>
       <td class="num">${px(p.stop)} <span class="muted small">(${pct(p.stop / p.entry - 1)})</span></td><td class="num">${p.tp ? px(p.tp) + ` <span class="muted small">(${pct(p.tp / p.entry - 1)})</span>` : '<span class="muted">none</span>'}</td>
-      <td class="num">${usd(p.cost)}</td><td class="num" style="${signCls(p.pnl)}">${money(p.pnl)} (${pct(p.pnl / p.cost)})</td></tr>`).join('') + '</tbody></table></div>'
+      <td class="num">${usd(p.cost)}</td><td class="num" style="${signCls(p.pnl)}">${money(p.pnl)} (${pct(p.pnl / p.cost, 2)})</td></tr>`).join('') + '</tbody></table></div>'
     : `<div class="empty">No open positions. Holding ${usd(D.cash)} in cash.</div>`;
   app.appendChild($(`<section class="card"><h2>Open positions</h2>${op}</section>`));
 
@@ -246,7 +247,7 @@ function render() {
   else lineChart(document.getElementById('eq'), [{name: 'Portfolio', color: 'var(--series-1)', pts: eqp}],
     {label: 'Paper portfolio value', fmtX: v => new Date(v).toLocaleDateString('en-GB', {day: 'numeric', month: 'short'}),
      fmtTip: v => new Date(v).toLocaleString('en-GB', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata'}) + ' IST',
-     fmtY: v => '$' + Math.round(v).toLocaleString(), fmtVal: usd});
+     fmtY: v => '$' + Math.round(v).toLocaleString(), fmtVal: usd, minSpan: D.start_capital * 0.02});
   const pcRows = Object.entries(D.per_coin).sort((a, b) => b[1].sum_pct - a[1].sum_pct).map(([c, s]) => ({name: c.replace('/USDT', ''), v: s.sum_pct,
     sub: `average ${p1(s.avg_pct)} per trade<br>${s.trades} trades · ${s.wins}W/${s.losses}L (${Math.round(s.win_rate * 100)}%)<br>TP hits ${s.tp_hits} · SL hits ${s.sl_hits}`}));
   barChart(document.getElementById('pc'), pcRows);

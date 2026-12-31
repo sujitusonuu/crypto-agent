@@ -33,6 +33,8 @@ jobs:
       page: ${{ steps.page.outcome }}
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: main                  # the newest memory, also when this run had to queue behind another one
       - name: Is there a candle to check, or one about to close?
         id: due
         run: python3 due.py

@@ -96,7 +96,7 @@ def weekly_summary(ds, cfg, ast):
                      f"Closed trades after Indian tax: <b>{o['pnl_after_tax'] / cfg['starting_capital']:+.2%}</b>\n"
                      f"Holding: {', '.join(s + (' (short)' if p.get('side', 1) < 0 else '') for s, p in st['positions'].items()) or 'cash'}\n"
                      f"Win rate: <b>{o['win_rate']:.0%}</b> ({o['wins']}W/{o['losses']}L), average per trade {o['avg_pct']:+.2f}%\n\n"
-                     f"{notify_esc(explain.headline(explain.explain(champ['genome'], ds)))}{health}\n\n"
+                     f"{notify_esc(explain.headline(explain.explain(champ['genome'], ds), st['positions']))}{health}\n\n"
                      f"{cfg.get('dashboard_url', '')}\n<i>Paper trading - not financial advice.</i>")
     if ok:
         ast["last_weekly"] = week

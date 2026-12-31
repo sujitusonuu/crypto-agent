@@ -53,7 +53,7 @@ footer { margin-top: 40px; font-size: 14px; color: var(--soft); }
 const D = /*__DATA__*/null;
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const pct = (x, d = 1) => { const v = x * 100, z = Math.abs(v) < 0.5 * 10 ** -d ? 0 : v; return (z > 0 ? '+' : z < 0 ? '\u2212' : '') + Math.abs(z).toFixed(d) + '%'; };
-const cls = x => x > 0.00005 ? 'gain' : x < -0.00005 ? 'loss' : '';
+const cls = (x, zero = .00005) => x > zero ? 'gain' : x < -zero ? 'loss' : '';   // what is shown as 0 has no colour
 const usd = x => '$' + Math.round(x).toLocaleString('en-IN');
 const px = x => { x = +x; return x >= 100 ? x.toLocaleString('en-IN', {maximumFractionDigits: 0}) : x >= 1 ? x.toFixed(2) : x.toPrecision(3); };
 const T = {timeZone: 'Asia/Kolkata'};
@@ -93,11 +93,12 @@ function near(a) {
 }
 /* the market as a waterline: each coin above or below its own trend */
 function sea(el) {
-  const c = D.trend.slice().sort((a, b) => b.gap - a.gap), W = Math.max(330, el.clientWidth), pad = 18, top = 34, bot = 46;
-  const hi = Math.max(.02, ...c.map(x => x.gap)), lo = Math.min(-.02, ...c.map(x => x.gap)), H = W < 600 ? 250 : 270;
+  const c = D.trend.slice().sort((a, b) => b.gap - a.gap), W = Math.max(330, el.clientWidth), pad = 18, top = 46, bot = 46;
+  const hi = Math.max(.02, ...c.map(x => x.gap)), lo = Math.min(-.02, ...c.map(x => x.gap)), H = W < 600 ? 262 : 282;
   const Y = v => top + (H - top - bot) * (hi - v) / (hi - lo), y0 = Y(0), s = (W - 2 * pad) / c.length;
   let g = `<rect x="0" y="${y0}" width="${W}" height="${H - y0}" fill="var(--sea)"/><line x1="0" x2="${W}" y1="${y0}" y2="${y0}" stroke="var(--ink)" stroke-width="2"/>`;
-  g += `<text x="${pad}" y="${y0 - 10}" font-size="13" fill="var(--soft)">Trend line (40-day average)</text>`;
+  const over = c.filter(x => x.gap >= 0).length > c.length / 2;   // write the label where no coin is
+  g += `<text x="${over ? pad : W - pad}" y="${over ? y0 + 20 : y0 - 10}" text-anchor="${over ? 'start' : 'end'}" font-size="13" fill="var(--soft)">Trend line (${D.trend_days}-day average)</text>`;
   c.forEach((k, i) => { const x = pad + s * (i + .5), y = Y(k.gap), up = k.gap >= 0, col = up ? 'var(--up)' : 'var(--down)', d = up ? -1 : 1;
     g += `<line x1="${x}" x2="${x}" y1="${y0}" y2="${y}" stroke="${col}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="6" fill="${col}"/>`;
     g += `<text x="${x}" y="${y + d * (up ? 25 : 20)}" text-anchor="middle" font-size="${W < 600 ? 11.5 : 14}" font-weight="650" fill="var(--ink)">${coin(k.coin)}</text><text x="${x}" y="${y + d * (up ? 11 : 34)}" text-anchor="middle" font-size="${W < 600 ? 11 : 13}" fill="var(--soft)">${pct(k.gap, W < 600 ? 0 : 1)}</text>`; });
@@ -123,7 +124,7 @@ function render() {
   const now = Date.now(), upd = new Date(D.updated), next = new Date(Math.floor((now - 3e5) / H4 + 1) * H4 + 3e5), late = now - upd > H4 + 40 * 6e4;
   const under = D.trend.filter(t => t.gap < 0).length, n = D.trend.length, closed = A.flatMap(a => a.signals.filter(s => s.status === 'CLOSED').map(s => ({...s, a}))).sort((x, y) => y.closed_utc.localeCompare(x.closed_utc));
   const head = open.length ? `${open.length} paper trade${open.length > 1 ? 's are' : ' is'} open` : 'Both agents are waiting for a good moment';
-  const mkt = under === n ? `All ${n} coins are below their trend line, so the market is falling.` : under === 0 ? `All ${n} coins are above their trend line, so the market is rising.` : `${under} of ${n} coins are below their trend line, so the market is ${under > n / 2 ? 'mostly falling' : 'mostly rising'}.`;
+  const mkt = under === n ? `All ${n} coins are below their trend line, so the market is falling.` : under === 0 ? `All ${n} coins are above their trend line, so the market is rising.` : `${under} of ${n} coins are below their trend line, so the market is ${under > n / 2 ? 'mostly falling' : under < n / 2 ? 'mostly rising' : 'mixed'}.`;
   const lessons = A.filter(a => a.reality);
   document.getElementById('app').innerHTML = `
   <h1>${head}</h1><p>${mkt}</p>
@@ -137,14 +138,14 @@ function render() {
     <dl class="facts num"><div><dt>Finished trades</dt><dd>${o.trades}</dd></div><div><dt>Won</dt><dd>${o.trades ? o.wins + ' of ' + o.trades : '\u2013'}</dd></div><div><dt>Profit after Indian tax</dt><dd class="${cls(o.pnl_after_tax)}">${o.trades ? pct(o.pnl_after_tax / a.start_capital, 1) : '\u2013'}</dd></div></dl>
     <p>${a.positions.length ? 'Holding ' + a.positions.map(p => coin(p.coin) + (p.side === 'SHORT' ? ' (short)' : '')).join(', ') + '.' : why(a)}</p>
     ${near(a)}<p class="more small"><a href="${esc(a.page)}">All details of the ${esc(a.label.toLowerCase())}</a></p></section>`; }).join('')}</div>
-  ${open.length ? `<h2>Open trades</h2><ul class="list num">${open.map(p => `<li><span><b>${p.side === 'SHORT' ? 'Short' : 'Bought'} ${coin(p.coin)}</b> at ${px(p.entry)}</span><span class="r ${cls(p.pnl)}">${pct(p.pnl / p.cost)}</span><span class="small soft">Now ${px(p.price)}. Stops at ${px(p.stop)}${p.tp ? ', target ' + px(p.tp) : ''}.</span><span class="small soft">${esc(p.a.label)}</span></li>`).join('')}</ul>` : ''}
+  ${open.length ? `<h2>Open trades</h2><ul class="list num">${open.map(p => `<li><span><b>${p.side === 'SHORT' ? 'Short' : 'Bought'} ${coin(p.coin)}</b> at ${px(p.entry)}</span><span class="r ${cls(p.pnl / p.cost, .0005)}">${pct(p.pnl / p.cost)}</span><span class="small soft">Now ${px(p.price)}. Stops at ${px(p.stop)}${p.tp ? ', target ' + px(p.tp) : ''}.</span><span class="small soft">${esc(p.a.label)}</span></li>`).join('')}</ul>` : ''}
   <h2>Finished trades</h2>${closed.length ? `<ul class="list num">${closed.slice(0, 8).map(s => `<li><span><b>${s.side === 'SHORT' ? 'Short' : 'Bought'} ${coin(s.coin)}</b>, ${RESULT[s.result] || 'closed'}</span><span class="r ${cls(+s.pnl_pct)}">${pct(s.pnl_pct / 100)}</span><span class="small soft">${day(utc(s.closed_utc))}, ${clock(utc(s.closed_utc))}. Held ${esc(s.hours_held)} hours.</span><span class="small soft">${esc(s.a.label)}</span></li>`).join('')}</ul>` : '<p class="soft">None yet. The first one appears here and on Telegram.</p>'}
   ${closed.length || open.length ? `<h2>Profit over time</h2><div class="key">${A.map(a => `<span style="--c:${COLOR[a.profile]}">${esc(a.label)}</span>`).join('')}</div><div class="chart" id="growth"></div>` : ''}
   ${lessons.length ? `<h2>What to expect</h2><p class="soft">Results of replaying three past years (${esc(lessons[0].reality.period)}), always on prices the agent had not seen.</p>
   <div class="wrap"><table class="num"><tr><th></th><th>Typical profit</th><th>After Indian tax</th><th>Deepest fall</th></tr>${lessons.map(a => { const r = a.reality; return `<tr><td>${esc(a.label)}</td><td>${pct(r.agent_return, 0)}</td><td class="${cls(r.agent_after_tax)}">${r.agent_after_tax == null ? '\u2013' : 'about ' + pct(r.agent_after_tax, 0)}</td><td>${pct(-r.agent_drawdown, 0)}</td></tr>`; }).join('')}<tr><td>Just holding Bitcoin</td><td>${pct(lessons[0].reality.btc_return, 0)}</td><td>about ${pct(lessons[0].reality.btc_return * .688, 0)}</td><td>${pct(-lessons[0].reality.btc_drawdown, 0)}</td></tr></table></div>
   <p class="small soft" style="margin-top:10px">Tax takes 31.2% of every winning crypto trade and gives nothing back for losing ones. Futures may be taxed differently. Past results do not promise future ones.</p>` : ''}
   <h2>Words used here</h2>
-  <details><summary>Trend line</summary><p>The average price of the last 40 days or so. Above it a coin is rising, below it falling. Each agent also uses its own version of this line.</p></details>
+  <details><summary>Trend line</summary><p>The average price of the last ${D.trend_days} days or so. Above it a coin is rising, below it falling. Each agent also uses its own version of this line.</p></details>
   <details><summary>Short</summary><p>A trade that earns when the price falls and loses when it rises. In real life it needs a futures account.</p></details>
   <details><summary>Stop and target</summary><p>The stop closes a losing trade before the loss grows. The target closes a winning trade at a planned profit.</p></details>
   <footer>Not financial advice. Prices from Binance, in US dollars. Times are Indian time.</footer>`;

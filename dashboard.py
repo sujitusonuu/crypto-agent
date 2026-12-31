@@ -98,7 +98,7 @@ def collect(cfg, ds=None):
     why = explain.explain(champ["genome"], ds) if champ else None
     return {
         "label": LABEL, "profile": PROFILE, "agents": agents(cfg, price),
-        "why": why, "why_text": explain.headline(why) if why else "",
+        "why": why, "why_text": explain.headline(why, st["positions"]) if why else "",
         "health": explain.punctuality(int(now.timestamp() * 1000), step_ms),
         "reality": load_json(REALITY, None),
         "updated_utc": now.strftime("%Y-%m-%d %H:%M"), "updated_ist": now.astimezone(IST).strftime("%d %b %Y, %H:%M"),
@@ -137,12 +137,16 @@ def build(cfg, ds=None):
     with open(os.path.join(SITE, f"overview_{PROFILE or 'main'}.json"), "w") as f:
         json.dump(part, f, default=float)
     parts = [load_json(os.path.join(SITE, f"overview_{n or 'main'}.json"), None) for n in ["", *cfg.get("profiles", {})]]
+    # the picture uses the main agent's Bitcoin trend line, so it shows the same number as the agent's text
+    main = (load_json(os.path.join(ROOT, "models", "champion.json"), None) or {}).get("genome", {})
+    n = main["regime_len"] if main.get("regime_filter") else 240
     trend = []
     for s in ds.symbols:
-        c, e = float(ds.c[s][-1]), float(ds.ind(s, "ema", 240)[-1])
+        c, e = float(ds.c[s][-1]), float(ds.ind(s, "ema", n)[-1])
         if c == c and e == e:
             trend.append({"coin": s, "gap": c / e - 1})
     _write("overview_template.html", "index.html", {"agents": [p for p in parts if p], "trend": trend,
+                                                    "trend_days": round(n * tf_to_ms(cfg["timeframe"]) / 86_400_000),
                                                     "updated": int(datetime.now(timezone.utc).timestamp() * 1000)})
     open(os.path.join(SITE, ".nojekyll"), "w").close()
     return out
