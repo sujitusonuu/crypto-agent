@@ -1,6 +1,128 @@
 {
- "updated": 1798718461,
+ "updated": 1798732861,
  "items": [
+  {
+   "time": "2026-12-31 15:45",
+   "ts": 1798731923,
+   "title": "One BlackRock fund kept US Ether ETFs from ending the day in the red",
+   "link": "https://cryptoslate.com/one-blackrock-fund-kept-us-ether-etfs-from-ending-the-day-in-the-red/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "ETH/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-31 14:54",
+   "ts": 1798728885,
+   "title": "Fake Android VPN app gives hackers access to crypto wallet private keys: Kaspersky",
+   "link": "https://www.theblock.co/news/ecosystems/2026-12-31-fake-android-vpn-app-gives-hackers-access-to-crypto-wallet-private-keys-kaspersky-458087",
+   "source": "theblock.co",
+   "coins": [],
+   "risk": [
+    "hackers"
+   ],
+   "good": []
+  },
+  {
+   "time": "2026-12-31 14:45",
+   "ts": 1798728342,
+   "title": "Why faster internet cut the payoff from an Ethereum home node upgrade",
+   "link": "https://cryptoslate.com/why-faster-internet-cut-the-payoff-from-an-ethereum-home-node-upgrade/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "ETH/USDT"
+   ],
+   "risk": [],
+   "good": [
+    "upgrade"
+   ]
+  },
+  {
+   "time": "2026-12-31 14:37",
+   "ts": 1798727872,
+   "title": "Bittensor developers failed to apply security fix before 229,000 TAO theft, foundation says",
+   "link": "https://www.theblock.co/news/ecosystems/2026-12-31-bittensor-developers-failed-to-apply-security-fix-before-229000-tao-theft-foundation-says-458084",
+   "source": "theblock.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-31 14:10",
+   "ts": 1798726218,
+   "title": "Here\u2019s what happened in crypto today",
+   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-31 14:01",
+   "ts": 1798725662,
+   "title": "Crypto Crystal Ball 2027: Will Congress Ever Pass the Clarity Act?",
+   "link": "https://decrypt.co/385228/crypto-crystal-ball-2027-will-congress-ever-pass-clarity-act",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-31 13:45",
+   "ts": 1798724731,
+   "title": "All 200 AI respondents said they left during Hurricane Irma. Among humans, 63% did",
+   "link": "https://cryptoslate.com/all-200-ai-respondents-said-they-left-during-hurricane-irma-among-humans-63-did/",
+   "source": "cryptoslate.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-31 12:45",
+   "ts": 1798721119,
+   "title": "How reversing two Bitcoin trades can change a Canadian investor\u2019s gain by C$15,000",
+   "link": "https://cryptoslate.com/how-reversing-two-bitcoin-trades-can-change-a-canadian-investors-gain-by-c15000/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-31 12:40",
+   "ts": 1798720829,
+   "title": "A serial hacker? Bittensor attacker\u2019s wallets linked to 19 incidents",
+   "link": "https://cointelegraph.com/news/bittensor-exploit-points-serial-hacker-19-incidents?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-31 12:30",
+   "ts": 1798720200,
+   "title": "Latvia draws Polish firms seeking crypto licenses amid MiCA deadlock",
+   "link": "https://cointelegraph.com/news/latvia-crypto-license-hub-poland-mica-deadlock?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-31 12:00",
+   "ts": 1798718446,
+   "title": "Selling Bitcoin before midnight may save Dutch holders nothing if they buy back in January",
+   "link": "https://cryptoslate.com/selling-bitcoin-before-midnight-may-save-dutch-holders-nothing-if-they-buy-back-in-january/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2026-12-31 11:35",
    "ts": 1798716904,
@@ -74,16 +196,6 @@
    "good": []
   },
   {
-   "time": "2026-12-31 06:00",
-   "ts": 1798696800,
-   "title": "Here\u2019s what happened in crypto today",
-   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-31 05:09",
    "ts": 1798693747,
    "title": "Bitcoin dev stands by Waystone compromise despite NSA warning",
@@ -142,36 +254,12 @@
    "good": []
   },
   {
-   "time": "2026-12-31 00:30",
-   "ts": 1798677058,
-   "title": "Cardano\u2019s Mithril budget drops tools that could turn an hour of operator setup into five minutes",
-   "link": "https://cryptoslate.com/cardanos-mithril-budget-drops-tools-that-could-turn-an-hour-of-operator-setup-into-five-minutes/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "ADA/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-30 23:26",
    "ts": 1798673218,
    "title": "NSA names cryptographic algorithms at risk from AI advances",
    "link": "https://cointelegraph.com/news/us-agencies-identify-cryptography-at-risk-from-ai-advances?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "source": "cointelegraph.com",
    "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-30 22:50",
-   "ts": 1798671011,
-   "title": "Ethereum ETF outflows fell 85% in December but BlackRock accounted for the entire improvement",
-   "link": "https://cryptoslate.com/ethereum-etf-outflows-fell-85-in-december-but-blackrock-accounted-for-the-entire-improvement/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "ETH/USDT"
-   ],
    "risk": [],
    "good": []
   },
@@ -220,36 +308,12 @@
    "good": []
   },
   {
-   "time": "2026-12-30 21:40",
-   "ts": 1798666844,
-   "title": "Satoshi Nakamoto may own another $1 billion in Bitcoin and 50 BTC reveal why counting it is so difficult",
-   "link": "https://cryptoslate.com/satoshi-nakamoto-may-own-another-1-billion-in-bitcoin-and-50-btc-reveal-why-counting-it-is-so-difficult/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-30 20:56",
    "ts": 1798664212,
    "title": "Meta\u2019s AI Chief Apologizes After Leaked Audio Reveals What He Thinks of Human Workers",
    "link": "https://decrypt.co/385846/meta-ai-chief-apologizes-leaked-audio-reveals",
    "source": "decrypt.co",
    "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-30 20:30",
-   "ts": 1798662625,
-   "title": "A Bitcoin ETF promising full downside protection needs a 72.5% rebound before investors see gains",
-   "link": "https://cryptoslate.com/a-bitcoin-etf-promising-full-downside-protection-needs-a-72-5-rebound-before-investors-see-gains/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "BTC/USDT"
-   ],
    "risk": [],
    "good": []
   },
@@ -292,16 +356,6 @@
    "coins": [
     "ETH/USDT"
    ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-30 19:00",
-   "ts": 1798657236,
-   "title": "Ledger CTO calls out AI researchers for \u201cnever showing the evidence\u201d behind cryptography claims",
-   "link": "https://cryptoslate.com/ledger-cto-calls-out-ai-researchers-for-never-showing-the-evidence-behind-cryptography-claims/",
-   "source": "cryptoslate.com",
-   "coins": [],
    "risk": [],
    "good": []
   },
@@ -622,35 +676,11 @@
    "good": []
   },
   {
-   "time": "2026-12-29 21:59",
-   "ts": 1798581585,
-   "title": "Solana lender Save to shut down after exploit, citing AI security risks",
-   "link": "https://cointelegraph.com/news/solana-lender-save-shut-down-exploit-ai-security-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "SOL/USDT"
-   ],
-   "risk": [
-    "exploit"
-   ],
-   "good": []
-  },
-  {
    "time": "2026-12-29 21:36",
    "ts": 1798580163,
    "title": "Coinbase Hacker Prepped for 19 Months, Stole $87 Million, Analysts Say",
    "link": "https://decrypt.co/385765/coinbase-hacker-19-months-preparations-estimates-loss",
    "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-29 21:25",
-   "ts": 1798579513,
-   "title": "BitMart liquidators, founder clash over unauthorized crypto transfers",
-   "link": "https://cointelegraph.com/news/bitmart-linked-assets-moved-after-liquidators-flag-unauthorized-transfers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
    "coins": [],
    "risk": [],
    "good": []
@@ -742,26 +772,6 @@
    "coins": [
     "ETH/USDT"
    ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-29 12:01",
-   "ts": 1798545706,
-   "title": "The Year in Crypto Policy 2026: Clarity Act Stalls as Washington Braces for Change",
-   "link": "https://decrypt.co/384816/the-year-in-crypto-policy-2026-clarity-act-stalls-as-washington-braces-for-change",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-29 12:01",
-   "ts": 1798545664,
-   "title": "Who Are Lazarus Group and TraderTraitor? Inside North Korea's Hacking Groups",
-   "link": "https://decrypt.co/resources/who-are-lazarus-group-and-tradertraitor-inside-north-koreas-hacking-groups",
-   "source": "decrypt.co",
-   "coins": [],
    "risk": [],
    "good": []
   }
