@@ -1,6 +1,36 @@
 {
- "updated": 1798696748,
+ "updated": 1798704061,
  "items": [
+  {
+   "time": "2026-12-31 07:42",
+   "ts": 1798702979,
+   "title": "NSA issues follow-up notice flagging elliptic-curve algorithms for urgent post-quantum migration",
+   "link": "https://www.theblock.co/news/defi/2026-12-31-nsa-follow-up-notice-post-quantum-migration-458072",
+   "source": "theblock.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-31 07:10",
+   "ts": 1798701027,
+   "title": "Aave expands a lending market where its 20 largest suppliers all carry debt",
+   "link": "https://cryptoslate.com/aave-expands-a-lending-market-where-its-20-largest-suppliers-all-carry-debt/",
+   "source": "cryptoslate.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-31 06:00",
+   "ts": 1798696800,
+   "title": "Here\u2019s what happened in crypto today",
+   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2026-12-31 05:09",
    "ts": 1798693747,
@@ -295,18 +325,6 @@
     "ETH/USDT",
     "SOL/USDT",
     "DOGE/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-30 17:00",
-   "ts": 1798650050,
-   "title": "Why a Bitcoin block with 10 fewer transactions took up over twice the space",
-   "link": "https://cryptoslate.com/why-a-bitcoin-block-with-10-fewer-transactions-took-up-over-twice-the-space/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "BTC/USDT"
    ],
    "risk": [],
    "good": []
@@ -671,21 +689,6 @@
    "source": "decrypt.co",
    "coins": [],
    "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-29 17:41",
-   "ts": 1798566109,
-   "title": "Crypto exchange Brasil Bitcoin halts operations after suspected $6.7M hack",
-   "link": "https://cointelegraph.com/news/crypto-exchange-brasil-bitcoin-halts-operations-after-suspected-67m-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [
-    "hack",
-    "halts"
-   ],
    "good": []
   },
   {
