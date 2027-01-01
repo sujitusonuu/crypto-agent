@@ -1,6 +1,30 @@
 {
- "updated": 1798761681,
+ "updated": 1798776061,
  "items": [
+  {
+   "time": "2027-01-01 02:10",
+   "ts": 1798769439,
+   "title": "New York eases stablecoin listing restrictions that have been in place since 2023",
+   "link": "https://cryptoslate.com/new-york-eases-stablecoin-listing-restrictions-that-have-been-in-place-since-2023/",
+   "source": "cryptoslate.com",
+   "coins": [],
+   "risk": [],
+   "good": [
+    "listing"
+   ]
+  },
+  {
+   "time": "2027-01-01 00:50",
+   "ts": 1798764620,
+   "title": "Bitcoin is moving almost perfectly against a liquidity signal traders use to predict rallies",
+   "link": "https://cryptoslate.com/bitcoin-is-moving-almost-perfectly-against-a-liquidity-signal-traders-use-to-predict-rallies/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2026-12-31 23:30",
    "ts": 1798759802,
@@ -108,6 +132,16 @@
    ]
   },
   {
+   "time": "2026-12-31 18:01",
+   "ts": 1798740063,
+   "title": "Out of Crypto, Into AI: Why Treasury Firms Swapped Tokens for Data Centers",
+   "link": "https://decrypt.co/385830/crypto-ai-why-treasury-firms-swapped-tokens-data-centers",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
    "time": "2026-12-31 18:00",
    "ts": 1798740000,
    "title": "Crypto\u2019s New Year\u2019s resolutions: What industry leaders want to see in 2027",
@@ -190,25 +224,13 @@
    "good": []
   },
   {
-   "time": "2026-12-31 16:45",
-   "ts": 1798735502,
-   "title": "Bitcoin came within $105 of a liquidation zone as Binance and Coinbase traders lined up on opposite sides",
-   "link": "https://cryptoslate.com/bitcoin-came-within-105-of-a-liquidation-zone-as-binance-and-coinbase-traders-lined-up-on-opposite-sides/",
-   "source": "cryptoslate.com",
+   "time": "2026-12-31 16:01",
+   "ts": 1798732863,
+   "title": "How AI and Quantum Fears Crashed Bitcoin in 2026",
+   "link": "https://decrypt.co/385788/how-ai-quantum-fears-crashed-bitcoin-2026",
+   "source": "decrypt.co",
    "coins": [
     "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-31 15:45",
-   "ts": 1798731923,
-   "title": "One BlackRock fund kept US Ether ETFs from ending the day in the red",
-   "link": "https://cryptoslate.com/one-blackrock-fund-kept-us-ether-etfs-from-ending-the-day-in-the-red/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "ETH/USDT"
    ],
    "risk": [],
    "good": []
@@ -241,6 +263,16 @@
    "title": "Here\u2019s what happened in crypto today",
    "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-31 14:01",
+   "ts": 1798725662,
+   "title": "Crypto Crystal Ball 2027: Will Congress Ever Pass the Clarity Act?",
+   "link": "https://decrypt.co/385228/crypto-crystal-ball-2027-will-congress-ever-pass-clarity-act",
+   "source": "decrypt.co",
    "coins": [],
    "risk": [],
    "good": []
@@ -394,6 +426,16 @@
    "good": []
   },
   {
+   "time": "2026-12-30 20:56",
+   "ts": 1798664212,
+   "title": "Meta\u2019s AI Chief Apologizes After Leaked Audio Reveals What He Thinks of Human Workers",
+   "link": "https://decrypt.co/385846/meta-ai-chief-apologizes-leaked-audio-reveals",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
    "time": "2026-12-30 20:04",
    "ts": 1798661065,
    "title": "Zcash nears $1K, heads for back-to-back annual gains despite crypto downturn",
@@ -436,6 +478,16 @@
    "good": []
   },
   {
+   "time": "2026-12-30 18:46",
+   "ts": 1798656364,
+   "title": "An Anonymous GitHub User May Have Solved One of Math\u2019s Biggest Problems With Claude",
+   "link": "https://decrypt.co/385827/anonymous-github-user-solved-math-biggest-problems-claude",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
    "time": "2026-12-30 18:25",
    "ts": 1798655150,
    "title": "Bittensor co-founder pledges to repay users after $39M hack",
@@ -445,6 +497,16 @@
    "risk": [
     "hack"
    ],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 17:46",
+   "ts": 1798652792,
+   "title": "SpaceX Stock Sinks After Musk\u2019s Engineers Get Caught Secretly Using Claude to Train Grok",
+   "link": "https://decrypt.co/385814/spacex-stock-sinks-musk-engineers-secretly-using-claude-train-grok",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
    "good": []
   },
   {
@@ -465,6 +527,34 @@
    "source": "theblock.co",
    "coins": [],
    "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 17:01",
+   "ts": 1798650062,
+   "title": "21Shares Is Closing Its Dogecoin, Ethereum and Solana ETFs",
+   "link": "https://decrypt.co/385812/21shares-closing-dogecoin-ethereum-solana-etfs",
+   "source": "decrypt.co",
+   "coins": [
+    "ETH/USDT",
+    "SOL/USDT",
+    "DOGE/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-30 16:36",
+   "ts": 1798648618,
+   "title": "Coinbase Confirms Christmas Day Hack Cost It $87.5 Million, Blames It on Solana Deposit Bug in Its Software",
+   "link": "https://decrypt.co/385809/coinbase-hack-cost-87-5-million-solana-bug",
+   "source": "decrypt.co",
+   "coins": [
+    "SOL/USDT"
+   ],
+   "risk": [
+    "hack"
+   ],
    "good": []
   },
   {
@@ -560,6 +650,16 @@
    "good": []
   },
   {
+   "time": "2026-12-30 11:01",
+   "ts": 1798628463,
+   "title": "The Year in Crypto ETFs 2026: Wall Street Built More Doors as Investors Headed for the Exits",
+   "link": "https://decrypt.co/385785/year-crypto-etfs-2026-wall-street-built-more-doors-investors-head-exits",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
    "time": "2026-12-30 11:00",
    "ts": 1798628400,
    "title": "Three ways crypto could deepen its ties with Wall Street in 2027",
@@ -623,42 +723,6 @@
    "source": "cointelegraph.com",
    "coins": [],
    "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-30 03:58",
-   "ts": 1798603096,
-   "title": "Coinbase confirms $87.5M loss from Christmas Day exploit",
-   "link": "https://cointelegraph.com/news/coinbase-confirms-875m-loss-from-christmas-day-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [
-    "exploit"
-   ],
-   "good": []
-  },
-  {
-   "time": "2026-12-30 01:54",
-   "ts": 1798595658,
-   "title": "Microsoft AI CEO calls for \u2018outright ban\u2019 on self-sustaining AI agents",
-   "link": "https://cointelegraph.com/news/microsoft-ai-ceo-calls-for-outright-ban-on-self-sustaining-ai-agents?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [
-    "ban"
-   ],
-   "good": []
-  },
-  {
-   "time": "2026-12-30 01:07",
-   "ts": 1798592859,
-   "title": "Massachusetts judge holds firm, denies Kalshi\u2019s bid to dismiss state\u2019s sports betting lawsuit",
-   "link": "https://www.theblock.co/news/regulation/2026-12-29-massachusetts-judge-firm-denies-kalshis-bid-dismiss-states-sports-betting-lawsuit-458013",
-   "source": "theblock.co",
-   "coins": [],
-   "risk": [
-    "lawsuit"
-   ],
    "good": []
   }
  ]
