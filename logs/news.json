@@ -1,6 +1,50 @@
 {
- "updated": 1798747261,
+ "updated": 1798761681,
  "items": [
+  {
+   "time": "2026-12-31 23:30",
+   "ts": 1798759802,
+   "title": "OpenAI\u2019s Codex sent private code changes to its servers despite users disabling analytics",
+   "link": "https://cryptoslate.com/openais-codex-sent-private-code-changes-to-its-servers-despite-users-disabling-analytics/",
+   "source": "cryptoslate.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-31 22:32",
+   "ts": 1798756333,
+   "title": "Crypto VC funding fell 40% in 2026, with fewer but larger deals",
+   "link": "https://www.theblock.co/news/deals/2026-12-31-crypto-vc-funding-fell-40-in-2026-with-fewer-but-larger-deals-458118",
+   "source": "theblock.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-31 22:10",
+   "ts": 1798755055,
+   "title": "Adam Back wants Bitcoin to protect small holdings as if they could become fortunes",
+   "link": "https://cryptoslate.com/adam-back-wants-bitcoin-to-protect-small-holdings-as-if-they-could-become-fortunes/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2026-12-31 20:50",
+   "ts": 1798750203,
+   "title": "Coinbase can put Bitcoin purchase costs on your tax form without reporting them to the IRS",
+   "link": "https://cryptoslate.com/coinbase-can-put-bitcoin-purchase-costs-on-your-tax-form-without-reporting-them-to-the-irs/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2026-12-31 19:45",
    "ts": 1798746352,
@@ -62,16 +106,6 @@
    "good": [
     "rally"
    ]
-  },
-  {
-   "time": "2026-12-31 18:01",
-   "ts": 1798740063,
-   "title": "Out of Crypto, Into AI: Why Treasury Firms Swapped Tokens for Data Centers",
-   "link": "https://decrypt.co/385830/crypto-ai-why-treasury-firms-swapped-tokens-data-centers",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
   },
   {
    "time": "2026-12-31 18:00",
@@ -168,18 +202,6 @@
    "good": []
   },
   {
-   "time": "2026-12-31 16:01",
-   "ts": 1798732863,
-   "title": "How AI and Quantum Fears Crashed Bitcoin in 2026",
-   "link": "https://decrypt.co/385788/how-ai-quantum-fears-crashed-bitcoin-2026",
-   "source": "decrypt.co",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-31 15:45",
    "ts": 1798731923,
    "title": "One BlackRock fund kept US Ether ETFs from ending the day in the red",
@@ -204,20 +226,6 @@
    "good": []
   },
   {
-   "time": "2026-12-31 14:45",
-   "ts": 1798728342,
-   "title": "Why faster internet cut the payoff from an Ethereum home node upgrade",
-   "link": "https://cryptoslate.com/why-faster-internet-cut-the-payoff-from-an-ethereum-home-node-upgrade/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "ETH/USDT"
-   ],
-   "risk": [],
-   "good": [
-    "upgrade"
-   ]
-  },
-  {
    "time": "2026-12-31 14:37",
    "ts": 1798727872,
    "title": "Bittensor developers failed to apply security fix before 229,000 TAO theft, foundation says",
@@ -234,38 +242,6 @@
    "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "source": "cointelegraph.com",
    "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-31 14:01",
-   "ts": 1798725662,
-   "title": "Crypto Crystal Ball 2027: Will Congress Ever Pass the Clarity Act?",
-   "link": "https://decrypt.co/385228/crypto-crystal-ball-2027-will-congress-ever-pass-clarity-act",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-31 13:45",
-   "ts": 1798724731,
-   "title": "All 200 AI respondents said they left during Hurricane Irma. Among humans, 63% did",
-   "link": "https://cryptoslate.com/all-200-ai-respondents-said-they-left-during-hurricane-irma-among-humans-63-did/",
-   "source": "cryptoslate.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-31 12:45",
-   "ts": 1798721119,
-   "title": "How reversing two Bitcoin trades can change a Canadian investor\u2019s gain by C$15,000",
-   "link": "https://cryptoslate.com/how-reversing-two-bitcoin-trades-can-change-a-canadian-investors-gain-by-c15000/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "BTC/USDT"
-   ],
    "risk": [],
    "good": []
   },
@@ -418,16 +394,6 @@
    "good": []
   },
   {
-   "time": "2026-12-30 20:56",
-   "ts": 1798664212,
-   "title": "Meta\u2019s AI Chief Apologizes After Leaked Audio Reveals What He Thinks of Human Workers",
-   "link": "https://decrypt.co/385846/meta-ai-chief-apologizes-leaked-audio-reveals",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-30 20:04",
    "ts": 1798661065,
    "title": "Zcash nears $1K, heads for back-to-back annual gains despite crypto downturn",
@@ -470,16 +436,6 @@
    "good": []
   },
   {
-   "time": "2026-12-30 18:46",
-   "ts": 1798656364,
-   "title": "An Anonymous GitHub User May Have Solved One of Math\u2019s Biggest Problems With Claude",
-   "link": "https://decrypt.co/385827/anonymous-github-user-solved-math-biggest-problems-claude",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2026-12-30 18:25",
    "ts": 1798655150,
    "title": "Bittensor co-founder pledges to repay users after $39M hack",
@@ -489,16 +445,6 @@
    "risk": [
     "hack"
    ],
-   "good": []
-  },
-  {
-   "time": "2026-12-30 17:46",
-   "ts": 1798652792,
-   "title": "SpaceX Stock Sinks After Musk\u2019s Engineers Get Caught Secretly Using Claude to Train Grok",
-   "link": "https://decrypt.co/385814/spacex-stock-sinks-musk-engineers-secretly-using-claude-train-grok",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
    "good": []
   },
   {
@@ -519,34 +465,6 @@
    "source": "theblock.co",
    "coins": [],
    "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-30 17:01",
-   "ts": 1798650062,
-   "title": "21Shares Is Closing Its Dogecoin, Ethereum and Solana ETFs",
-   "link": "https://decrypt.co/385812/21shares-closing-dogecoin-ethereum-solana-etfs",
-   "source": "decrypt.co",
-   "coins": [
-    "ETH/USDT",
-    "SOL/USDT",
-    "DOGE/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-30 16:36",
-   "ts": 1798648618,
-   "title": "Coinbase Confirms Christmas Day Hack Cost It $87.5 Million, Blames It on Solana Deposit Bug in Its Software",
-   "link": "https://decrypt.co/385809/coinbase-hack-cost-87-5-million-solana-bug",
-   "source": "decrypt.co",
-   "coins": [
-    "SOL/USDT"
-   ],
-   "risk": [
-    "hack"
-   ],
    "good": []
   },
   {
@@ -638,16 +556,6 @@
    "coins": [
     "BTC/USDT"
    ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-30 11:01",
-   "ts": 1798628463,
-   "title": "The Year in Crypto ETFs 2026: Wall Street Built More Doors as Investors Headed for the Exits",
-   "link": "https://decrypt.co/385785/year-crypto-etfs-2026-wall-street-built-more-doors-investors-head-exits",
-   "source": "decrypt.co",
-   "coins": [],
    "risk": [],
    "good": []
   },
@@ -751,38 +659,6 @@
    "risk": [
     "lawsuit"
    ],
-   "good": []
-  },
-  {
-   "time": "2026-12-29 21:36",
-   "ts": 1798580163,
-   "title": "Coinbase Hacker Prepped for 19 Months, Stole $87 Million, Analysts Say",
-   "link": "https://decrypt.co/385765/coinbase-hacker-19-months-preparations-estimates-loss",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-29 20:34",
-   "ts": 1798576497,
-   "title": "FBI Investigates Hack That Stole Code From Google\u2019s Most Powerful AI Model",
-   "link": "https://decrypt.co/385781/fbi-investigates-hack-stole-code-google-most-powerful-ai-model",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [
-    "hack"
-   ],
-   "good": []
-  },
-  {
-   "time": "2026-12-29 20:08",
-   "ts": 1798574890,
-   "title": "CFTC Overstepped in Approving Stock Perps, Judge Rules, Halting Kalshi and Coinbase Bets",
-   "link": "https://decrypt.co/385762/cftc-overstepped-approving-stock-perps-kalshi-coinbase",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
    "good": []
   }
  ]
