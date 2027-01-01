@@ -1,6 +1,31 @@
 {
- "updated": 1798790461,
+ "updated": 1798804861,
  "items": [
+  {
+   "time": "2027-01-01 11:43",
+   "ts": 1798803793,
+   "title": "Relay halts services as 2027 kicks off with suspected $11M exploit",
+   "link": "https://cointelegraph.com/news/relay-protocol-halts-services-zachxbt-11m-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [
+    "exploit",
+    "halts"
+   ],
+   "good": []
+  },
+  {
+   "time": "2027-01-01 08:30",
+   "ts": 1798792220,
+   "title": "XRP ETF investors face a cost that even a doubling in price cannot erase",
+   "link": "https://cryptoslate.com/why-your-xrp-etf-holds-less-xrp-every-year/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "XRP/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2027-01-01 02:10",
    "ts": 1798769439,
@@ -184,20 +209,6 @@
    ],
    "risk": [],
    "good": []
-  },
-  {
-   "time": "2026-12-31 17:15",
-   "ts": 1798737327,
-   "title": "Bitcoin gave up two-thirds of its rally after developers revised their quantum plan",
-   "link": "https://cryptoslate.com/bitcoin-gave-up-two-thirds-of-its-rally-after-developers-revised-their-quantum-plan/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": [
-    "rally"
-   ]
   },
   {
    "time": "2026-12-31 17:00",
@@ -634,84 +645,6 @@
    "coins": [
     "BTC/USDT"
    ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-30 11:44",
-   "ts": 1798631063,
-   "title": "Coinbase exec links another $1B in Bitcoin to Satoshi Nakamoto",
-   "link": "https://cointelegraph.com/news/satoshi-nakamoto-extra-20800-bitcoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-30 11:01",
-   "ts": 1798628463,
-   "title": "The Year in Crypto ETFs 2026: Wall Street Built More Doors as Investors Headed for the Exits",
-   "link": "https://decrypt.co/385785/year-crypto-etfs-2026-wall-street-built-more-doors-investors-head-exits",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-30 11:00",
-   "ts": 1798628400,
-   "title": "Three ways crypto could deepen its ties with Wall Street in 2027",
-   "link": "https://cointelegraph.com/magazine/three-ways-crypto-deepen-ties-wall-street-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-30 10:25",
-   "ts": 1798626356,
-   "title": "Bitcoin buyers on Coinbase, Binance in focus as $50K breakout stays in play",
-   "link": "https://cointelegraph.com/markets/bitcoin-buyers-coinbase-binance-focus-50k-breakout-in-play?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-30 10:01",
-   "ts": 1798624866,
-   "title": "Bittensor stops producing blocks amid suspected crypto exploit",
-   "link": "https://cointelegraph.com/news/bittensor-halts-block-production-suspected-12m-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [
-    "exploit"
-   ],
-   "good": []
-  },
-  {
-   "time": "2026-12-30 09:01",
-   "ts": 1798621262,
-   "title": "Crypto hack losses hit a record $9 billion in 2026, more than tripling 2025 levels: DefiLlama",
-   "link": "https://www.theblock.co/news/web3/2026-12-30-record-crypto-hack-in-2026-defillama-454701",
-   "source": "theblock.co",
-   "coins": [],
-   "risk": [
-    "hack"
-   ],
-   "good": []
-  },
-  {
-   "time": "2026-12-30 08:09",
-   "ts": 1798618175,
-   "title": "What EU crypto users need to know about the Jan. 1 tax deadline",
-   "link": "https://cointelegraph.com/news/eu-crypto-user-jan-1-dac8-tax-deadline?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
    "risk": [],
    "good": []
   }
