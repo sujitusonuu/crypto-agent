@@ -1,6 +1,38 @@
 {
- "updated": 1798833661,
+ "updated": 1798848061,
  "items": [
+  {
+   "time": "2027-01-01 23:01",
+   "ts": 1798844462,
+   "title": "South Korea\u2019s landmark crypto bill stuck in limbo over two major sticking points",
+   "link": "https://www.theblock.co/news/regulation/2027-01-01-south-koreas-landmark-crypto-bill-stuck-in-limbo-456105",
+   "source": "theblock.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2027-01-01 20:30",
+   "ts": 1798835432,
+   "title": "Why an old Ethereum deposit file could cost a new validator its entire stake",
+   "link": "https://cryptoslate.com/why-an-old-ethereum-deposit-file-could-cost-a-new-validator-its-entire-stake/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "ETH/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2027-01-01 20:04",
+   "ts": 1798833842,
+   "title": "How crypto VC changed in 2026 and how liquid funds traded in a bear market",
+   "link": "https://www.theblock.co/news/deals/2027-01-01-how-crypto-vc-changed-in-2026-and-how-liquid-funds-traded-in-a-bear-market-458126",
+   "source": "theblock.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2027-01-01 19:30",
    "ts": 1798831809,
@@ -229,18 +261,6 @@
    ],
    "risk": [],
    "good": []
-  },
-  {
-   "time": "2027-01-01 02:10",
-   "ts": 1798769439,
-   "title": "New York eases stablecoin listing restrictions that have been in place since 2023",
-   "link": "https://cryptoslate.com/new-york-eases-stablecoin-listing-restrictions-that-have-been-in-place-since-2023/",
-   "source": "cryptoslate.com",
-   "coins": [],
-   "risk": [],
-   "good": [
-    "listing"
-   ]
   },
   {
    "time": "2026-12-31 22:32",
@@ -475,80 +495,6 @@
    "coins": [
     "BTC/USDT"
    ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-30 23:26",
-   "ts": 1798673218,
-   "title": "NSA names cryptographic algorithms at risk from AI advances",
-   "link": "https://cointelegraph.com/news/us-agencies-identify-cryptography-at-risk-from-ai-advances?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-30 22:31",
-   "ts": 1798669862,
-   "title": "Crypto\u2019s 2027 outlook: Bitcoin\u2019s recovery, quantum security and a $600 billion stablecoin market",
-   "link": "https://www.theblock.co/news/markets/2026-12-30-bitcoin-recovery-quantum-security-600-billion-stablecoin-market-cryptos-2027-outlook-455360",
-   "source": "theblock.co",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-30 22:11",
-   "ts": 1798668687,
-   "title": "Trump signs law banning war, death bets on US prediction markets: Report",
-   "link": "https://cointelegraph.com/news/trump-signs-law-banning-war-death-bets-on-us-prediction-markets-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-30 22:00",
-   "ts": 1798668042,
-   "title": "\u2018All done behind the scenes\u2019: Vitalik Buterin details Ethereum\u2019s planned switch to quantum-safe wallets",
-   "link": "https://www.theblock.co/news/ecosystems/2026-12-30-all-done-behind-the-scenes-vitalik-buterin-details-ethereums-planned-switch-to-quantum-safe-wallets-458064",
-   "source": "theblock.co",
-   "coins": [
-    "ETH/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-30 21:46",
-   "ts": 1798667173,
-   "title": "Fed officials float larger rate hikes as inflation progress stalls",
-   "link": "https://cointelegraph.com/news/fed-officials-float-larger-rate-hikes-asinflation-progress-stalls?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-30 20:56",
-   "ts": 1798664212,
-   "title": "Meta\u2019s AI Chief Apologizes After Leaked Audio Reveals What He Thinks of Human Workers",
-   "link": "https://decrypt.co/385846/meta-ai-chief-apologizes-leaked-audio-reveals",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-30 20:04",
-   "ts": 1798661065,
-   "title": "Zcash nears $1K, heads for back-to-back annual gains despite crypto downturn",
-   "link": "https://cointelegraph.com/news/zcash-nears-1k-back-to-back-annual-gains-despite-crypto-downturn?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
    "risk": [],
    "good": []
   }

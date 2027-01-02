@@ -1,12 +1,12 @@
 # Crypto agent - performance (Two-way agent)
 
-_Updated 2027-01-01 20:01 UTC (last candle 2027-01-01 16:00 UTC). Paper trading with virtual money - not financial advice._
+_Updated 2027-01-02 00:01 UTC (last candle 2027-01-01 20:00 UTC). Paper trading with virtual money - not financial advice._
 
 ## Overall
 
 | Portfolio value | Total return | Closed trades after tax* | Closed trades | Wins | Losses | Win rate | Average per trade | Average win | Average loss | Realised P&L | Profit factor | TP hits | SL hits | Other exits |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| $10,014.54 | +0.15% | +0.00% | 0 | 0 | 0 | 0% | +0.00% | +0.00% | +0.00% | +$0.00 | 0.00 | 0 | 0 | 0 |
+| $10,055.24 | +0.55% | +0.00% | 0 | 0 | 0 | 0% | +0.00% | +0.00% | +0.00% | +$0.00 | 0.00 | 0 | 0 | 0 |
 
 _* Indian tax rule for crypto: 31.2% on every winning trade, losses cannot be deducted._
 
@@ -18,7 +18,8 @@ No closed trades yet.
 
 | Coin | Side | Entry | Stop-loss | Take-profit | Now | Unrealised P&L |
 |---|---|---|---|---|---|---|
-| AVAX/USDT | SHORT | 5.744 | 6.132 | 4.61 | 5.652 | +$14.54 (+1.5%) |
+| AVAX/USDT | SHORT | 5.744 | 6.094 | 4.61 | 5.409 | +$56.75 (+5.7%) |
+| BNB/USDT | SHORT | 448.78 | 487.78 | 380.47 | 449.00 | -$1.51 (-0.1%) |
 
 ## Current strategy
 
@@ -28,6 +29,7 @@ TREND: buy when EMA5 > EMA245 and 22-bar momentum > 0.8%; volume > 2.0x its 43-b
 
 | # | Coin | Side | Opened (UTC) | Entry | SL | TP | Closed (UTC) | Exit | Result | P&L |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2 | BNB/USDT | SHORT | 2027-01-02 00:01 | 448.78 | 487.78 | 380.47 |  |  | OPEN |  |
 | 1 | AVAX/USDT | SHORT | 2026-12-31 04:01 | 5.744 | 6.392 | 4.61 |  |  | OPEN |  |
 
 Full record: [logs/twoway/signals.csv](logs/twoway/signals.csv)
