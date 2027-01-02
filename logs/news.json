@@ -1,5 +1,5 @@
 {
- "updated": 1798848061,
+ "updated": 1798862461,
  "items": [
   {
    "time": "2027-01-01 23:01",
@@ -479,18 +479,6 @@
    "ts": 1798693747,
    "title": "Bitcoin dev stands by Waystone compromise despite NSA warning",
    "link": "https://cointelegraph.com/news/bitcoin-dev-stands-by-waystone-compromise-despite-nsa-warning?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-31 02:14",
-   "ts": 1798683245,
-   "title": "Bitcoin briefly tops $51K as $350M in BTC shorts liquidated",
-   "link": "https://cointelegraph.com/markets/bitcoin-briefly-tops-51k-as-350m-in-btc-shorts-liquidated?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "source": "cointelegraph.com",
    "coins": [
     "BTC/USDT"
