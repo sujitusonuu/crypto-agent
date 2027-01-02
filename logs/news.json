@@ -1,6 +1,16 @@
 {
- "updated": 1798862461,
+ "updated": 1798876861,
  "items": [
+  {
+   "time": "2027-01-02 07:31",
+   "ts": 1798875060,
+   "title": "China proposes AI law requiring companies to keep systems under control",
+   "link": "https://cointelegraph.com/news/china-proposes-ai-law-requiring-companies-to-keep-systems-under-control?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2027-01-01 23:01",
    "ts": 1798844462,
@@ -463,28 +473,6 @@
    "good": [
     "inflows"
    ]
-  },
-  {
-   "time": "2026-12-31 07:42",
-   "ts": 1798702979,
-   "title": "NSA issues follow-up notice flagging elliptic-curve algorithms for urgent post-quantum migration",
-   "link": "https://www.theblock.co/news/defi/2026-12-31-nsa-follow-up-notice-post-quantum-migration-458072",
-   "source": "theblock.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-31 05:09",
-   "ts": 1798693747,
-   "title": "Bitcoin dev stands by Waystone compromise despite NSA warning",
-   "link": "https://cointelegraph.com/news/bitcoin-dev-stands-by-waystone-compromise-despite-nsa-warning?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
   }
  ]
 }
