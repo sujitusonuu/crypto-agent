@@ -1,6 +1,26 @@
 {
- "updated": 1798905661,
+ "updated": 1798920061,
  "items": [
+  {
+   "time": "2027-01-02 18:00",
+   "ts": 1798912800,
+   "title": "AI meets crypto in 2027: Beyond the hype, where is the demand?",
+   "link": "https://cointelegraph.com/magazine/ai-crypto-2027-what-works-beyond-hype?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2027-01-02 16:01",
+   "ts": 1798905664,
+   "title": "Post-Quantum Crypto 101: What Every Holder Should Know Heading Into 2027",
+   "link": "https://decrypt.co/385851/post-quantum-crypto-101-what-every-holder-should-know-2027",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2027-01-02 15:43",
    "ts": 1798904584,
@@ -312,106 +332,6 @@
    "link": "https://www.theblock.co/news/deals/2026-12-31-crypto-vc-funding-fell-40-in-2026-with-fewer-but-larger-deals-458118",
    "source": "theblock.co",
    "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-31 19:31",
-   "ts": 1798745462,
-   "title": "Best and worst crypto stocks of 2026: Riot Platforms bucks trend as Coinbase, Strategy and more slide",
-   "link": "https://www.theblock.co/news/markets/2026-12-31-best-worst-crypto-stocks-2026-strategy-riot-coinbase-456332",
-   "source": "theblock.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-31 19:01",
-   "ts": 1798743698,
-   "title": "CryptoQuant says bitcoin price could hit $99,000 in 2027 depending on Fed and quantum developments",
-   "link": "https://www.theblock.co/news/markets/2026-12-31-cryptoquant-says-bitcoin-price-could-hit-99000-in-2027-depending-on-fed-and-quantum-developments-458106",
-   "source": "theblock.co",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-31 18:01",
-   "ts": 1798740063,
-   "title": "Out of Crypto, Into AI: Why Treasury Firms Swapped Tokens for Data Centers",
-   "link": "https://decrypt.co/385830/crypto-ai-why-treasury-firms-swapped-tokens-data-centers",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-31 18:00",
-   "ts": 1798740000,
-   "title": "Crypto\u2019s New Year\u2019s resolutions: What industry leaders want to see in 2027",
-   "link": "https://cointelegraph.com/magazine/cryptos-new-years-resolutions-what-industry-leaders-want-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-31 17:41",
-   "ts": 1798738862,
-   "title": "Sen. Blumenthal presses Polymarket CEO over suspicious bets ahead of US strikes on Cuba",
-   "link": "https://www.theblock.co/news/regulation/2026-12-31-sen-blumenthal-presses-polymarket-ceo-over-suspicious-bets-ahead-of-us-strikes-on-cuba-458102",
-   "source": "theblock.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-31 17:32",
-   "ts": 1798738321,
-   "title": "Bitcoin battles for $50K as US stocks fall in last 2026 trading session",
-   "link": "https://cointelegraph.com/markets/bitcoin-battles-50k-us-stocks-fall-last-2026-trading-session?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-31 17:00",
-   "ts": 1798736400,
-   "title": "Ethereum Fell From 80% of RWA Volume to 14%. Here\u2019s Who Took It",
-   "link": "https://www.theblock.co/newsletters/tokenization-briefing/2026-12-31-ethereum-fell-from-80-of-rwa-volume-to-14-457979",
-   "source": "theblock.co",
-   "coins": [
-    "ETH/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-31 16:59",
-   "ts": 1798736369,
-   "title": "Ethereum researcher urges privacy protocol withdrawals, warns $500M at risk",
-   "link": "https://cointelegraph.com/news/ethereum-researcher-urges-privacy-protocol-withdrawals-warns-500m-at-risk?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "ETH/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-31 16:01",
-   "ts": 1798732863,
-   "title": "How AI and Quantum Fears Crashed Bitcoin in 2026",
-   "link": "https://decrypt.co/385788/how-ai-quantum-fears-crashed-bitcoin-2026",
-   "source": "decrypt.co",
-   "coins": [
-    "BTC/USDT"
-   ],
    "risk": [],
    "good": []
   }
