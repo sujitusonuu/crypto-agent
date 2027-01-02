@@ -1,6 +1,66 @@
 {
- "updated": 1798876861,
+ "updated": 1798891261,
  "items": [
+  {
+   "time": "2027-01-02 11:43",
+   "ts": 1798890208,
+   "title": "What happened to the bank bailout Satoshi immortalized in Bitcoin\u2019s first block",
+   "link": "https://cryptoslate.com/bitcoin-18-genesis-block-bailout/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2027-01-02 11:15",
+   "ts": 1798888559,
+   "title": "Bitcoin fell nearly 4% as Israel announced a joint operation with the US in Iran",
+   "link": "https://cryptoslate.com/bitcoin-fell-nearly-4-as-israel-announced-a-joint-operation-with-the-us-in-iran/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2027-01-02 10:43",
+   "ts": 1798886587,
+   "title": "Buying Bitcoin every month in 2026 still left a $3,782 loss on $12,000",
+   "link": "https://cryptoslate.com/what-happened-if-you-bought-bitcoin-every-month-in-2026/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2027-01-02 09:43",
+   "ts": 1798883036,
+   "title": "Why two Bitcoin buyers at the same Swiss exchange can face different tax checks",
+   "link": "https://cryptoslate.com/why-two-bitcoin-buyers-at-the-same-swiss-exchange-can-face-different-tax-checks/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2027-01-02 08:51",
+   "ts": 1798879860,
+   "title": "December crypto hack losses fall 25% to $206M, PeckShield says",
+   "link": "https://cointelegraph.com/news/december-crypto-hack-losses-fall-25-to-206m-peckshield-says?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [
+    "hack"
+   ],
+   "good": []
+  },
   {
    "time": "2027-01-02 07:31",
    "ts": 1798875060,
@@ -170,16 +230,6 @@
    "good": []
   },
   {
-   "time": "2027-01-01 14:30",
-   "ts": 1798813806,
-   "title": "The feature that helped Tornado Cash users beat US sanctions now leaves them to move their own money",
-   "link": "https://cryptoslate.com/the-feature-that-helped-tornado-cash-users-beat-us-sanctions-now-leaves-them-to-move-their-own-money/",
-   "source": "cryptoslate.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2027-01-01 14:01",
    "ts": 1798812063,
    "title": "Crypto Crystal Ball 2027: Can Crypto Make a Comeback?",
@@ -212,30 +262,6 @@
    "good": []
   },
   {
-   "time": "2027-01-01 13:30",
-   "ts": 1798810226,
-   "title": "Bitcoin Core fixes a bug that could leave a multisig payment one signature short",
-   "link": "https://cryptoslate.com/bitcoin-core-fixes-a-bug-that-could-leave-a-multisig-payment-one-signature-short/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2027-01-01 12:30",
-   "ts": 1798806623,
-   "title": "Wall Street got Bitcoin wrong in 2026 and is already making predictions for 2027",
-   "link": "https://cryptoslate.com/wall-street-got-bitcoin-wrong-in-2026-and-is-already-making-predictions-for-2027/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2027-01-01 12:20",
    "ts": 1798806041,
    "title": "Bitcoin starts 2027 below $50K as economist warns of familiar risks",
@@ -258,18 +284,6 @@
     "exploit",
     "halts"
    ],
-   "good": []
-  },
-  {
-   "time": "2027-01-01 08:30",
-   "ts": 1798792220,
-   "title": "XRP ETF investors face a cost that even a doubling in price cannot erase",
-   "link": "https://cryptoslate.com/why-your-xrp-etf-holds-less-xrp-every-year/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "XRP/USDT"
-   ],
-   "risk": [],
    "good": []
   },
   {
@@ -433,46 +447,6 @@
    "coins": [],
    "risk": [],
    "good": []
-  },
-  {
-   "time": "2026-12-31 10:25",
-   "ts": 1798712750,
-   "title": "Bitcoin active addresses fall 11% in a week to lowest since 2019",
-   "link": "https://cointelegraph.com/markets/bitcoin-active-addresses-fall-2019-levels-return?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-31 09:13",
-   "ts": 1798708415,
-   "title": "Cambodia detains North Korean man over fraud, money laundering charges linked to $1.2 billion in bitcoin transfers: report",
-   "link": "https://www.theblock.co/news/regulation/2026-12-31-cambodia-detains-north-korean-man-bitcoin-458079",
-   "source": "theblock.co",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [
-    "charges"
-   ],
-   "good": []
-  },
-  {
-   "time": "2026-12-31 08:38",
-   "ts": 1798706309,
-   "title": "Bitcoin ETFs draw $53M in inflows on penultimate trading day of 2026",
-   "link": "https://cointelegraph.com/news/bitcoin-etfs-53m-inflows-final-trading-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": [
-    "inflows"
-   ]
   }
  ]
 }

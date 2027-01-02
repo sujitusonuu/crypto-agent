@@ -1,12 +1,12 @@
 # Crypto agent - performance (Two-way agent)
 
-_Updated 2027-01-02 08:01 UTC (last candle 2027-01-02 04:00 UTC). Paper trading with virtual money - not financial advice._
+_Updated 2027-01-02 12:01 UTC (last candle 2027-01-02 08:00 UTC). Paper trading with virtual money - not financial advice._
 
 ## Overall
 
 | Portfolio value | Total return | Closed trades after tax* | Closed trades | Wins | Losses | Win rate | Average per trade | Average win | Average loss | Realised P&L | Profit factor | TP hits | SL hits | Other exits |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| $10,077.65 | +0.78% | +0.00% | 0 | 0 | 0 | 0% | +0.00% | +0.00% | +0.00% | +$0.00 | 0.00 | 0 | 0 | 0 |
+| $10,068.90 | +0.69% | +0.00% | 0 | 0 | 0 | 0% | +0.00% | +0.00% | +0.00% | +$0.00 | 0.00 | 0 | 0 | 0 |
 
 _* Indian tax rule for crypto: 31.2% on every winning trade, losses cannot be deducted._
 
@@ -18,9 +18,9 @@ No closed trades yet.
 
 | Coin | Side | Entry | Stop-loss | Take-profit | Now | Unrealised P&L |
 |---|---|---|---|---|---|---|
-| AVAX/USDT | SHORT | 5.744 | 5.996 | 4.61 | 5.318 | +$72.48 (+7.2%) |
-| BNB/USDT | SHORT | 448.78 | 484.73 | 380.47 | 445.30 | +$6.67 (+0.7%) |
-| TRX/USDT | SHORT | 0.28266 | 0.29163 | 0.26695 | 0.2828 | -$1.51 (-0.1%) |
+| AVAX/USDT | SHORT | 5.744 | 5.97 | 4.61 | 5.298 | +$75.92 (+7.6%) |
+| BNB/USDT | SHORT | 448.78 | 484.73 | 380.47 | 449.90 | -$3.67 (-0.4%) |
+| TRX/USDT | SHORT | 0.28266 | 0.29163 | 0.26695 | 0.2833 | -$3.34 (-0.3%) |
 
 ## Current strategy
 
