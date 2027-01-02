@@ -1,6 +1,81 @@
 {
- "updated": 1798891261,
+ "updated": 1798905661,
  "items": [
+  {
+   "time": "2027-01-02 15:43",
+   "ts": 1798904584,
+   "title": "Could gravitational waves finish an infinite calculation in two seconds?",
+   "link": "https://cryptoslate.com/could-gravitational-waves-finish-an-infinite-calculation-in-two-seconds/",
+   "source": "cryptoslate.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2027-01-02 14:43",
+   "ts": 1798901018,
+   "title": "Ethereum\u2019s stablecoin lead grew by $6 billion as Tron lost $3 billion in USDT",
+   "link": "https://cryptoslate.com/ethereums-stablecoin-lead-grew-by-6-billion-as-tron-lost-3-billion-in-usdt/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "ETH/USDT",
+    "TRX/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2027-01-02 14:01",
+   "ts": 1798898463,
+   "title": "Is AI Progress Actually Slowing Down? The Year's Biggest Tech Debate, Explained",
+   "link": "https://decrypt.co/385849/ai-progress-slowing-down-biggest-tech-debate-explained",
+   "source": "decrypt.co",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2027-01-02 13:53",
+   "ts": 1798897980,
+   "title": "Here\u2019s what happened in crypto today",
+   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2027-01-02 13:43",
+   "ts": 1798897438,
+   "title": "Relay is back on most chains, but users still need new deposit addresses",
+   "link": "https://cryptoslate.com/relay-is-back-on-most-chains-but-users-still-need-new-deposit-addresses/",
+   "source": "cryptoslate.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2027-01-02 13:38",
+   "ts": 1798897080,
+   "title": "Washington judge holds Kalshi in contempt, levies fines for breaching betting injunction",
+   "link": "https://cointelegraph.com/news/washington-judge-holds-kalshi-in-contempt-levies-fines-for-breaching-betting-injunction?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "cointelegraph.com",
+   "coins": [],
+   "risk": [],
+   "good": []
+  },
+  {
+   "time": "2027-01-02 12:43",
+   "ts": 1798893793,
+   "title": "A Bitcoin mine could cut its power draw and still run for 41 extra days a year",
+   "link": "https://cryptoslate.com/bitcoin-mining-efficiency-electricity-consumption/",
+   "source": "cryptoslate.com",
+   "coins": [
+    "BTC/USDT"
+   ],
+   "risk": [],
+   "good": []
+  },
   {
    "time": "2027-01-02 11:43",
    "ts": 1798890208,
@@ -116,16 +191,6 @@
    "good": []
   },
   {
-   "time": "2027-01-01 18:30",
-   "ts": 1798828209,
-   "title": "Colorado gives teens a say in what AI chatbots remember and learn from them",
-   "link": "https://cryptoslate.com/colorado-gives-teens-a-say-in-what-ai-chatbots-remember-and-learn-from-them/",
-   "source": "cryptoslate.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2027-01-01 18:01",
    "ts": 1798826463,
    "title": "Satoshi-Era Wallets Keep Waking Up. Here's Who Moved Their Bitcoin in 2026",
@@ -150,36 +215,12 @@
    "good": []
   },
   {
-   "time": "2027-01-01 17:30",
-   "ts": 1798824603,
-   "title": "Bitcoin options show little relief in sight after US jobs and inflation reports",
-   "link": "https://cryptoslate.com/bitcoin-options-show-little-relief-in-sight-after-us-jobs-and-inflation-reports/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "BTC/USDT"
-   ],
-   "risk": [],
-   "good": []
-  },
-  {
    "time": "2027-01-01 17:13",
    "ts": 1798823619,
    "title": "Where crypto\u2019s biggest predictions went wrong in 2026",
    "link": "https://cointelegraph.com/magazine/where-cryptos-biggest-predictions-went-wrong-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "source": "cointelegraph.com",
    "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2027-01-01 16:30",
-   "ts": 1798821028,
-   "title": "Strategy pays $243 million to make waiting for Bitcoin\u2019s recovery cheaper",
-   "link": "https://cryptoslate.com/strategy-bitcoin-preferred-stock-buyback/",
-   "source": "cryptoslate.com",
-   "coins": [
-    "BTC/USDT"
-   ],
    "risk": [],
    "good": []
   },
@@ -205,18 +246,6 @@
     "BTC/USDT"
    ],
    "risk": [],
-   "good": []
-  },
-  {
-   "time": "2027-01-01 15:30",
-   "ts": 1798817401,
-   "title": "Trump signs death bets ban but a prediction market can still offer bets on leaders leaving office",
-   "link": "https://cryptoslate.com/trump-banned-death-bets-but-a-us-rule-could-restrict-prediction-market-on-world-leaders-leaving-office/",
-   "source": "cryptoslate.com",
-   "coins": [],
-   "risk": [
-    "ban"
-   ],
    "good": []
   },
   {
@@ -248,16 +277,6 @@
    "coins": [
     "BTC/USDT"
    ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2027-01-01 13:31",
-   "ts": 1798810263,
-   "title": "Here\u2019s what happened in crypto today",
-   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
    "risk": [],
    "good": []
   },
@@ -393,58 +412,6 @@
    "coins": [
     "BTC/USDT"
    ],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-31 14:54",
-   "ts": 1798728885,
-   "title": "Fake Android VPN app gives hackers access to crypto wallet private keys: Kaspersky",
-   "link": "https://www.theblock.co/news/ecosystems/2026-12-31-fake-android-vpn-app-gives-hackers-access-to-crypto-wallet-private-keys-kaspersky-458087",
-   "source": "theblock.co",
-   "coins": [],
-   "risk": [
-    "hackers"
-   ],
-   "good": []
-  },
-  {
-   "time": "2026-12-31 14:37",
-   "ts": 1798727872,
-   "title": "Bittensor developers failed to apply security fix before 229,000 TAO theft, foundation says",
-   "link": "https://www.theblock.co/news/ecosystems/2026-12-31-bittensor-developers-failed-to-apply-security-fix-before-229000-tao-theft-foundation-says-458084",
-   "source": "theblock.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-31 14:01",
-   "ts": 1798725662,
-   "title": "Crypto Crystal Ball 2027: Will Congress Ever Pass the Clarity Act?",
-   "link": "https://decrypt.co/385228/crypto-crystal-ball-2027-will-congress-ever-pass-clarity-act",
-   "source": "decrypt.co",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-31 12:40",
-   "ts": 1798720829,
-   "title": "A serial hacker? Bittensor attacker\u2019s wallets linked to 19 incidents",
-   "link": "https://cointelegraph.com/news/bittensor-exploit-points-serial-hacker-19-incidents?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
-   "risk": [],
-   "good": []
-  },
-  {
-   "time": "2026-12-31 12:30",
-   "ts": 1798720200,
-   "title": "Latvia draws Polish firms seeking crypto licenses amid MiCA deadlock",
-   "link": "https://cointelegraph.com/news/latvia-crypto-license-hub-poland-mica-deadlock?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "cointelegraph.com",
-   "coins": [],
    "risk": [],
    "good": []
   }
